@@ -754,7 +754,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be99404e3419f6b4c80ba760086562e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  cameraPivot: {fileID: 290143961}
+  cameraPivot: {fileID: 0}
   walkSpeed: 4
   sprintSpeed: 6.5
   acceleration: 12
