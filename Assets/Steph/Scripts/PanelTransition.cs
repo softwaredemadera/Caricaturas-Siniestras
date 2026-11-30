@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using System;
 
 public class PanelTransition : MonoBehaviour
 {
@@ -14,16 +15,16 @@ public class PanelTransition : MonoBehaviour
     public Coroutine transition;
 
     // Prevents that there are multiple transitions at the same time
-    public void ShowPanel(GameObject[] panels, GameObject panelToShow)
+    public void ShowPanel(GameObject[] panels, GameObject panelToShow, Action onPanelChanged = null)
     {
         if (transition != null)
             StopCoroutine(transition);
 
-        transition = StartCoroutine(ShowPanelRoutine(panels, panelToShow));
+        transition = StartCoroutine(ShowPanelRoutine(panels, panelToShow, onPanelChanged));
     }
 
     // Coroutine to handle panel transitions with fade effect
-    private IEnumerator ShowPanelRoutine(GameObject[] panels, GameObject panelToShow)
+    private IEnumerator ShowPanelRoutine(GameObject[] panels, GameObject panelToShow, Action onPanelChanged)
     {
         // Wait for a short delay
         yield return new WaitForSecondsRealtime(clickDelay);
@@ -34,6 +35,9 @@ public class PanelTransition : MonoBehaviour
         // Activate the target panel
         foreach (GameObject panel in panels)
             panel.SetActive(panel == panelToShow);
+
+        // Avisa que el panel ya cambio
+        onPanelChanged?.Invoke();
 
         // Get the CanvasGroup component for fade effect
         CanvasGroup group = panelToShow.GetComponent<CanvasGroup>();
