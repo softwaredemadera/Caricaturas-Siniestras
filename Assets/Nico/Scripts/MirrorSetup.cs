@@ -4,11 +4,15 @@ public class MirrorSetup : MonoBehaviour
 {
     [SerializeField] private Camera mirrorCamera;
     [SerializeField] private int width = 512;
-    [SerializeField] Transform player;
+    PlayerController player;
     [SerializeField] float activeDistance = 12f;
 
     private RenderTexture renderTexture;
 
+    private void Awake()
+    {
+        player = FindFirstObjectByType<PlayerController>();
+    }
     private void Start()
     {
         Vector3 s = transform.lossyScale;
@@ -27,7 +31,7 @@ public class MirrorSetup : MonoBehaviour
 
     void Update()
     {
-        mirrorCamera.enabled = Vector3.Distance(player.position, transform.position) < activeDistance;
+        mirrorCamera.enabled = Vector3.Distance(player.transform.position, transform.position) < activeDistance;
     }
 
     private void OnDestroy()
