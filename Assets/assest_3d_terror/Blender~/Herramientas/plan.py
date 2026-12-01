@@ -466,3 +466,21 @@ for z, s in ((-11.9, 'S'), (12.15, 'N')):
 out['techo'] = techo; out['luces'] = luces
 json.dump(out, open('/home/claude/mapa/decoracion_funeraria.json', 'w'), indent=1, ensure_ascii=False)
 print('techo', len(techo), 'piezas')
+
+# =====================================================================================
+# ESCALERAS: peldaños <= 21 cm (stepOffset 0.3), arranque al ras del piso y llegada exacta al descanso/losa
+# =====================================================================================
+escaleras = [
+    {'nombre': 'Stairs (5)', 'eje': 'x', 'desde': 4.98, 'hasta': 10.55, 'a0': -10.83, 'a1': -6.62, 'y0': -25.25, 'y1': -21.0, 'peldanos': 21},
+    {'nombre': 'Stairs (4)', 'eje': 'z', 'desde': -6.55, 'hasta': -0.72, 'a0': 10.85, 'a1': 16.28, 'y0': -21.0, 'y1': -16.75, 'peldanos': 21},
+    {'nombre': 'Stairs (3)', 'eje': 'x', 'desde': 5.06, 'hasta': 10.13, 'a0': -11.06, 'a1': -6.44, 'y0': -16.75, 'y1': -12.99, 'peldanos': 19},
+    {'nombre': 'Stairs (2)', 'eje': 'z', 'desde': -6.94, 'hasta': 0.26, 'a0': 10.58, 'a1': 16.01, 'y0': -13.0, 'y1': -8.75, 'peldanos': 21},
+    {'nombre': 'Stairs (1)', 'eje': 'x', 'desde': 4.89, 'hasta': 10.23, 'a0': -10.85, 'a1': -6.0, 'y0': -8.75, 'y1': -3.99, 'peldanos': 23},
+    {'nombre': 'Stairs', 'eje': 'z', 'desde': -6.1, 'hasta': 0.0, 'a0': 10.68, 'a1': 16.11, 'y0': -3.99, 'y1': 0.25, 'peldanos': 21},
+]
+for e in escaleras:
+    L = e['hasta'] - e['desde']; H = e['y1'] - e['y0']
+    e['_r'] = round(H / e['peldanos'], 3); e['_t'] = round(L / e['peldanos'], 3); e['_grados'] = round(math.degrees(math.atan2(H, L)), 1)
+    print('escalera', e['nombre'], 'contrahuella', e['_r'], 'huella', e['_t'], 'pendiente', e['_grados'])
+out['escaleras'] = [{k: v for k, v in e.items() if not k.startswith('_')} for e in escaleras]
+json.dump(out, open('/home/claude/mapa/decoracion_funeraria.json', 'w'), indent=1, ensure_ascii=False)
