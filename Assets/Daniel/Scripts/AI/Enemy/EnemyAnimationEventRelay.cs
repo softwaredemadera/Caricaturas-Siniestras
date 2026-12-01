@@ -11,6 +11,16 @@ namespace AI.Enemy
             controller = GetComponentInParent<EnemyController>();
         }
 
+        public void OnAwakeningFinished()
+        {
+            controller?.OnAwakeningFinished();
+        }
+
+        public void OnTeleportFinished()
+        {
+            controller?.OnTeleportFinished();
+        }
+
         public void OnAttackHit()
         {
             controller?.OnAttackHit();

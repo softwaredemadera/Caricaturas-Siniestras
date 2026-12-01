@@ -18,6 +18,8 @@ MonoBehaviour:
   loseTargetRange: 13
   attackRange: 1.8
   waypointTolerance: 0.5
+  awakeningDuration: 3
+  teleportDuration: 7.5
   idleDuration: 2
   attackDuration: 5
   attackCooldown: 5

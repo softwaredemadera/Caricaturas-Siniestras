@@ -16,6 +16,8 @@ namespace AI.Enemy
         [Min(0.1f)] public float waypointTolerance = 0.5f;
 
         [Header("Tiempos")]
+        [Min(0.1f)] public float awakeningDuration = 3.0f;
+        [Min(0.1f)] public float teleportDuration = 2.0f;
         [Min(0f)] public float idleDuration = 2.0f;
         [Min(0.1f)] public float attackDuration = 0.8f;
         [Min(0f)] public float attackCooldown = 1.5f;

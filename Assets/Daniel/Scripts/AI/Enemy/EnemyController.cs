@@ -1,4 +1,3 @@
-using AI.Enemy.States;
 using AI.FSM;
 using UnityEngine;
 using UnityEngine.AI;
@@ -16,6 +15,7 @@ namespace AI.Enemy
         [SerializeField] private Animator animator;
         [SerializeField] private Transform targetOverride;
         [SerializeField] private Transform[] patrolPoints;
+        [SerializeField] private Transform teleportPoint;
 
         [Header("Eventos de Cinemática (Reached)")]
         [SerializeField] private UnityEvent onReachedEnter;
@@ -26,13 +26,10 @@ namespace AI.Enemy
 
         private NavMeshAgent agent;
         private EnemyContext context;
+        private EnemyBehaviorSetup behaviorSetup;
         private StateMachine stateMachine;
-
-        private IdleState idleState;
-        private PatrolState patrolState;
-        private FollowState followState;
-        private AttackState attackState;
-        private ReachedState reachedState;
+        private bool hasEverAwakened;
+        private bool hasEverTeleported;
 
         public string CurrentStateName => stateMachine?.CurrentState?.GetType().Name ?? "None";
 
@@ -54,15 +51,16 @@ namespace AI.Enemy
 
             Transform target = ResolveTarget();
 
-            context = new EnemyContext(transform, agent, animator, config, target, patrolPoints);
-            stateMachine = new StateMachine();
+            context = new EnemyContext(transform, agent, animator, config, target, patrolPoints, teleportPoint);
+            behaviorSetup = new EnemyBehaviorSetup();
+            stateMachine = behaviorSetup.Build(context);
 
-            SetupStatesAndTransitions();
+            SubscribeToStateEvents();
         }
 
         private void Start()
         {
-            stateMachine.SetInitialState(idleState);
+            stateMachine.SetInitialState(behaviorSetup.Dormant);
 
             if (showDebugLogs)
             {
@@ -72,7 +70,7 @@ namespace AI.Enemy
 
         private void Update()
         {
-            string previousState = CurrentStateName;
+            string previousState = showDebugLogs ? CurrentStateName : null;
             stateMachine.Tick(Time.deltaTime);
 
             if (showDebugLogs && previousState != CurrentStateName)
@@ -88,35 +86,95 @@ namespace AI.Enemy
 
         private void OnDestroy()
         {
-            if (reachedState != null)
+            UnsubscribeFromStateEvents();
+        }
+
+        public void WakeUp()
+        {
+            if (hasEverAwakened)
             {
-                reachedState.OnEntered -= HandleReachedEntered;
-                reachedState.OnExited -= HandleReachedExited;
+                return;
+            }
+
+            if (stateMachine != null && stateMachine.CurrentState == behaviorSetup.Dormant)
+            {
+                hasEverAwakened = true;
+                behaviorSetup.Dormant.TriggerAwakening();
+            }
+        }
+
+        public void TriggerTeleport()
+        {
+            if (hasEverTeleported || stateMachine == null)
+            {
+                return;
+            }
+
+            hasEverTeleported = true;
+            hasEverAwakened = true;
+            behaviorSetup.Teleport.RequestTeleport();
+        }
+
+        public void OnAwakeningFinished()
+        {
+            if (stateMachine != null && stateMachine.CurrentState == behaviorSetup.Awakening)
+            {
+                behaviorSetup.Awakening.NotifyAwakeningFinished();
+            }
+        }
+
+        public void OnTeleportFinished()
+        {
+            if (stateMachine != null && stateMachine.CurrentState == behaviorSetup.Teleport)
+            {
+                behaviorSetup.Teleport.NotifyTeleportFinished();
             }
         }
 
         public void OnAttackHit()
         {
-            if (stateMachine.CurrentState == attackState)
+            if (stateMachine.CurrentState == behaviorSetup.Attack)
             {
-                attackState.NotifyAttackHit();
+                behaviorSetup.Attack.NotifyAttackHit();
             }
         }
 
         public void OnAttackFinished()
         {
-            if (stateMachine.CurrentState == attackState)
+            if (stateMachine.CurrentState == behaviorSetup.Attack)
             {
-                attackState.NotifyAttackFinished();
+                behaviorSetup.Attack.NotifyAttackFinished();
             }
         }
 
         public void OnReachedFinished()
         {
-            if (stateMachine.CurrentState == reachedState)
+            if (stateMachine.CurrentState == behaviorSetup.Reached)
             {
-                reachedState.NotifyRecoveryFinished();
+                behaviorSetup.Reached.NotifyRecoveryFinished();
             }
+        }
+
+        private void SubscribeToStateEvents()
+        {
+            if (behaviorSetup?.Reached == null)
+            {
+                return;
+            }
+
+            behaviorSetup.Reached.OnEntered += HandleReachedEntered;
+            behaviorSetup.Reached.OnExited += HandleReachedExited;
+        }
+
+        private void UnsubscribeFromStateEvents()
+        {
+            if (behaviorSetup?.Reached == null)
+            {
+                return;
+            }
+
+            behaviorSetup.Reached.OnEntered -= HandleReachedEntered;
+            behaviorSetup.Reached.OnExited -= HandleReachedExited;
         }
 
         private void HandleReachedEntered()
@@ -146,57 +204,6 @@ namespace AI.Enemy
             return null;
         }
 
-        private void SetupStatesAndTransitions()
-        {
-            idleState = new IdleState(context);
-            patrolState = new PatrolState(context);
-            followState = new FollowState(context);
-            attackState = new AttackState(context);
-            reachedState = new ReachedState(context);
-
-            reachedState.OnEntered += HandleReachedEntered;
-            reachedState.OnExited += HandleReachedExited;
-
-            // Transiciones desde Idle
-            stateMachine.AddTransition(idleState, followState, IsTargetInDetectionRange);
-            stateMachine.AddTransition(idleState, patrolState, () => idleState.IsIdleComplete && context.HasPatrolPoints());
-
-            // Transiciones desde Patrol
-            stateMachine.AddTransition(patrolState, followState, IsTargetInDetectionRange);
-            stateMachine.AddTransition(patrolState, idleState, () => patrolState.HasReachedWaypoint);
-
-            // Transiciones desde Follow
-            stateMachine.AddTransition(followState, attackState, CanAttackTarget);
-            stateMachine.AddTransition(followState, idleState, HasLostTarget);
-
-            // Transiciones desde Attack (acertado -> Reached | fallido -> Follow o Idle)
-            stateMachine.AddTransition(attackState, reachedState, () => attackState.IsAttackFinished && attackState.DidHitTarget);
-            stateMachine.AddTransition(attackState, followState, () => attackState.IsAttackFinished && !attackState.DidHitTarget && IsTargetInDetectionRange());
-            stateMachine.AddTransition(attackState, idleState, () => attackState.IsAttackFinished && !attackState.DidHitTarget && !IsTargetInDetectionRange());
-
-            // Transiciones desde Reached (prioridad: perseguir > patrullar > reposo)
-            stateMachine.AddTransition(reachedState, followState, () => reachedState.IsRecoveryComplete && IsTargetInDetectionRange());
-            stateMachine.AddTransition(reachedState, patrolState, () => reachedState.IsRecoveryComplete && !IsTargetInDetectionRange() && context.HasPatrolPoints());
-            stateMachine.AddTransition(reachedState, idleState, () => reachedState.IsRecoveryComplete && !IsTargetInDetectionRange() && !context.HasPatrolPoints());
-        }
-
-        private bool IsTargetInDetectionRange()
-        {
-            return context.HasValidTarget() && context.GetDistanceToTarget() <= config.detectionRange;
-        }
-
-        private bool HasLostTarget()
-        {
-            return !context.HasValidTarget() || context.GetDistanceToTarget() > config.loseTargetRange;
-        }
-
-        private bool CanAttackTarget()
-        {
-            return context.HasValidTarget()
-                && context.GetDistanceToTarget() <= config.attackRange
-                && context.IsAttackOffCooldown();
-        }
-
         private void OnDrawGizmosSelected()
         {
             if (config != null)
@@ -209,6 +216,13 @@ namespace AI.Enemy
 
                 Gizmos.color = Color.red;
                 Gizmos.DrawWireSphere(transform.position, config.attackRange);
+            }
+
+            if (teleportPoint != null)
+            {
+                Gizmos.color = Color.magenta;
+                Gizmos.DrawWireSphere(teleportPoint.position, 0.4f);
+                Gizmos.DrawLine(transform.position, teleportPoint.position);
             }
 
             if (patrolPoints == null || patrolPoints.Length == 0)
