@@ -78,6 +78,15 @@ public class PlayerController : MonoBehaviour
 
     private void HandleLook()
     {
+        if (DialogueController.IsOpen)
+        {
+            horizontalVelocity = Vector3.zero;
+            gameManager.Walk(false, 1f);
+            animator.SetBool("Walking", false);
+            return;
+        }
+
+
         if (Cursor.lockState != CursorLockMode.Locked) return;
 
         Vector2 look = playerInput.actions["Look"].ReadValue<Vector2>();
