@@ -1,0 +1,612 @@
+CARICATURAS SINIESTRAS - Reporte de organización  29/11/2026 9:10:35 p. m.
+ESTADO: APLICADO
+Escena principal: Assets/Alejo/Mapa_caricaturas.unity
+
+== Duplicados (6) / Fuera de Assets (121)
+  DUPLICADO  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Hoja_puerta.controller  ->  se conserva Assets/Alejo/Animacion/Hoja_puerta.controller  (refs reasignadas: 0)
+  DUPLICADO  Assets/Alejo/FBX/Y Bot.fbx  ->  se conserva Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot.fbx  (refs reasignadas: 16)
+  DUPLICADO  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/elevador.fbx  ->  se conserva Assets/Alejo/FBX/elevador.fbx  (refs reasignadas: 0)
+  DUPLICADO  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/puerta_movil.fbx  ->  se conserva Assets/Alejo/FBX/puerta_movil.fbx  (refs reasignadas: 0)
+  DUPLICADO  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Prefabs/elevador.prefab  ->  se conserva Assets/Alejo/Prefabs/elevador.prefab  (refs reasignadas: 0)
+  DUPLICADO  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Prefabs/puerta_movil.prefab  ->  se conserva Assets/Alejo/Prefabs/puerta_movil.prefab  (refs reasignadas: 0)
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Office_Assets_Showroom.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Office_Assets_All_Combined.fbx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/01_Escritorio_Oficina.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/01_Escritorio_Oficina.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/02_Silla_Ejecutiva.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/02_Silla_Ejecutiva.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/03_Computadora_Monitor.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/03_Computadora_Monitor.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/04_Archivador_Metalico.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/04_Archivador_Metalico.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/05_Dispensador_Agua.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/05_Dispensador_Agua.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/06_Cafetera_Oficina.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/06_Cafetera_Oficina.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/07_Microondas_Oficina.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/07_Microondas_Oficina.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/08_Frigobar_Oficina.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/08_Frigobar_Oficina.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/09_Inodoro_Bano.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/09_Inodoro_Bano.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/10_Lavamanos_Mueble.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/10_Lavamanos_Mueble.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/11_Dispensadores_Bano.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/11_Dispensadores_Bano.obj
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/Office_Assets_All_Combined.mtl
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/Office_Assets_All_Combined.obj
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/01_Escritorio_Oficina.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/02_Silla_Ejecutiva.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/03_Computadora_Monitor.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/04_Archivador_Metalico.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/05_Dispensador_Agua.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/06_Cafetera_Oficina.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/07_Microondas_Oficina.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/08_Frigobar_Oficina.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/09_Inodoro_Bano.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/10_Lavamanos_Mueble.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/11_Dispensadores_Bano.png
+  FUERA DE ASSETS (Documentacion)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/Showroom_Overview.png
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/create_all_assets.py
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/generate_mystery_textures.py
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/generate_textures.py
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/populate_office_scene.py
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/update_mapa_upright.py
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_Displacement.jpg
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_NormalDX.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/01_Escritorio_Oficina.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/01_Escritorio_Oficina.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/02_Silla_Ejecutiva.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/02_Silla_Ejecutiva.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/03_Computadora_Monitor.blend
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/04_Archivador_Metalico.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/04_Archivador_Metalico.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/05_Dispensador_Agua.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/05_Dispensador_Agua.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/06_Cafetera_Oficina.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/06_Cafetera_Oficina.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/07_Microondas_Oficina.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/07_Microondas_Oficina.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/08_Frigobar_Oficina.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/08_Frigobar_Oficina.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/09_Inodoro_Bano.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/09_Inodoro_Bano.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/10_Lavamanos_Mueble.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/10_Lavamanos_Mueble.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/11_Dispensadores_Bano.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/11_Dispensadores_Bano.blend1
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_NormalDX.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Displacement.jpg
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_NormalDX.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_NormalDX.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_NormalDX.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Displacement.png
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_NormalDX.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_NormalDX.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Displacement.jpg
+  FUERA DE ASSETS (Fuentes_Blender)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.blend
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.mtlx
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.tres
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.usdc
+  FUERA DE ASSETS (_Respaldo_Limpieza)  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_NormalDX.jpg
+  PLANTILLA DE UNITY -> _Respaldo_Limpieza  Assets/TutorialInfo
+  PLANTILLA DE UNITY -> _Respaldo_Limpieza  Assets/Readme.asset
+
+== Reorganización (156)
+  Assets/Alejo/Mapa_caricaturas.unity  ->  Assets/_Juego/Escenas/Mapa_caricaturas.unity
+  Assets/Alejo/Animacion/Ascensor_Trigger.cs  ->  Assets/_Juego/Scripts/Arquitectura/Ascensor_Trigger.cs
+  Assets/Alejo/Animacion/Asensor.controller  ->  Assets/_Juego/Animaciones/Arquitectura/Asensor.controller
+  Assets/Alejo/Animacion/Hoja_puerta.controller  ->  Assets/_Juego/Animaciones/Arquitectura/Hoja_puerta.controller
+  Assets/Alejo/Animacion/PuertaTrigger.cs  ->  Assets/_Juego/Scripts/Arquitectura/PuertaTrigger.cs
+  Assets/Alejo/Animacion/Visagra.controller  ->  Assets/_Juego/Animaciones/Arquitectura/Visagra.controller
+  Assets/Alejo/Animacion/animación_asensor.anim  ->  Assets/_Juego/Animaciones/Arquitectura/animación_asensor.anim
+  Assets/Alejo/Animacion/animación_puerta.anim  ->  Assets/_Juego/Animaciones/Arquitectura/animación_puerta.anim
+  Assets/Alejo/Carpeta_Alejo/Mapa.unity  ->  Assets/_Juego/Escenas/Pruebas/Mapa.unity
+  Assets/Alejo/FBX/elevador.fbx  ->  Assets/_Juego/Modelos/Arquitectura/elevador.fbx
+  Assets/Alejo/FBX/puerta_movil.fbx  ->  Assets/_Juego/Modelos/Arquitectura/puerta_movil.fbx
+  Assets/Alejo/Material/Material_cristal.mat  ->  Assets/_Juego/Materiales/General/Material_cristal.mat
+  Assets/Alejo/Prefabs/elevador.prefab  ->  Assets/_Juego/Prefabs/Arquitectura/elevador.prefab
+  Assets/Alejo/Prefabs/puerta_movil.prefab  ->  Assets/_Juego/Prefabs/Arquitectura/puerta_movil.prefab
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/CameraSwitcher.cs  ->  Assets/_Juego/Scripts/Camara/CameraSwitcher.cs
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/PlayerAnimator.controller  ->  Assets/_Juego/Animaciones/Personajes/PlayerAnimator.controller
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/PlayerController.cs  ->  Assets/_Juego/Scripts/Personajes/PlayerController.cs
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Scena_muestra.unity  ->  Assets/_Juego/Escenas/Pruebas/Scena_muestra.unity
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Visagra.controller  ->  Assets/_Juego/Animaciones/Arquitectura/Visagra_2.controller
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot.fbx  ->  Assets/_Juego/Modelos/Personajes/Y Bot.fbx
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot@Idle.fbx  ->  Assets/_Juego/Modelos/Personajes/Y Bot@Idle.fbx
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot@Standard Run.fbx  ->  Assets/_Juego/Modelos/Personajes/Y Bot@Standard Run.fbx
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot@Standard Walk.fbx  ->  Assets/_Juego/Modelos/Personajes/Y Bot@Standard Walk.fbx
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Madera 1.mat  ->  Assets/_Juego/Materiales/General/Madera 1.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Madera_2.mat  ->  Assets/_Juego/Materiales/General/Madera_2.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_Piso.mat  ->  Assets/_Juego/Materiales/General/Material_Piso.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_pared_2.mat  ->  Assets/_Juego/Materiales/General/Material_pared_2.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_pared_baño 1.mat  ->  Assets/_Juego/Materiales/General/Material_pared_baño 1.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_pared_baño.mat  ->  Assets/_Juego/Materiales/General/Material_pared_baño.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Materiial_pared.mat  ->  Assets/_Juego/Materiales/General/Materiial_pared.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Pared_02.mat  ->  Assets/_Juego/Materiales/General/Pared_02.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Piso_Baños.mat  ->  Assets/_Juego/Materiales/General/Piso_Baños.mat
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Piso_general_1.mat  ->  Assets/_Juego/Materiales/General/Piso_general_1.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/01_Escritorio_Oficina.fbx  ->  Assets/_Juego/Modelos/Oficina/01_Escritorio_Oficina.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/02_Silla_Ejecutiva.fbx  ->  Assets/_Juego/Modelos/Oficina/02_Silla_Ejecutiva.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/03_Computadora_Monitor.fbx  ->  Assets/_Juego/Modelos/Oficina/03_Computadora_Monitor.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/04_Archivador_Metalico.fbx  ->  Assets/_Juego/Modelos/Oficina/04_Archivador_Metalico.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/05_Dispensador_Agua.fbx  ->  Assets/_Juego/Modelos/Oficina/05_Dispensador_Agua.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/06_Cafetera_Oficina.fbx  ->  Assets/_Juego/Modelos/Oficina/06_Cafetera_Oficina.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/07_Microondas_Oficina.fbx  ->  Assets/_Juego/Modelos/Oficina/07_Microondas_Oficina.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/08_Frigobar_Oficina.fbx  ->  Assets/_Juego/Modelos/Oficina/08_Frigobar_Oficina.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/09_Inodoro_Bano.fbx  ->  Assets/_Juego/Modelos/Oficina/09_Inodoro_Bano.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/10_Lavamanos_Mueble.fbx  ->  Assets/_Juego/Modelos/Oficina/10_Lavamanos_Mueble.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/11_Dispensadores_Bano.fbx  ->  Assets/_Juego/Modelos/Oficina/11_Dispensadores_Bano.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Escritorio_individual.fbx  ->  Assets/_Juego/Modelos/Oficina/Escritorio_individual.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Imagen.mat  ->  Assets/_Juego/Materiales/Oficina/Imagen.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera 1.mat  ->  Assets/_Juego/Materiales/Oficina/Madera 1.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera 2.mat  ->  Assets/_Juego/Materiales/Oficina/Madera 2.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera 3.mat  ->  Assets/_Juego/Materiales/Oficina/Madera 3.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera.mat  ->  Assets/_Juego/Materiales/Oficina/Madera.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Marco.mat  ->  Assets/_Juego/Materiales/Oficina/Marco.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Mesa_pequeña.fbx  ->  Assets/_Juego/Modelos/Oficina/Mesa_pequeña.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Mueble_largo_ofi.fbx  ->  Assets/_Juego/Modelos/Oficina/Mueble_largo_ofi.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Silla_pasltico.fbx  ->  Assets/_Juego/Modelos/Oficina/Silla_pasltico.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Sillon_individual.fbx  ->  Assets/_Juego/Modelos/Oficina/Sillon_individual.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.001.mat  ->  Assets/_Juego/Materiales/Oficina/Tapa.001.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.002.mat  ->  Assets/_Juego/Materiales/Oficina/Tapa.002.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.003.mat  ->  Assets/_Juego/Materiales/Oficina/Tapa.003.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.004.mat  ->  Assets/_Juego/Materiales/Oficina/Tapa.004.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.005.mat  ->  Assets/_Juego/Materiales/Oficina/Tapa.005.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.006.mat  ->  Assets/_Juego/Materiales/Oficina/Tapa.006.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.mat  ->  Assets/_Juego/Materiales/Oficina/Tapa.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Telefono.fbx  ->  Assets/_Juego/Modelos/Oficina/Telefono.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/biblioteca.fbx  ->  Assets/_Juego/Modelos/Oficina/biblioteca.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cafetera_1 1.fbx  ->  Assets/_Juego/Modelos/Oficina/cafetera_1 1.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cojin.001 1.mat  ->  Assets/_Juego/Materiales/Oficina/cojin.001 1.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cojin.001.mat  ->  Assets/_Juego/Materiales/Oficina/cojin.001.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cojin.009.mat  ->  Assets/_Juego/Materiales/Oficina/cojin.009.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/compu_01.fbx  ->  Assets/_Juego/Modelos/Oficina/compu_01.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/hojas.mat  ->  Assets/_Juego/Materiales/Oficina/hojas.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/libos_pila.fbx  ->  Assets/_Juego/Modelos/Oficina/libos_pila.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/libros.fbx  ->  Assets/_Juego/Modelos/Oficina/libros.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/marco_cuadro.fbx  ->  Assets/_Juego/Modelos/Oficina/marco_cuadro.fbx
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/0x1900-000000-80-0-0.mat  ->  Assets/_Juego/Materiales/Oficina/0x1900-000000-80-0-0.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/art_terror_ojos.mat  ->  Assets/_Juego/Materiales/Oficina/art_terror_ojos.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/art_terror_silueta.mat  ->  Assets/_Juego/Materiales/Oficina/art_terror_silueta.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/art_terror_simbolo.mat  ->  Assets/_Juego/Materiales/Oficina/art_terror_simbolo.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/barco.mat  ->  Assets/_Juego/Materiales/Oficina/barco.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/evidence_board.mat  ->  Assets/_Juego/Materiales/Oficina/evidence_board.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/images.mat  ->  Assets/_Juego/Materiales/Oficina/images.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/microwave_front.mat  ->  Assets/_Juego/Materiales/Oficina/microwave_front.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/screen_display.mat  ->  Assets/_Juego/Materiales/Oficina/screen_display.mat
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/0x1900-000000-80-0-0.jpg  ->  Assets/_Juego/Texturas/Oficina/0x1900-000000-80-0-0.jpg
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_ojos.png  ->  Assets/_Juego/Texturas/Oficina/art_terror_ojos.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_pasillo.png  ->  Assets/_Juego/Texturas/Oficina/art_terror_pasillo.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_silueta.png  ->  Assets/_Juego/Texturas/Oficina/art_terror_silueta.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_simbolo.png  ->  Assets/_Juego/Texturas/Oficina/art_terror_simbolo.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/barco.jpeg  ->  Assets/_Juego/Texturas/Oficina/barco.jpeg
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/cabinet_front.png  ->  Assets/_Juego/Texturas/Oficina/cabinet_front.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/cardboard_box.png  ->  Assets/_Juego/Texturas/Oficina/cardboard_box.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/ceramic_porcelain.png  ->  Assets/_Juego/Texturas/Oficina/ceramic_porcelain.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/coffee_machine_front.png  ->  Assets/_Juego/Texturas/Oficina/coffee_machine_front.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/dark_plastic.png  ->  Assets/_Juego/Texturas/Oficina/dark_plastic.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/evidence_board.png  ->  Assets/_Juego/Texturas/Oficina/evidence_board.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/extinguisher_label.png  ->  Assets/_Juego/Texturas/Oficina/extinguisher_label.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/fabric_chair.png  ->  Assets/_Juego/Texturas/Oficina/fabric_chair.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/images.jpeg  ->  Assets/_Juego/Texturas/Oficina/images.jpeg
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/lamp_ceiling_panel.png  ->  Assets/_Juego/Texturas/Oficina/lamp_ceiling_panel.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/metal_brushed.png  ->  Assets/_Juego/Texturas/Oficina/metal_brushed.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/microwave_front.png  ->  Assets/_Juego/Texturas/Oficina/microwave_front.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/mirror.png  ->  Assets/_Juego/Texturas/Oficina/mirror.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/screen_display.png  ->  Assets/_Juego/Texturas/Oficina/screen_display.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/subway_tiles.png  ->  Assets/_Juego/Texturas/Oficina/subway_tiles.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/top_secret_folder.png  ->  Assets/_Juego/Texturas/Oficina/top_secret_folder.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/water_jug.png  ->  Assets/_Juego/Texturas/Oficina/water_jug.png
+  Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/wood_desk.png  ->  Assets/_Juego/Texturas/Oficina/wood_desk.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038.png  ->  Assets/_Juego/Texturas/Pared_interior/Bricks038.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_AmbientOcclusion.jpg  ->  Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_AmbientOcclusion.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051.png  ->  Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Displacement.jpg  ->  Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Displacement.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D.png  ->  Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_AmbientOcclusion.jpg  ->  Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_AmbientOcclusion.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052.png  ->  Assets/_Juego/Texturas/Madera/Madera_1/Wood052.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_Displacement.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_Displacement.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013.png  ->  Assets/_Juego/Texturas/Madera/Madera_2/Wood013.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_Displacement.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_Displacement.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004.png  ->  Assets/_Juego/Texturas/Pared/Pared_1/Plaster004.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Color.png  ->  Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Color.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalDX.png  ->  Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalDX.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalGL.png  ->  Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalGL.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Roughness.png  ->  Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Roughness.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A.png  ->  Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Displacement.jpg  ->  Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Displacement.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074.png  ->  Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Displacement.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Displacement.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141.png  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalDX.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalDX.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Roughness.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014.png  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014.png
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Color.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Color.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Displacement.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Displacement.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_NormalGL.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_NormalGL.jpg
+  Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Roughness.jpg  ->  Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Roughness.jpg
+
+== Log
+Referencias actualizadas: Assets/Alejo/Mapa_caricaturas.unity
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Hoja_puerta.controller -> _Respaldo_Limpieza/Duplicados/Alejo/Carpeta_Alejo/Alejo Scene/Hoja_puerta.controller
+FUERA DE ASSETS Assets/Alejo/FBX/Y Bot.fbx -> _Respaldo_Limpieza/Duplicados/Alejo/FBX/Y Bot.fbx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/elevador.fbx -> _Respaldo_Limpieza/Duplicados/Alejo/Carpeta_Alejo/Office_Assets/FBX/elevador.fbx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/puerta_movil.fbx -> _Respaldo_Limpieza/Duplicados/Alejo/Carpeta_Alejo/Office_Assets/FBX/puerta_movil.fbx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Prefabs/elevador.prefab -> _Respaldo_Limpieza/Duplicados/Alejo/Carpeta_Alejo/Alejo Scene/Prefabs/elevador.prefab
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Prefabs/puerta_movil.prefab -> _Respaldo_Limpieza/Duplicados/Alejo/Carpeta_Alejo/Alejo Scene/Prefabs/puerta_movil.prefab
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Office_Assets_Showroom.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Office_Assets_Showroom.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Office_Assets_All_Combined.fbx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/FBX/Office_Assets_All_Combined.fbx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/01_Escritorio_Oficina.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/01_Escritorio_Oficina.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/01_Escritorio_Oficina.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/01_Escritorio_Oficina.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/02_Silla_Ejecutiva.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/02_Silla_Ejecutiva.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/02_Silla_Ejecutiva.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/02_Silla_Ejecutiva.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/03_Computadora_Monitor.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/03_Computadora_Monitor.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/03_Computadora_Monitor.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/03_Computadora_Monitor.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/04_Archivador_Metalico.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/04_Archivador_Metalico.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/04_Archivador_Metalico.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/04_Archivador_Metalico.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/05_Dispensador_Agua.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/05_Dispensador_Agua.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/05_Dispensador_Agua.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/05_Dispensador_Agua.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/06_Cafetera_Oficina.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/06_Cafetera_Oficina.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/06_Cafetera_Oficina.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/06_Cafetera_Oficina.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/07_Microondas_Oficina.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/07_Microondas_Oficina.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/07_Microondas_Oficina.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/07_Microondas_Oficina.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/08_Frigobar_Oficina.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/08_Frigobar_Oficina.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/08_Frigobar_Oficina.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/08_Frigobar_Oficina.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/09_Inodoro_Bano.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/09_Inodoro_Bano.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/09_Inodoro_Bano.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/09_Inodoro_Bano.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/10_Lavamanos_Mueble.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/10_Lavamanos_Mueble.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/10_Lavamanos_Mueble.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/10_Lavamanos_Mueble.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/11_Dispensadores_Bano.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/11_Dispensadores_Bano.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/11_Dispensadores_Bano.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/11_Dispensadores_Bano.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/Office_Assets_All_Combined.mtl -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/Office_Assets_All_Combined.mtl
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ/Office_Assets_All_Combined.obj -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/OBJ/Office_Assets_All_Combined.obj
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/01_Escritorio_Oficina.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/01_Escritorio_Oficina.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/02_Silla_Ejecutiva.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/02_Silla_Ejecutiva.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/03_Computadora_Monitor.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/03_Computadora_Monitor.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/04_Archivador_Metalico.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/04_Archivador_Metalico.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/05_Dispensador_Agua.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/05_Dispensador_Agua.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/06_Cafetera_Oficina.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/06_Cafetera_Oficina.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/07_Microondas_Oficina.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/07_Microondas_Oficina.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/08_Frigobar_Oficina.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/08_Frigobar_Oficina.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/09_Inodoro_Bano.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/09_Inodoro_Bano.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/10_Lavamanos_Mueble.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/10_Lavamanos_Mueble.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/11_Dispensadores_Bano.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/11_Dispensadores_Bano.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders/Showroom_Overview.png -> Documentacion/Alejo/Carpeta_Alejo/Office_Assets/Renders/Showroom_Overview.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/create_all_assets.py -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Scripts/create_all_assets.py
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/generate_mystery_textures.py -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Scripts/generate_mystery_textures.py
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/generate_textures.py -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Scripts/generate_textures.py
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/populate_office_scene.py -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Scripts/populate_office_scene.py
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts/update_mapa_upright.py -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Scripts/update_mapa_upright.py
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_Displacement.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_Displacement.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/01_Escritorio_Oficina.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/01_Escritorio_Oficina.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/01_Escritorio_Oficina.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/01_Escritorio_Oficina.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/02_Silla_Ejecutiva.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/02_Silla_Ejecutiva.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/02_Silla_Ejecutiva.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/02_Silla_Ejecutiva.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/03_Computadora_Monitor.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/03_Computadora_Monitor.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/04_Archivador_Metalico.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/04_Archivador_Metalico.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/04_Archivador_Metalico.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/04_Archivador_Metalico.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/05_Dispensador_Agua.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/05_Dispensador_Agua.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/05_Dispensador_Agua.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/05_Dispensador_Agua.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/06_Cafetera_Oficina.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/06_Cafetera_Oficina.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/06_Cafetera_Oficina.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/06_Cafetera_Oficina.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/07_Microondas_Oficina.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/07_Microondas_Oficina.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/07_Microondas_Oficina.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/07_Microondas_Oficina.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/08_Frigobar_Oficina.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/08_Frigobar_Oficina.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/08_Frigobar_Oficina.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/08_Frigobar_Oficina.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/09_Inodoro_Bano.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/09_Inodoro_Bano.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/09_Inodoro_Bano.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/09_Inodoro_Bano.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/10_Lavamanos_Mueble.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/10_Lavamanos_Mueble.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/10_Lavamanos_Mueble.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/10_Lavamanos_Mueble.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/11_Dispensadores_Bano.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/11_Dispensadores_Bano.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/11_Dispensadores_Bano.blend1 -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual/11_Dispensadores_Bano.blend1
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Displacement.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Displacement.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Displacement.png -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Displacement.png
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Displacement.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Displacement.jpg
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.blend -> Fuentes_Blender/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.blend
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.mtlx -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.mtlx
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.tres -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.tres
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.usdc -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG.usdc
+FUERA DE ASSETS Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_NormalDX.jpg -> _Respaldo_Limpieza/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_NormalDX.jpg
+FUERA DE ASSETS Assets/TutorialInfo/Layout.wlt -> _Respaldo_Limpieza/TutorialInfo/Layout.wlt
+FUERA DE ASSETS Assets/TutorialInfo/Icons/URP.png -> _Respaldo_Limpieza/TutorialInfo/Icons/URP.png
+FUERA DE ASSETS Assets/TutorialInfo/Scripts/Readme.cs -> _Respaldo_Limpieza/TutorialInfo/Scripts/Readme.cs
+FUERA DE ASSETS Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs -> _Respaldo_Limpieza/TutorialInfo/Scripts/Editor/ReadmeEditor.cs
+FUERA DE ASSETS Assets/Readme.asset -> _Respaldo_Limpieza/Readme.asset
+MOVIDO Assets/Alejo/Mapa_caricaturas.unity -> Assets/_Juego/Escenas/Mapa_caricaturas.unity
+MOVIDO Assets/Alejo/Animacion/Ascensor_Trigger.cs -> Assets/_Juego/Scripts/Arquitectura/Ascensor_Trigger.cs
+MOVIDO Assets/Alejo/Animacion/Asensor.controller -> Assets/_Juego/Animaciones/Arquitectura/Asensor.controller
+MOVIDO Assets/Alejo/Animacion/Hoja_puerta.controller -> Assets/_Juego/Animaciones/Arquitectura/Hoja_puerta.controller
+MOVIDO Assets/Alejo/Animacion/PuertaTrigger.cs -> Assets/_Juego/Scripts/Arquitectura/PuertaTrigger.cs
+MOVIDO Assets/Alejo/Animacion/Visagra.controller -> Assets/_Juego/Animaciones/Arquitectura/Visagra.controller
+MOVIDO Assets/Alejo/Animacion/animación_asensor.anim -> Assets/_Juego/Animaciones/Arquitectura/animación_asensor.anim
+MOVIDO Assets/Alejo/Animacion/animación_puerta.anim -> Assets/_Juego/Animaciones/Arquitectura/animación_puerta.anim
+MOVIDO Assets/Alejo/Carpeta_Alejo/Mapa.unity -> Assets/_Juego/Escenas/Pruebas/Mapa.unity
+MOVIDO Assets/Alejo/FBX/elevador.fbx -> Assets/_Juego/Modelos/Arquitectura/elevador.fbx
+MOVIDO Assets/Alejo/FBX/puerta_movil.fbx -> Assets/_Juego/Modelos/Arquitectura/puerta_movil.fbx
+MOVIDO Assets/Alejo/Material/Material_cristal.mat -> Assets/_Juego/Materiales/General/Material_cristal.mat
+MOVIDO Assets/Alejo/Prefabs/elevador.prefab -> Assets/_Juego/Prefabs/Arquitectura/elevador.prefab
+MOVIDO Assets/Alejo/Prefabs/puerta_movil.prefab -> Assets/_Juego/Prefabs/Arquitectura/puerta_movil.prefab
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/CameraSwitcher.cs -> Assets/_Juego/Scripts/Camara/CameraSwitcher.cs
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/PlayerAnimator.controller -> Assets/_Juego/Animaciones/Personajes/PlayerAnimator.controller
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/PlayerController.cs -> Assets/_Juego/Scripts/Personajes/PlayerController.cs
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Scena_muestra.unity -> Assets/_Juego/Escenas/Pruebas/Scena_muestra.unity
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Visagra.controller -> Assets/_Juego/Animaciones/Arquitectura/Visagra_2.controller
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot.fbx -> Assets/_Juego/Modelos/Personajes/Y Bot.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot@Idle.fbx -> Assets/_Juego/Modelos/Personajes/Y Bot@Idle.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot@Standard Run.fbx -> Assets/_Juego/Modelos/Personajes/Y Bot@Standard Run.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Y Bot@Standard Walk.fbx -> Assets/_Juego/Modelos/Personajes/Y Bot@Standard Walk.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Madera 1.mat -> Assets/_Juego/Materiales/General/Madera 1.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Madera_2.mat -> Assets/_Juego/Materiales/General/Madera_2.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_Piso.mat -> Assets/_Juego/Materiales/General/Material_Piso.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_pared_2.mat -> Assets/_Juego/Materiales/General/Material_pared_2.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_pared_baño 1.mat -> Assets/_Juego/Materiales/General/Material_pared_baño 1.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Material_pared_baño.mat -> Assets/_Juego/Materiales/General/Material_pared_baño.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Materiial_pared.mat -> Assets/_Juego/Materiales/General/Materiial_pared.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Pared_02.mat -> Assets/_Juego/Materiales/General/Pared_02.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Piso_Baños.mat -> Assets/_Juego/Materiales/General/Piso_Baños.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials/Piso_general_1.mat -> Assets/_Juego/Materiales/General/Piso_general_1.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/01_Escritorio_Oficina.fbx -> Assets/_Juego/Modelos/Oficina/01_Escritorio_Oficina.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/02_Silla_Ejecutiva.fbx -> Assets/_Juego/Modelos/Oficina/02_Silla_Ejecutiva.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/03_Computadora_Monitor.fbx -> Assets/_Juego/Modelos/Oficina/03_Computadora_Monitor.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/04_Archivador_Metalico.fbx -> Assets/_Juego/Modelos/Oficina/04_Archivador_Metalico.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/05_Dispensador_Agua.fbx -> Assets/_Juego/Modelos/Oficina/05_Dispensador_Agua.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/06_Cafetera_Oficina.fbx -> Assets/_Juego/Modelos/Oficina/06_Cafetera_Oficina.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/07_Microondas_Oficina.fbx -> Assets/_Juego/Modelos/Oficina/07_Microondas_Oficina.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/08_Frigobar_Oficina.fbx -> Assets/_Juego/Modelos/Oficina/08_Frigobar_Oficina.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/09_Inodoro_Bano.fbx -> Assets/_Juego/Modelos/Oficina/09_Inodoro_Bano.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/10_Lavamanos_Mueble.fbx -> Assets/_Juego/Modelos/Oficina/10_Lavamanos_Mueble.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/11_Dispensadores_Bano.fbx -> Assets/_Juego/Modelos/Oficina/11_Dispensadores_Bano.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Escritorio_individual.fbx -> Assets/_Juego/Modelos/Oficina/Escritorio_individual.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Imagen.mat -> Assets/_Juego/Materiales/Oficina/Imagen.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera 1.mat -> Assets/_Juego/Materiales/Oficina/Madera 1.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera 2.mat -> Assets/_Juego/Materiales/Oficina/Madera 2.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera 3.mat -> Assets/_Juego/Materiales/Oficina/Madera 3.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Madera.mat -> Assets/_Juego/Materiales/Oficina/Madera.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Marco.mat -> Assets/_Juego/Materiales/Oficina/Marco.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Mesa_pequeña.fbx -> Assets/_Juego/Modelos/Oficina/Mesa_pequeña.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Mueble_largo_ofi.fbx -> Assets/_Juego/Modelos/Oficina/Mueble_largo_ofi.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Silla_pasltico.fbx -> Assets/_Juego/Modelos/Oficina/Silla_pasltico.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Sillon_individual.fbx -> Assets/_Juego/Modelos/Oficina/Sillon_individual.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.001.mat -> Assets/_Juego/Materiales/Oficina/Tapa.001.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.002.mat -> Assets/_Juego/Materiales/Oficina/Tapa.002.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.003.mat -> Assets/_Juego/Materiales/Oficina/Tapa.003.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.004.mat -> Assets/_Juego/Materiales/Oficina/Tapa.004.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.005.mat -> Assets/_Juego/Materiales/Oficina/Tapa.005.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.006.mat -> Assets/_Juego/Materiales/Oficina/Tapa.006.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Tapa.mat -> Assets/_Juego/Materiales/Oficina/Tapa.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/Telefono.fbx -> Assets/_Juego/Modelos/Oficina/Telefono.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/biblioteca.fbx -> Assets/_Juego/Modelos/Oficina/biblioteca.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cafetera_1 1.fbx -> Assets/_Juego/Modelos/Oficina/cafetera_1 1.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cojin.001 1.mat -> Assets/_Juego/Materiales/Oficina/cojin.001 1.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cojin.001.mat -> Assets/_Juego/Materiales/Oficina/cojin.001.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/cojin.009.mat -> Assets/_Juego/Materiales/Oficina/cojin.009.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/compu_01.fbx -> Assets/_Juego/Modelos/Oficina/compu_01.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/hojas.mat -> Assets/_Juego/Materiales/Oficina/hojas.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/libos_pila.fbx -> Assets/_Juego/Modelos/Oficina/libos_pila.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/libros.fbx -> Assets/_Juego/Modelos/Oficina/libros.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX/marco_cuadro.fbx -> Assets/_Juego/Modelos/Oficina/marco_cuadro.fbx
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/0x1900-000000-80-0-0.mat -> Assets/_Juego/Materiales/Oficina/0x1900-000000-80-0-0.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/art_terror_ojos.mat -> Assets/_Juego/Materiales/Oficina/art_terror_ojos.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/art_terror_silueta.mat -> Assets/_Juego/Materiales/Oficina/art_terror_silueta.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/art_terror_simbolo.mat -> Assets/_Juego/Materiales/Oficina/art_terror_simbolo.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/barco.mat -> Assets/_Juego/Materiales/Oficina/barco.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/evidence_board.mat -> Assets/_Juego/Materiales/Oficina/evidence_board.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/images.mat -> Assets/_Juego/Materiales/Oficina/images.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/microwave_front.mat -> Assets/_Juego/Materiales/Oficina/microwave_front.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials/screen_display.mat -> Assets/_Juego/Materiales/Oficina/screen_display.mat
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/0x1900-000000-80-0-0.jpg -> Assets/_Juego/Texturas/Oficina/0x1900-000000-80-0-0.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_ojos.png -> Assets/_Juego/Texturas/Oficina/art_terror_ojos.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_pasillo.png -> Assets/_Juego/Texturas/Oficina/art_terror_pasillo.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_silueta.png -> Assets/_Juego/Texturas/Oficina/art_terror_silueta.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/art_terror_simbolo.png -> Assets/_Juego/Texturas/Oficina/art_terror_simbolo.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/barco.jpeg -> Assets/_Juego/Texturas/Oficina/barco.jpeg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/cabinet_front.png -> Assets/_Juego/Texturas/Oficina/cabinet_front.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/cardboard_box.png -> Assets/_Juego/Texturas/Oficina/cardboard_box.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/ceramic_porcelain.png -> Assets/_Juego/Texturas/Oficina/ceramic_porcelain.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/coffee_machine_front.png -> Assets/_Juego/Texturas/Oficina/coffee_machine_front.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/dark_plastic.png -> Assets/_Juego/Texturas/Oficina/dark_plastic.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/evidence_board.png -> Assets/_Juego/Texturas/Oficina/evidence_board.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/extinguisher_label.png -> Assets/_Juego/Texturas/Oficina/extinguisher_label.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/fabric_chair.png -> Assets/_Juego/Texturas/Oficina/fabric_chair.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/images.jpeg -> Assets/_Juego/Texturas/Oficina/images.jpeg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/lamp_ceiling_panel.png -> Assets/_Juego/Texturas/Oficina/lamp_ceiling_panel.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/metal_brushed.png -> Assets/_Juego/Texturas/Oficina/metal_brushed.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/microwave_front.png -> Assets/_Juego/Texturas/Oficina/microwave_front.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/mirror.png -> Assets/_Juego/Texturas/Oficina/mirror.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/screen_display.png -> Assets/_Juego/Texturas/Oficina/screen_display.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/subway_tiles.png -> Assets/_Juego/Texturas/Oficina/subway_tiles.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/top_secret_folder.png -> Assets/_Juego/Texturas/Oficina/top_secret_folder.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/water_jug.png -> Assets/_Juego/Texturas/Oficina/water_jug.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures/wood_desk.png -> Assets/_Juego/Texturas/Oficina/wood_desk.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038.png -> Assets/_Juego/Texturas/Pared_interior/Bricks038.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_AmbientOcclusion.jpg -> Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_AmbientOcclusion.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior/Bricks038_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Pared_interior/Bricks038_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051.png -> Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Displacement.jpg -> Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Displacement.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Baños/Gris_blanca/Tiles051_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D.png -> Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_AmbientOcclusion.jpg -> Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_AmbientOcclusion.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Baños/Verde_azul/Tiles132D_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052.png -> Assets/_Juego/Texturas/Madera/Madera_1/Wood052.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_Displacement.jpg -> Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_Displacement.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1/Wood052_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Madera/Madera_1/Wood052_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013.png -> Assets/_Juego/Texturas/Madera/Madera_2/Wood013.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_Displacement.jpg -> Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_Displacement.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2/Wood013_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Madera/Madera_2/Wood013_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004.png -> Assets/_Juego/Texturas/Pared/Pared_1/Plaster004.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Color.png -> Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Color.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalDX.png -> Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalDX.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalGL.png -> Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_NormalGL.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Roughness.png -> Assets/_Juego/Texturas/Pared/Pared_1/Plaster004_2K-PNG_Roughness.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A.png -> Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Displacement.jpg -> Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Displacement.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Pared/Pared_2/Wallpaper001A_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074.png -> Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Displacement.jpg -> Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Displacement.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Piso/Piso_baños/Tiles074_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141.png -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalDX.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalDX.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_1/Tiles141_2K-JPG_Roughness.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014.png -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014.png
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Color.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Color.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Displacement.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Displacement.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_NormalGL.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_NormalGL.jpg
+MOVIDO Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Roughness.jpg -> Assets/_Juego/Texturas/Piso/Piso_general/Piso_2/Marble014_2K-JPG_Roughness.jpg
+Carpeta vacía eliminada: Assets/Alejo/Animacion
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Animacion
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Enemy
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Materials
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Prefabs
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Gris_blanca
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños/Verde_azul
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Baños
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_1
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera/Madera_2
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Madera
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_1
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared/Pared_2
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Pared_interior
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_baños
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_1
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general/Piso_2
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso/Piso_general
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas/Piso
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene/Texturas
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Alejo Scene
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend/Individual
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/Blend
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/FBX
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/Materials
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/OBJ
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/Renders
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/Scripts
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets/Textures
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo/Office_Assets
+Carpeta vacía eliminada: Assets/Alejo/Carpeta_Alejo
+Carpeta vacía eliminada: Assets/Alejo/FBX
+Carpeta vacía eliminada: Assets/Alejo/Material
+Carpeta vacía eliminada: Assets/Alejo/Prefabs
+Carpeta vacía eliminada: Assets/TutorialInfo/Icons
+Carpeta vacía eliminada: Assets/TutorialInfo/Scripts/Editor
+Carpeta vacía eliminada: Assets/TutorialInfo/Scripts
+Carpeta vacía eliminada: Assets/TutorialInfo
