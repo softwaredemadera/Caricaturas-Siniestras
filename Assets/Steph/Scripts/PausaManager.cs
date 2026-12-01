@@ -19,6 +19,9 @@ public class PausaManager : MonoBehaviour
     [Header("Referencia al canvas InGame")]
     [SerializeField] private GameObject hudInGame;
 
+    [Header("Referencia a objeto bateria")]
+    [SerializeField] private GameObject bateria;
+
     private bool isPaused;
 
     // Referencia a script PanelTransition
@@ -49,7 +52,11 @@ public class PausaManager : MonoBehaviour
 
     private void ShowPanel(GameObject panelToShow)
     {
-        panelTransition.ShowPanel(panels, panelToShow);
+        panelTransition.ShowPanel(panels, panelToShow, () =>
+        {
+            if (bateria != null)
+                bateria.SetActive(panelToShow == pauseMenuPanel);
+        });
     }
 
     // Methods to show different panels

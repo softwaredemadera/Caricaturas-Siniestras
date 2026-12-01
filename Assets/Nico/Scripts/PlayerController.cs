@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpHeight = 1.1f;
     [SerializeField] private float gravity = -20f;
 
+    [SerializeField] private Animator animator;
+
     [Header("Cámara")]
     [SerializeField] private float mouseSensitivity = 0.1f;
     [SerializeField] private float gamepadSensitivity = 120f;
@@ -58,9 +60,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame) //daño provisional para probar el efecto
+        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame) //daño provisional para probar el efecto
         {
-            health -= maxHealth * 0.45f;
+            health -= maxHealth * 0.48f;
             gameManager.SetHealth(health, maxHealth);
         }
 
@@ -109,6 +111,7 @@ public class PlayerController : MonoBehaviour
         bool isMoving = input != Vector2.zero && controller.isGrounded; //logica para activar el sonido de pasos solo cuando el jugador se mueve y está en el suelo
         float speedSteps = playerInput.actions["Sprint"].IsPressed() ? 2f : 1f;
         gameManager.Walk(isMoving, speedSteps);
+        animator.SetBool("Walking", isMoving); 
 
         // Gravedad y salto
         if (controller.isGrounded && verticalVelocity < 0f)

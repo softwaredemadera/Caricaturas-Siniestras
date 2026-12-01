@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using System;
 
 public class PanelTransition : MonoBehaviour
 {
@@ -13,53 +14,63 @@ public class PanelTransition : MonoBehaviour
 
     public Coroutine transition;
 
-    // Prevents that there are multiple transitions at the same time
-    public void ShowPanel(GameObject[] panels, GameObject panelToShow)
+    // Inicia el cambio de panel y evita que se ejecuten dos transiciones a la vez
+    public void ShowPanel(GameObject[] panels, GameObject panelToShow, Action onPanelChanged = null)
     {
+        // Si ya hay una transición en curso, la detiene
         if (transition != null)
             StopCoroutine(transition);
 
-        transition = StartCoroutine(ShowPanelRoutine(panels, panelToShow));
+        // Inicia la transición y guarda su referencia
+        transition = StartCoroutine(ShowPanelRoutine(panels, panelToShow, onPanelChanged));
     }
 
-    // Coroutine to handle panel transitions with fade effect
-    private IEnumerator ShowPanelRoutine(GameObject[] panels, GameObject panelToShow)
+    // Cambia los paneles y aplica el efecto de fundido de entrada
+    private IEnumerator ShowPanelRoutine(GameObject[] panels, GameObject panelToShow, Action onPanelChanged)
     {
-        // Wait for a short delay
+        // Espera un instante antes de cambiar de panel
         yield return new WaitForSecondsRealtime(clickDelay);
 
-        // Call event system if there is one
+        // Quita la selección actual del EventSystem, si existe
         EventSystem.current?.SetSelectedGameObject(null);
 
-        // Activate the target panel
+        // Activa únicamente el panel elegido
         foreach (GameObject panel in panels)
             panel.SetActive(panel == panelToShow);
 
-        // Get the CanvasGroup component for fade effect
+        // Ejecuta la acción opcional para avisar que los paneles ya cambiaron
+        onPanelChanged?.Invoke();
+
+        // Obtiene el CanvasGroup del panel para controlar su transparencia
         CanvasGroup group = panelToShow.GetComponent<CanvasGroup>();
 
-        // Panel starts fully transparent for fade-in effect
+        // Empieza con el panel totalmente transparente
         group.alpha = 0f;
 
-        // Fade in the panel over the specified duration
+        // Lleva la cuenta del tiempo transcurrido durante el fundido
         float elapsedTime = 0f;
 
-        // Repeat until the elapsed time reaches the fade duration
+        // Repite hasta completar la duración del fundido
         while (elapsedTime < fadeDuration)
         {
-            // Increment elapsed time since the last frame
+            // Suma el tiempo transcurrido desde el último fotograma
+            // Se usa tiempo no escalado para que funcione también durante la pausa
             elapsedTime += Time.unscaledDeltaTime;
-            // Transform the fade to a value between 0 and 1 based on elapsed time
-            
+
+            // Convierte el tiempo transcurrido en un progreso entre 0 y 1
             float progress = Mathf.Clamp01(elapsedTime / fadeDuration);
+
+            // Evalúa la curva para determinar la transparencia de este fotograma
             group.alpha = Mathf.Clamp01(fadeCurve.Evaluate(progress));
-            // Wait for the next frame to update the fade effect
+
+            // Espera al siguiente fotograma para continuar el fundido
             yield return null;
         }
 
-        // Ensure the panel is fully visible at the end of the fade
+        // Asegura que el panel termine completamente visible
         group.alpha = 1f;
 
+        // Indica que la transición terminó
         transition = null;
     }
 }
