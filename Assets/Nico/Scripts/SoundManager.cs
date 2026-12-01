@@ -8,10 +8,22 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioSource mechanismSound;
     [SerializeField] private AudioSource recordingNoiseSound;
     [SerializeField] private AudioSource stepSound;
+    [SerializeField] private AudioSource dialogueSound;
+    [SerializeField] private AudioSource elevatorSound;
 
     [Header("Musica")]
     [SerializeField] private AudioSource suspenseMusic;
     [SerializeField] private AudioSource actionMusic;
+
+    [Header("Pitch del diálogo")]
+    [SerializeField] private int shortLimit = 30;    // hasta aquí: corta
+    [SerializeField] private int mediumLimit = 60;   // hasta aquí: media
+    [SerializeField] private int longLimit = 100;    // hasta aquí: larga
+
+    [SerializeField] private float shortPitch = 0.85f;
+    [SerializeField] private float mediumPitch = 0.95f;
+    [SerializeField] private float longPitch = 1.1f;
+    [SerializeField] private float veryLongPitch = 1.25f;
     Coroutine stepCoroutine;
     private float stepSpeed = 1f;
     void Start()
@@ -78,6 +90,9 @@ public class SoundManager : MonoBehaviour
             case "recordingNoise":
                 PlaySound(recordingNoiseSound);
                 break;
+            case "elevator":
+                PlaySound(elevatorSound);
+                break;
         }
     }
 
@@ -93,6 +108,26 @@ public class SoundManager : MonoBehaviour
         if (stepCoroutine == null) return;
         StopCoroutine(stepCoroutine);
         stepCoroutine = null;
+    }
+
+    public void StartDialogueSound(int characterCount)
+    {
+        if (characterCount <= shortLimit)
+            dialogueSound.pitch = shortPitch;
+        else if (characterCount <= mediumLimit)
+            dialogueSound.pitch = mediumPitch;
+        else if (characterCount <= longLimit)
+            dialogueSound.pitch = longPitch;
+        else
+            dialogueSound.pitch = veryLongPitch;
+
+        dialogueSound.loop = true;
+        if (!dialogueSound.isPlaying) dialogueSound.Play();
+    }
+
+    public void StopDialogueSound()
+    {
+        dialogueSound.Stop();
     }
 
     IEnumerator CoroutineWalk()

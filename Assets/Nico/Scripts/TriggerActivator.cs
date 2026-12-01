@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+
 [RequireComponent(typeof(Collider))]
 public class TriggerActivator : MonoBehaviour
 {
@@ -8,7 +9,8 @@ public class TriggerActivator : MonoBehaviour
     {
         Appear,     // SetActive(true)
         Disappear,  // SetActive(false)
-        Toggle      // invierte el estado actual
+        Toggle,     // invierte el estado actual
+        Dialogue    // activa el objeto, pausa y reproduce las líneas (dejar al final)
     }
 
     [Serializable]
@@ -16,10 +18,17 @@ public class TriggerActivator : MonoBehaviour
     {
         public GameObject target;
         public ActionType action = ActionType.Appear;
+
+        [Tooltip("Solo se usa con la acción Dialogue")]
+        [TextArea(2, 5)]
+        public List<string> dialogueLines = new List<string>();
     }
 
     [Header("Objetos a afectar")]
     [SerializeField] private List<TargetAction> targets = new List<TargetAction>();
+
+    [Header("Diálogos")]
+    private DialogueController dialogueController;
 
     [Header("Comportamiento")]
     [Tooltip("Activado: se dispara cada vez que el jugador entra. Desactivado: solo la primera vez.")]
@@ -35,6 +44,12 @@ public class TriggerActivator : MonoBehaviour
     {
         Collider col = GetComponent<Collider>();
         if (col != null) col.isTrigger = true;
+    }
+
+    private void Awake()
+    {
+        if (dialogueController == null)
+            dialogueController = FindFirstObjectByType<DialogueController>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -64,6 +79,12 @@ public class TriggerActivator : MonoBehaviour
                     break;
                 case ActionType.Toggle:
                     item.target.SetActive(!item.target.activeSelf);
+                    break;
+                case ActionType.Dialogue:
+                    if (dialogueController != null)
+                        dialogueController.StartDialogue(item.target, item.dialogueLines);
+                    else
+                        Debug.LogWarning("No hay un DialogueController en la escena", this);
                     break;
             }
         }

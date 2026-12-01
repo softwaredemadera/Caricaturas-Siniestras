@@ -21,6 +21,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void OpenElevator()
+    {
+        soundManager.PlaySound("elevator");
+    }
+
     public void chooseDamagedUI(float health, float maxHealth)
     {
         float healthPercentage = health / maxHealth;
@@ -29,6 +34,7 @@ public class GameManager : MonoBehaviour
         {
             damageUIController.ShowMuerto();
             //soundManager.PlaySound("death");
+            soundManager.PlaySound("hit");
             soundManager.IncreaseNoiseSound();
         }
         else if (healthPercentage <= 0.3f)
