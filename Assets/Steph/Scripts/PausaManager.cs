@@ -111,12 +111,11 @@ public class PausaManager : MonoBehaviour
     // Pause the game
     public void ShowPauseMenu()
     {
-        if (cameraPivot != null)
-            gameplayViewRotation = cameraPivot.localRotation;
-
         hudInGame.SetActive(false);
         SetPauseCameraVisible(true);
-        pauseCameraAnimation.ShowPauseCamera();
+
+        if (pauseCameraAnimation != null)
+            pauseCameraAnimation.ShowPauseCamera();
 
         // Libera el cursor
         Cursor.lockState = CursorLockMode.None;
@@ -136,8 +135,13 @@ public class PausaManager : MonoBehaviour
 
         AnimateView(pauseRotation);
 
+        // Oculta al instante el jugador cercano
+        if (pauseCameraAnimation != null)
+            pauseCameraAnimation.HideTouchingProps();
+
         // Detiene el tiempo
         Time.timeScale = 0f;
+
     }
 
     public void BackToPause()
@@ -168,6 +172,9 @@ public class PausaManager : MonoBehaviour
             // Devuelve el control del cursor al jugador
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+
+            if (pauseCameraAnimation != null)
+                pauseCameraAnimation.RestoreHiddenProps();
 
             RestoreGameplayView();
 
@@ -210,6 +217,15 @@ public class PausaManager : MonoBehaviour
             StopCoroutine(viewTransition);
 
         viewTransition = StartCoroutine(RotateView(targetRotation));
+    }
+
+    private IEnumerator HidePropsAfterTransition()
+    {
+        float waitTime = Mathf.Max(0.05f, viewTransitionDuration);
+        yield return new WaitForSecondsRealtime(waitTime);
+
+        if (isPaused && pauseCameraAnimation != null)
+            pauseCameraAnimation.HideTouchingProps();
     }
 
     private IEnumerator RotateView(Quaternion targetRotation)

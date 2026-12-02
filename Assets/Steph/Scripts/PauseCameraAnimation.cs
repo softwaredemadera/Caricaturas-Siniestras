@@ -21,6 +21,17 @@ public class PauseCameraAnimation : MonoBehaviour
     [SerializeField] private float surfaceClearance = 0.08f;
     [SerializeField] private float viewCheckDistance = 2f;
 
+    [Header("Ocultar props que tocan la cámara en pausa")]
+    [SerializeField] private LayerMask protectedStructureMask;
+    [SerializeField] private float touchCheckRadius = 0.25f;
+
+    [SerializeField] private Transform playerTransform;
+    [SerializeField] private float hidePlayerDistance = 2.5f;
+    [SerializeField] private Transform pauseCameraVisual;
+    private readonly System.Collections.Generic.List<Renderer> hiddenRenderers = new();
+
+
+
     // Poses que se guardan al comenzar la escena
     private Vector3 pausePosition;
     private Quaternion pauseRotation;
@@ -167,6 +178,86 @@ public class PauseCameraAnimation : MonoBehaviour
             : targetWorldPosition;
     }
 
+    public void HideTouchingProps()
+    {
+        RestoreHiddenProps();
+
+        Transform originTransform = pauseCameraVisual != null
+            ? pauseCameraVisual
+            : pauseCameraMotion;
+
+        if (originTransform == null)
+            return;
+
+        Vector3 checkOrigin = originTransform.position;
+        float radius = Mathf.Max(0.1f, touchCheckRadius);
+
+        Collider[] hits = Physics.OverlapSphere(
+            checkOrigin,
+            radius,
+            obstructionMask,
+            QueryTriggerInteraction.Ignore);
+
+        foreach (Collider hit in hits)
+        {
+            if (hit == null)
+                continue;
+
+            int layerBit = 1 << hit.gameObject.layer;
+            if ((protectedStructureMask.value & layerBit) != 0)
+                continue;
+
+            if (hit.transform == pauseCameraMotion || hit.transform.IsChildOf(pauseCameraMotion))
+                continue;
+
+            if (playerTransform != null && (hit.transform == playerTransform || hit.transform.IsChildOf(playerTransform)))
+                continue;
+
+            foreach (Renderer rend in hit.GetComponentsInChildren<Renderer>(false))
+                TryDisableRenderer(rend);
+
+            if (hit.transform.parent != null && hit.transform.parent != playerTransform)
+            {
+                foreach (Renderer rend in hit.transform.parent.GetComponentsInChildren<Renderer>(false))
+                    TryDisableRenderer(rend);
+            }
+        }
+
+        if (playerTransform != null)
+        {
+            float distToPlayer = Vector3.Distance(checkOrigin, playerTransform.position);
+            if (distToPlayer <= Mathf.Max(0.5f, hidePlayerDistance))
+            {
+                foreach (Renderer rend in playerTransform.GetComponentsInChildren<Renderer>(false))
+                    TryDisableRenderer(rend);
+            }
+        }
+    }
+
+
+    private void TryDisableRenderer(Renderer rend)
+    {
+        if (rend == null || !rend.enabled || hiddenRenderers.Contains(rend))
+            return;
+
+        int layerBit = 1 << rend.gameObject.layer;
+        if ((protectedStructureMask.value & layerBit) != 0)
+            return;
+
+        rend.enabled = false;
+        hiddenRenderers.Add(rend);
+    }
+
+    public void RestoreHiddenProps()
+    {
+        foreach (Renderer rend in hiddenRenderers)
+        {
+            if (rend != null)
+                rend.enabled = true;
+        }
+
+        hiddenRenderers.Clear();
+    }
 
 
     private IEnumerator MoveCamera(Vector3 targetPosition, Quaternion targetRotation, Action onComplete)
