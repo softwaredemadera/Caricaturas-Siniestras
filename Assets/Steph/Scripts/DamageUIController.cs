@@ -24,6 +24,9 @@ public class DamageUIController : MonoBehaviour
     [Header("Referencia a PausaManager")]
     [SerializeField] private PausaManager pausaManager;
 
+    [Header("Elementos victoria")]
+    [SerializeField] private GameObject panelVictoria;
+
     // Arreglo que nos permite manejar las tres grietas en un ciclo
     private CanvasGroup[] grietas;
     // Referencia a la corutina
@@ -58,6 +61,15 @@ public class DamageUIController : MonoBehaviour
             // Llama al metodo GameOver
             pausaManager.ShowGameOver();
         }
+    }
+
+    public void ShowVictoria()
+    {
+        if (panelVictoria != null)
+            panelVictoria.SetActive(true);
+
+        if (pausaManager != null)
+            pausaManager.ShowGameOver();
     }
 
     public void HideStatus()
@@ -152,6 +164,8 @@ public class DamageUIController : MonoBehaviour
             ShowHerido();
         if (Keyboard.current.jKey.wasPressedThisFrame)
             ShowMuerto();
+        if (Keyboard.current.vKey.wasPressedThisFrame)
+            ShowVictoria();
     }
 
 #endif
