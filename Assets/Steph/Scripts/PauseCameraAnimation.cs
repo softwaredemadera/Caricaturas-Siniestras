@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using UnityEngine;
@@ -7,112 +8,103 @@ public class PauseCameraAnimation : MonoBehaviour
     [SerializeField] private Transform pauseCameraMotion;
 
     [Header("Pose cercana a la cámara del jugador")]
-    // Desplazamiento local desde la pose de pausa
+    // Desplazamiento local aplicado a la posición original de la cámara de pausa.
     [SerializeField] private Vector3 closeOffset = new(0f, 0f, -0.25f);
-    // Permite inclinar ligeramente la cámara al acercarla
+
+    // Ajuste de rotación local para la pose cercana.
     [SerializeField] private Vector3 closeRotationOffset = Vector3.zero;
 
     [Header("Duración")]
+    // Tiempo que tarda la cámara en completar una transición.
     [SerializeField] private float cameraMoveDuration = 0.5f;
 
-    [SerializeField] private Camera playerViewCamera;
-    [SerializeField] private LayerMask obstructionMask;
-    [SerializeField] private float castRadius = 0.2f;
-    [SerializeField] private float surfaceClearance = 0.08f;
-    [SerializeField] private float viewCheckDistance = 2f;
+    [Header("Componentes auxiliares")]
+    // Gestiona las comprobaciones de colisión y calcula posiciones seguras.
+    [SerializeField] private PauseCameraCollision collisionHandler;
 
-    // Poses que se guardan al comenzar la escena
+    // Gestiona la ocultación y restauración de objetos que interfieren con la cámara.
+    [SerializeField] private PauseCameraOcclusion occlusionHandler;
+
+    // Poses originales de la cámara, guardadas al iniciar la escena.
     private Vector3 pausePosition;
     private Quaternion pauseRotation;
+
+    // Poses calculadas para acercar la cámara al jugador.
     private Vector3 closePosition;
     private Quaternion closeRotation;
 
-    // Referencia para poder detener una transición anterior
+    // Permite controlar y detener una transición de cámara en curso.
     private Coroutine cameraTransition;
 
     private void Awake()
     {
-        // Si no hay un objeto en el Inspector,
-        // el script moverá el objeto donde está colocado
+        // Si no se asigna un objeto desde el Inspector,
+        // utiliza el Transform del GameObject donde está este script.
         if (pauseCameraMotion == null)
             pauseCameraMotion = transform;
 
-        if (playerViewCamera == null)
-            playerViewCamera = Camera.main;
-
-        if (obstructionMask.value == 0)
-            obstructionMask = Physics.DefaultRaycastLayers;
-
-        // Conserva como pose pausa la posición en la escena
+        // Guarda la posición y rotación iniciales como pose de pausa.
         pausePosition = pauseCameraMotion.localPosition;
         pauseRotation = pauseCameraMotion.localRotation;
 
-        // Calcula la pose cercana como un desplazamiento respecto a la pose de pausa
+        // Calcula la pose cercana aplicando los desplazamientos configurados.
         closePosition = pausePosition + closeOffset;
         closeRotation = pauseRotation * Quaternion.Euler(closeRotationOffset);
 
-        // Durante el juego, el modelo se queda en la pose cercana.
+        // Coloca la cámara en su pose cercana al comenzar el juego.
         pauseCameraMotion.localPosition = closePosition;
         pauseCameraMotion.localRotation = closeRotation;
     }
 
-    // Al pausar, mueve la cámara desde la pose cercana
-    // hasta la pose alejada guardada desde la escena
+    // Calcula una posición segura y anima la cámara hacia su pose de pausa.
     public void ShowPauseCamera()
     {
-        Vector3 safePosition = GetSafePausePosition();
+        Vector3 safePosition =
+            collisionHandler.GetSafePausePosition(
+                pauseCameraMotion,
+                pausePosition);
+
         AnimateCamera(safePosition, pauseRotation);
     }
 
-    // Al reanudar, devuelve la cámara a la pose cercana
-    // onComplete permite ejecutar otra acción al acabar el movimiento
+    // Anima la cámara de regreso a su pose cercana al reanudar el juego.
+    // onComplete permite ejecutar una acción adicional al terminar la transición.
     public void HidePauseCamera(Action onComplete = null)
     {
         AnimateCamera(closePosition, closeRotation, onComplete);
     }
 
-    public Quaternion GetSafePauseViewRotation(Transform viewPivot, Quaternion desiredLocalRotation)
+    // Delega al componente de colisiones el cálculo de una rotación segura
+    // para evitar obstáculos en la vista de pausa.
+    public Quaternion GetSafePauseViewRotation(
+        Transform viewPivot,
+        Quaternion desiredLocalRotation)
     {
-        if (viewPivot == null || playerViewCamera == null)
-            return desiredLocalRotation;
-
-        Quaternion parentRotation = viewPivot.parent != null
-            ? viewPivot.parent.rotation
-            : Quaternion.identity;
-        Quaternion desiredWorldRotation = parentRotation * desiredLocalRotation;
-        Vector3 origin = playerViewCamera.transform.position;
-        float checkDistance = Mathf.Max(0.5f, viewCheckDistance);
-        float radius = Mathf.Max(0.05f, castRadius);
-
-        float[] angleCandidates = { 0f, 45f, -45f, 90f, -90f, 135f, -135f, 180f };
-        Quaternion bestWorldRotation = desiredWorldRotation;
-        float bestDistance = GetViewClearDistance(
-            origin,
-            desiredWorldRotation * Vector3.forward,
-            checkDistance,
-            radius);
-
-        foreach (float angle in angleCandidates)
-        {
-            Quaternion candidateRotation =
-                Quaternion.AngleAxis(angle, Vector3.up) * desiredWorldRotation;
-            float candidateDistance = GetViewClearDistance(
-                origin,
-                candidateRotation * Vector3.forward,
-                checkDistance,
-                radius);
-
-            if (candidateDistance > bestDistance)
-            {
-                bestDistance = candidateDistance;
-                bestWorldRotation = candidateRotation;
-            }
-        }
-
-        return Quaternion.Inverse(parentRotation) * bestWorldRotation;
+        return collisionHandler.GetSafePauseViewRotation(
+            viewPivot,
+            desiredLocalRotation);
     }
 
-    private void AnimateCamera(Vector3 targetPosition, Quaternion targetRotation, Action onComplete = null)
+    // Delega al componente de oclusión la detección y ocultación
+    // de objetos que interfieren con la cámara de pausa.
+    public void HideTouchingProps()
+    {
+        occlusionHandler.HideTouchingProps();
+    }
+
+    // Delega al componente de oclusión la restauración
+    // de los objetos que fueron ocultados.
+    public void RestoreHiddenProps()
+    {
+        occlusionHandler.RestoreHiddenProps();
+    }
+
+    // Inicia una transición de cámara.
+    // Si ya existe una transición en curso, la detiene antes de comenzar otra.
+    private void AnimateCamera(
+        Vector3 targetPosition,
+        Quaternion targetRotation,
+        Action onComplete = null)
     {
         if (cameraTransition != null)
             StopCoroutine(cameraTransition);
@@ -121,86 +113,64 @@ public class PauseCameraAnimation : MonoBehaviour
             MoveCamera(targetPosition, targetRotation, onComplete));
     }
 
-    private Vector3 GetSafePausePosition()
+    // Delega al componente de colisiones la comprobación de una posición segura
+    // durante el desplazamiento de la cámara.
+    private Vector3 GetSafeWorldPositionFromOrigin(
+        Vector3 origin,
+        Vector3 desiredPosition)
     {
-        Transform parent = pauseCameraMotion.parent;
-
-        Vector3 targetWorldPosition = parent != null
-            ? parent.TransformPoint(pausePosition)
-            : pausePosition;
-
-        Vector3 safeOrigin = playerViewCamera != null
-            ? playerViewCamera.transform.position
-            : pauseCameraMotion.position;
-
-        Vector3 toTarget = targetWorldPosition - safeOrigin;
-        float distance = toTarget.magnitude;
-
-        if (distance <= 0.001f)
-            return pauseCameraMotion.localPosition;
-
-        Vector3 dir = toTarget / distance;
-        float radius = Mathf.Max(0.15f, castRadius);
-        float clearance = Mathf.Max(0.25f, surfaceClearance);
-
-        if (Physics.SphereCast(
-            safeOrigin,
-            radius,
-            dir,
-            out RaycastHit hit,
-            distance,
-            obstructionMask,
-            QueryTriggerInteraction.Ignore))
-        {
-            float safeDist = Mathf.Max(0.05f, hit.distance - clearance);
-            targetWorldPosition = safeOrigin + dir * safeDist;
-        }
-
-        // Si el punto final sigue dentro de un collider, lo retrocede un poco hacia safeOrigin
-        if (Physics.CheckSphere(targetWorldPosition, radius * 0.8f, obstructionMask, QueryTriggerInteraction.Ignore))
-        {
-            targetWorldPosition = Vector3.Lerp(safeOrigin, targetWorldPosition, 0.5f);
-        }
-
-        return parent != null
-            ? parent.InverseTransformPoint(targetWorldPosition)
-            : targetWorldPosition;
+        return collisionHandler.GetSafeWorldPositionFromOrigin(
+            origin,
+            desiredPosition);
     }
 
-
-
-    private IEnumerator MoveCamera(Vector3 targetPosition, Quaternion targetRotation, Action onComplete)
+    // Ejecuta la transición gradual entre la posición y rotación actuales
+    // y las posiciones y rotaciones objetivo.
+    private IEnumerator MoveCamera(
+        Vector3 targetPosition,
+        Quaternion targetRotation,
+        Action onComplete)
     {
+        // Guarda la pose inicial de la transición.
         Vector3 startLocalPosition = pauseCameraMotion.localPosition;
         Vector3 startWorldPosition = pauseCameraMotion.position;
         Quaternion startRotation = pauseCameraMotion.localRotation;
+
         float elapsed = 0f;
 
         while (elapsed < cameraMoveDuration)
         {
+            // Utiliza tiempo no escalado para que la animación funcione
+            // incluso cuando el juego está pausado (Time.timeScale = 0).
             elapsed += Time.unscaledDeltaTime;
 
+            // Calcula el progreso de la transición entre 0 y 1.
             float t = cameraMoveDuration > 0f
                 ? Mathf.Clamp01(elapsed / cameraMoveDuration)
                 : 1f;
 
+            // Interpola la posición local hacia el destino.
             Vector3 desiredLocalPosition =
                 Vector3.Lerp(startLocalPosition, targetPosition, t);
 
+            // Convierte la posición local interpolada a coordenadas del mundo.
             Vector3 desiredWorldPosition = pauseCameraMotion.parent != null
                 ? pauseCameraMotion.parent.TransformPoint(desiredLocalPosition)
                 : desiredLocalPosition;
 
+            // Comprueba que la nueva posición no atraviese obstáculos.
             pauseCameraMotion.position = GetSafeWorldPositionFromOrigin(
                 startWorldPosition,
                 desiredWorldPosition);
 
+            // Interpola gradualmente la rotación hacia la orientación objetivo.
             pauseCameraMotion.localRotation =
                 Quaternion.Slerp(startRotation, targetRotation, t);
 
             yield return null;
         }
 
+        // Asegura la posición y rotación finales al terminar la transición.
         Vector3 finalWorldPosition = pauseCameraMotion.parent != null
             ? pauseCameraMotion.parent.TransformPoint(targetPosition)
             : targetPosition;
@@ -208,59 +178,13 @@ public class PauseCameraAnimation : MonoBehaviour
         pauseCameraMotion.position = GetSafeWorldPositionFromOrigin(
             startWorldPosition,
             finalWorldPosition);
+
         pauseCameraMotion.localRotation = targetRotation;
 
+        // Indica que la transición terminó y ejecuta la acción opcional.
         cameraTransition = null;
         onComplete?.Invoke();
     }
-
-    private Vector3 GetSafeWorldPositionFromOrigin(Vector3 origin, Vector3 desiredPosition)
-    {
-        Vector3 offset = desiredPosition - origin;
-        float distance = offset.magnitude;
-
-        if (distance <= 0.001f)
-            return desiredPosition;
-
-        Vector3 direction = offset / distance;
-        float effectiveRadius = Mathf.Max(0.1f, castRadius);
-        float effectiveClearance = Mathf.Max(0.15f, surfaceClearance);
-
-        if (Physics.SphereCast(
-            origin,
-            effectiveRadius,
-            direction,
-            out RaycastHit hit,
-            distance,
-            obstructionMask,
-            QueryTriggerInteraction.Ignore))
-        {
-            float safeDistance = Mathf.Max(0f, hit.distance - effectiveClearance);
-            return origin + direction * safeDistance;
-        }
-
-        return desiredPosition;
-    }
-
-    private float GetViewClearDistance(
-        Vector3 origin,
-        Vector3 direction,
-        float distance,
-        float radius)
-    {
-        if (Physics.SphereCast(
-            origin,
-            radius,
-            direction,
-            out RaycastHit hit,
-            distance,
-            obstructionMask,
-            QueryTriggerInteraction.Ignore))
-        {
-            return hit.distance;
-        }
-
-        return distance;
-    }
 }
+
 
