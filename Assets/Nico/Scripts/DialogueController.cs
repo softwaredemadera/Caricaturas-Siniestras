@@ -8,6 +8,7 @@ public class DialogueController : MonoBehaviour
 {
     [Header("Referencias")]
     [SerializeField] private TextMeshProUGUI dialogueText;
+    [SerializeField] private GameObject dialogueObject;
     private SoundManager soundManager;
 
     [Header("Escritura")]
@@ -17,7 +18,7 @@ public class DialogueController : MonoBehaviour
     public static bool IsOpen { get; private set; }
 
     private readonly List<string> lines = new List<string>();
-    private GameObject dialogueObject;
+    
     private Coroutine typingCoroutine;
     private int currentLine;
     private int openedFrame;
@@ -28,13 +29,13 @@ public class DialogueController : MonoBehaviour
         if (soundManager == null) soundManager = FindFirstObjectByType<SoundManager>();
     }
 
-    public void StartDialogue(GameObject objectToShow, List<string> newLines)
+    public void StartDialogue(List<string> newLines)
     {
         if (IsOpen || newLines == null || newLines.Count == 0) return;
 
         IsOpen = true;
         openedFrame = Time.frameCount;
-        dialogueObject = objectToShow;
+        
 
         lines.Clear();
         lines.AddRange(newLines);
