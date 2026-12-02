@@ -1062,9 +1062,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 355923427}
   m_CullTransparentMesh: 1
+--- !u!114 &356872501 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4083403443882139873, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+  m_PrefabInstance: {fileID: 655306036}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa514c1d87c35004a8580b9fa5f9555b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseCameraAnimation
 --- !u!4 &394713383 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+  m_PrefabInstance: {fileID: 655306036}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &401393773 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3472882602584446447, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
   m_PrefabInstance: {fileID: 655306036}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &425796435 stripped
@@ -1570,6 +1586,38 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2128602163}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 699853358419418478, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 881710212141264989, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -4998,6 +5046,10 @@ MonoBehaviour:
   bateria: {fileID: 1442368954}
   pauseCameraModel: {fileID: 394713383}
   pauseWorldCanvas: {fileID: 696924822}
+  pauseCameraAnimation: {fileID: 356872501}
+  cameraPivot: {fileID: 401393773}
+  pauseViewPitch: 0
+  viewTransitionDuration: 0.3
   panelTransition: {fileID: 480563912}
 --- !u!4 &2128602164
 Transform:
