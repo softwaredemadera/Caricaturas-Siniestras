@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
 
     public void OpenElevator()
     {
+        soundManager.StopSound("elevator");
         soundManager.PlaySound("elevator");
     }
 
