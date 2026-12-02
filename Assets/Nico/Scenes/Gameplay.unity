@@ -45028,6 +45028,10 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 8821
       objectReference: {fileID: 0}
+    - target: {fileID: 3347533525215102382, guid: c5794c9640eec3449b77f8e52dcb1fff, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3347968701024980487, guid: c5794c9640eec3449b77f8e52dcb1fff, type: 3}
       propertyPath: m_Mesh
       value: 
