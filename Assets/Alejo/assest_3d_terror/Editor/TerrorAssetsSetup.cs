@@ -12,7 +12,7 @@ using UnityEngine;
 
 public class TerrorAssetsImport : AssetPostprocessor
 {
-    const string BASE = "Assets/assest_3d_terror/";
+    const string BASE = "Assets/Alejo/assest_3d_terror/";
 
     void OnPreprocessTexture()
     {
@@ -79,7 +79,7 @@ public class TerrorAssetsImport : AssetPostprocessor
 [InitializeOnLoad]
 public static class TerrorAssetsSetup
 {
-    const string BASE = "Assets/assest_3d_terror";
+    const string BASE = "Assets/Alejo/assest_3d_terror";
     const string MAT = BASE + "/Materiales/M_Terror_Paleta.mat";
 
     // Objetos grandes que tapan la vista: además ocultan lo que está detrás (Occlusion Culling)
