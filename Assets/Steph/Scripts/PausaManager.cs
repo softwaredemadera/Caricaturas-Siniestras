@@ -22,7 +22,27 @@ public class PausaManager : MonoBehaviour
     [Header("Referencia a objeto bateria")]
     [SerializeField] private GameObject bateria;
 
+
+    [Header("Referencia al objeto Camara")]
+    [SerializeField] private Transform pauseCameraModel;
+    [SerializeField] private Canvas pauseWorldCanvas;
+
+    [Header("Referencia al movimiento de la cámara")]
+    [SerializeField] private PauseCameraAnimation pauseCameraAnimation;
+
+    private Renderer[] pauseCameraRenderers;
     private bool isPaused;
+
+    [Header("Vista del jugador durante la pausa")]
+    [SerializeField] private Transform cameraPivot;
+    [SerializeField] private float pauseViewPitch = 0f;
+    [SerializeField] private float viewTransitionDuration = 0.3f;
+
+    private Quaternion gameplayViewRotation;
+    private Coroutine viewTransition;
+
+    // Evita iniciar varias animaciones de regreso a la vez
+    private bool isResuming;
 
     // Referencia a script PanelTransition
     [SerializeField] private PanelTransition panelTransition;
@@ -40,6 +60,8 @@ public class PausaManager : MonoBehaviour
           controlsPanel,
           confirmMainMenuPanel
         };
+
+        pauseCameraRenderers = pauseCameraModel.GetComponentsInChildren<Renderer>(true);
     }
 
     private void Start()
@@ -48,6 +70,8 @@ public class PausaManager : MonoBehaviour
         Time.timeScale = 1f;
         // Juego comienza sin estar pausado
         isPaused = false;
+
+        SetPauseCameraVisible(false);
     }
 
     private void ShowPanel(GameObject panelToShow)
@@ -87,8 +111,12 @@ public class PausaManager : MonoBehaviour
     // Pause the game
     public void ShowPauseMenu()
     {
+        if (cameraPivot != null)
+            gameplayViewRotation = cameraPivot.localRotation;
 
         hudInGame.SetActive(false);
+        SetPauseCameraVisible(true);
+        pauseCameraAnimation.ShowPauseCamera();
 
         // Libera el cursor
         Cursor.lockState = CursorLockMode.None;
@@ -97,6 +125,16 @@ public class PausaManager : MonoBehaviour
         ShowPanel(pauseMenuPanel);
 
         isPaused = true;
+
+        Quaternion pauseRotation = Quaternion.Euler(pauseViewPitch, 0f, 0f);
+        if (pauseCameraAnimation != null)
+        {
+            pauseRotation = pauseCameraAnimation.GetSafePauseViewRotation(
+                cameraPivot,
+                pauseRotation);
+        }
+
+        AnimateView(pauseRotation);
 
         // Detiene el tiempo
         Time.timeScale = 0f;
@@ -108,17 +146,36 @@ public class PausaManager : MonoBehaviour
     }
     public void BackToGame()
     {
-        // Vuelve a bloquear el curso
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        // Evita iniciar varias animaciones si se pulsa más de una vez.
+        if (!isPaused || isResuming)
+            return;
 
-        // Restaura el tiempo
-        Time.timeScale = 1f;
-        isPaused = false;
+        isResuming = true;
 
-        //Oculta el menú de pausa
-        pauseMenuPanel.SetActive(false);
-        hudInGame.SetActive(true);
+        AnimateView(gameplayViewRotation);
+
+        // Inicia el movimiento de regreso a la pose cercana
+        pauseCameraAnimation.HidePauseCamera(() =>
+        {
+            // Oculta la cámara y su Canvas cuando ya acabó el movimiento
+            SetPauseCameraVisible(false);
+
+            // Cierra el menú de pausa y vuelve a mostrar el HUD del juego
+            pauseMenuPanel.SetActive(false);
+
+            hudInGame.SetActive(true);
+
+            // Devuelve el control del cursor al jugador
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
+            RestoreGameplayView();
+
+            // Reanuda el tiempo y actualiza el estado de pausa
+            Time.timeScale = 1f;
+            isPaused = false;
+            isResuming = false;
+        });
     }
 
     //Metodo para final de la partida
@@ -131,6 +188,64 @@ public class PausaManager : MonoBehaviour
         Cursor.visible = true;
     }
 
+    // Muestra u oculta la cámara de pausa y su canvas
+    private void SetPauseCameraVisible(bool visible)
+    {
+        foreach (Renderer visual in pauseCameraRenderers)
+        {
+            if (visual != null)
+                visual.enabled = visible;
+        }
+
+        if (pauseWorldCanvas != null)
+            pauseWorldCanvas.enabled = visible;
+    }
+
+    private void AnimateView(Quaternion targetRotation)
+    {
+        if (cameraPivot == null)
+            return;
+
+        if (viewTransition != null)
+            StopCoroutine(viewTransition);
+
+        viewTransition = StartCoroutine(RotateView(targetRotation));
+    }
+
+    private IEnumerator RotateView(Quaternion targetRotation)
+    {
+        Quaternion startRotation = cameraPivot.localRotation;
+        float elapsed = 0f;
+
+        while (elapsed < viewTransitionDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            float t = viewTransitionDuration > 0f
+                ? Mathf.Clamp01(elapsed / viewTransitionDuration)
+                : 1f;
+
+            cameraPivot.localRotation =
+                Quaternion.Slerp(startRotation, targetRotation, t);
+
+            yield return null;
+        }
+
+        cameraPivot.localRotation = targetRotation;
+        viewTransition = null;
+    }
+
+    private void RestoreGameplayView()
+    {
+        if (cameraPivot == null)
+            return;
+
+        if (viewTransition != null)
+            StopCoroutine(viewTransition);
+
+        cameraPivot.localRotation = gameplayViewRotation;
+        viewTransition = null;
+    }
     private void Update()
     {
         //Comprueba que no se pueda pausar mientras GameOver esta activo
