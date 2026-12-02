@@ -87,3 +87,21 @@ Son 20 piezas ProBuilder editables dentro de `Techo_Piso4`: losa con cornisa, mo
 - 51 lámparas colgantes (una o dos por cuarto y tres por pasillo) y 20 apliques en pasillos, halls y llegadas de escalera.
 - La luz ambiente sube de 0,20 a 0,36, la niebla es más suave y la exposición del post-proceso sube a +0,45.
 - En el menú **Funeraria** hay dos opciones: **Iluminación: subir brillo 25%** y **bajar brillo 20%**. Escalan todas las luces de la funeraria a la vez y se deshacen con Ctrl+Z.
+
+---
+
+# Tercera tanda: ventanas con cortinas
+
+## Assets nuevos (FBX + .blend)
+Son dos diseños, cada uno exportado en los anchos exactos de los vanos de la escena para que nada se estire.
+
+| # | Asset | Anchos | Tris | Notas |
+|---|---|---|---|---|
+| 16 | Ventana grande | 3.10 · 4.20 · 5.05 · 5.40 m (alto 2.2 m) | 1.884 a 2.244 | **Sin vidrio**: solo marco, parteluces y travesaño; el cristal es el de la escena (`Material_cristal`). Telaraña con arañita de ojos que brillan en la esquina. Cortinas de terciopelo hasta el piso con pliegues en dos tonos, dobladillo rasgado y amarre con borla. Cenefa de festones con borlas y calaverita al centro. Barra negra con puntas de lanza. Alféizar con ménsulas. |
+| 17 | Ventana alargada | 3.75 · 4.25 m (alto 1.1 m) | 1.464 a 1.596 | **Sin vidrio**: misma estructura que la grande (marco, parteluces y travesaño); el cristal es el de la escena. Cenefa con flecos y cortinillas recogidas. |
+
+- **Pivote:** centro del borde inferior del vano, sobre la cara interior del muro. El frente mira hacia la habitación y el marco entra 50 cm en el muro.
+- **Rendimiento:** usan el mismo material `M_Terror_Paleta` (1 draw call cada una, SRP Batcher y batching estático), no tienen collider ni proyectan sombra. No traen vidrio propio: se ve el cristal que ya está en los muros.
+
+## Colocarlas
+Menú **Caricaturas Siniestras > Funeraria > Colocar ventanas**. Pone las 22 ventanas (16 grandes y 6 alargadas) según `Datos/ventanas_funeraria.json`, agrupadas en `Ventanas_Funeraria/Piso_N`. Si algún cuadro o planta quedó delante de una ventana, lo avisa.

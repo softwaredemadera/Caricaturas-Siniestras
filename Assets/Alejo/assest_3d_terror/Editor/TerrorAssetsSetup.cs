@@ -89,7 +89,8 @@ public static class TerrorAssetsSetup
     {
         EditorApplication.delayCall += () =>
         {
-            if ((!File.Exists(BASE + "/Prefabs/P_01_Horno_Crematorio.prefab") || !File.Exists(BASE + "/Prefabs/P_11_Lampara_Colgante.prefab")) && Directory.Exists(BASE + "/FBX"))
+            if ((!File.Exists(BASE + "/Prefabs/P_01_Horno_Crematorio.prefab") || !File.Exists(BASE + "/Prefabs/P_11_Lampara_Colgante.prefab") ||
+                 (!File.Exists(BASE + "/Prefabs/P_16_Ventana_Grande_420.prefab") && File.Exists(BASE + "/FBX/16_Ventana_Grande_420.fbx"))) && Directory.Exists(BASE + "/FBX"))
                 CrearPrefabs();
         };
     }
@@ -131,7 +132,8 @@ public static class TerrorAssetsSetup
     {
         var go = (GameObject)PrefabUtility.InstantiatePrefab(modelo);
         go.name = prefab;
-        bool sinCollider = nombre.StartsWith("11_") || nombre.StartsWith("12_") || nombre.StartsWith("15_");
+        bool sinCollider = nombre.StartsWith("11_") || nombre.StartsWith("12_") || nombre.StartsWith("15_") ||
+                           nombre.StartsWith("16_") || nombre.StartsWith("17_");   // ventanas: el vano ya está en el muro
         foreach (var r in go.GetComponentsInChildren<MeshRenderer>())
         {
             var mf = r.GetComponent<MeshFilter>();

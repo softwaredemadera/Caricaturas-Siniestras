@@ -650,9 +650,208 @@ def a15_cuadro():
     A.deform(lambda co: Vector((co.x * math.cos(0.05) - co.z * math.sin(0.05), co.y, co.x * math.sin(0.05) + co.z * math.cos(0.05))))  # torcido
     return A
 
+
+# ================================================================== VENTANAS (16 y 17)
+# Pivote: centro del borde INFERIOR del vano, sobre la cara interior del muro (y=0).
+# Frente (-Y) mira hacia la habitación; +Y entra en el muro (grosor D).
+def cortina_tela(A, x_ext, x_in_arr, z_top, z_bot, z_amarre, lado, pliegues=6, nx=14, nz=9, prof=0.07, y0=-0.12):
+    """Cortina de terciopelo con pliegues, recogida con amarre y borde inferior rasgado.
+    x_ext: borde pegado al marco. x_in_arr: borde interior arriba. lado: -1 izquierda, +1 derecha."""
+    bm = bmesh.new()
+    filas = []
+    for j in range(nz + 1):
+        v = j / nz                                # 0 abajo, 1 arriba
+        z = z_bot + (z_top - z_bot) * v
+        # ancho: amplio arriba, recogido en el amarre, se abre abajo
+        ta = (z - z_amarre) / max(1e-3, (z_top - z_amarre))
+        tb = (z_amarre - z) / max(1e-3, (z_amarre - z_bot))
+        if z >= z_amarre:
+            ancho = 0.32 + 0.68 * (ta ** 1.4)
+        else:
+            ancho = 0.32 + 0.5 * (tb ** 0.8)
+        x_in = x_ext + (x_in_arr - x_ext) * ancho
+        fila = []
+        for i in range(nx + 1):
+            u = i / nx
+            x = x_ext + (x_in - x_ext) * u
+            amp = prof * (0.55 + 0.45 * abs(math.sin(v * math.pi * 0.5 + 0.3))) * (0.55 if abs(z - z_amarre) < 0.15 else 1.0)
+            y = y0 - amp * (0.5 + 0.5 * math.sin(u * math.pi * pliegues))
+            zz = z
+            if j == 0:                            # dobladillo rasgado
+                zz += 0.07 * (math.sin(u * 23.0) * 0.6 + (0.4 if i % 3 == 0 else -0.2))
+            fila.append(bm.verts.new((x, y, zz)))
+        filas.append(fila)
+    for j in range(nz):
+        for i in range(nx):
+            a, b, c, d = filas[j][i], filas[j][i + 1], filas[j + 1][i + 1], filas[j + 1][i]
+            f = bm.faces.new((a, b, c, d) if lado < 0 else (a, d, c, b))
+    bm.normal_update()
+    def col(f):
+        # pliegues sombreados en dos tonos (look cel-shading)
+        cx = f.calc_center_median().x
+        u = (cx - x_ext) / ((x_in_arr - x_ext) or 1)
+        return MARRON if (math.sin(abs(u) * math.pi * pliegues) < -0.25) else MAD_OSC
+    # orientar al frente (-Y)
+    for f in bm.faces:
+        if f.normal.y > 0: f.normal_flip()
+    A.add(bm, 0, None, colorize=col)
+
+def amarre(A, x, z, r):
+    A.add(torus(r, 0.022, 8, 3), MAD_CLARA, M((x, -0.13, z), (90, 0, 0), sc=(1, 0.55, 1)))
+    A.add(cyl(0.03, 0.07, 6, r2=0.012), HUESO, M((x + 0.02, -0.17, z - 0.17)))          # borla
+    A.add(sphere(0.035, 6, 4), HUESO, M((x + 0.02, -0.17, z - 0.19)))
+    A.add(cyl(0.006, 0.12, 3), MAD_CLARA, M((x + 0.01, -0.16, z - 0.12), (0, 10, 0)))
+
+def barra_cortina(A, W, z, y=-0.14):
+    L = W + 0.75
+    A.add(cyl(0.022, L, 8), NEGRO, M((-L / 2, y, z), (0, 90, 0)))
+    for s in (-1, 1):
+        A.add(sphere(0.045, 8, 6), MAD_CLARA, M((s * L / 2, y, z)))
+        A.add(cyl(0.03, 0.12, 6, r2=0.0), MAD_CLARA, M((s * (L / 2 + 0.03), y, z), (0, s * 90, 0)))   # punta de lanza
+        A.add(box(0.04, 0.16, 0.05), MAD_OSC, M((s * (W / 2 + 0.26), y / 2, z - 0.025)))         # soporte
+
+def cenefa(A, W, z_top, caida, n, y=-0.16, flecos=True):
+    """Cenefa con ondas (festones) y borlas en las uniones."""
+    paso = W / n
+    for k in range(n):
+        xa = -W / 2 + k * paso
+        bm = bmesh.new(); arr = []; abj = []
+        seg = 4
+        for i in range(seg + 1):
+            t = i / seg; x = xa + paso * t
+            sag = caida * math.sin(math.pi * t)
+            yy = y - 0.03 * math.sin(math.pi * t)
+            arr.append(bm.verts.new((x, y, z_top)))
+            abj.append(bm.verts.new((x, yy, z_top - 0.12 - sag)))
+        for i in range(seg):
+            bm.faces.new((abj[i], abj[i + 1], arr[i + 1], arr[i]))
+        bm.normal_update()
+        for f in bm.faces:
+            if f.normal.y > 0: f.normal_flip()
+        A.add(bm, MEDIO)
+        # ribete claro del festón
+        for i in range(seg):
+            t0, t1 = i / seg, (i + 1) / seg
+            x0, x1 = xa + paso * t0, xa + paso * t1
+            z0 = z_top - 0.12 - caida * math.sin(math.pi * t0); z1 = z_top - 0.12 - caida * math.sin(math.pi * t1)
+            ln = math.hypot(x1 - x0, z1 - z0); ang = math.degrees(math.atan2(z1 - z0, x1 - x0))
+            A.add(box(ln, 0.012, 0.025), HUESO, M(((x0 + x1) / 2, y - 0.035 * math.sin(math.pi * (t0 + t1) / 2) - 0.004, (z0 + z1) / 2 - 0.0125), (0, -ang, 0)))
+        if flecos and k > 0:
+            A.add(cyl(0.022, 0.1, 6, r2=0.008), HUESO, M((xa, y - 0.01, z_top - 0.24)))
+            A.add(sphere(0.026, 6, 4), HUESO, M((xa, y - 0.01, z_top - 0.25)))
+
+def vano(A, W, H, D, jamba=0.07):
+    """Marco dentro del hueco del muro (jambas, dintel y alféizar interior)."""
+    for s in (-1, 1):
+        A.add(box(jamba, D, H), MAD_OSC, M((s * (W / 2 - jamba / 2), D / 2, 0)))
+    A.add(box(W, D, jamba), MAD_OSC, M((0, D / 2, H - jamba)))
+    A.add(box(W, D, jamba * 0.6), MAD_CLARA, M((0, D / 2, 0)))
+
+def contramarco(A, W, H, ancho=0.14, saliente=0.06):
+    """Moldura en la cara interior del muro, tapa los bordes del vano."""
+    for s in (-1, 1):
+        A.add(box(ancho, saliente, H + ancho * 0.6, 0.012), MAD_OSC, M((s * (W / 2 + ancho / 2), -saliente / 2, -0.02)))
+    A.add(box(W + ancho * 2 + 0.08, saliente + 0.02, ancho + 0.02, 0.015), MAD_OSC, M((0, -(saliente + 0.02) / 2, H)))
+    A.add(box(W + ancho * 2 + 0.14, 0.03, 0.035), MAD_CLARA, M((0, -saliente - 0.03, H + ancho - 0.01)))
+
+def vidrio_oscuro(A, W, H, D, n_div, travesano=0.66, grieta=True, telarana=True):
+    """SIN fondo: solo parteluces y travesaño. El cristal lo pone la escena (Material_cristal)."""
+    yv = D * 0.5
+    for k in range(1, n_div):
+        x = -W / 2 + W * k / n_div
+        A.add(box(0.05, 0.05, H - 0.1), NEGRO, M((x, yv - 0.15, 0.05)))
+    A.add(box(W - 0.1, 0.05, 0.05), NEGRO, M((0, yv - 0.15, H * travesano)))
+    if telarana: # telaraña en la esquina superior izquierda
+        ox, oz = -W / 2 + 0.07, H - 0.07
+        for a in (0, -30, -60, -90):
+            r = math.radians(a); ln = 0.42
+            A.add(box(ln, 0.004, 0.008), CLARO, M((ox + math.cos(r) * ln / 2, 0.06, oz + math.sin(r) * ln / 2), (0, -a, 0)))
+        for rr in (0.17, 0.33):
+            for a0, a1 in ((0, -30), (-30, -60), (-60, -90)):
+                p0 = (ox + rr * math.cos(math.radians(a0)), oz + rr * math.sin(math.radians(a0)))
+                p1 = (ox + rr * 0.92 * math.cos(math.radians(a1)), oz + rr * 0.92 * math.sin(math.radians(a1)))
+                ln = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
+                A.add(box(ln, 0.004, 0.007), CLARO, M(((p0[0] + p1[0]) / 2, 0.06, (p0[1] + p1[1]) / 2), (0, -ang, 0)))
+        A.add(sphere(0.03, 6, 4), NEGRO, M((ox + 0.2, 0.05, oz - 0.2)))          # arañita
+        for s in (-1, 1):
+            A.add(sphere(0.007, 4, 3), GLOW, M((ox + 0.2 + s * 0.01, 0.022, oz - 0.19)))
+
+def a16_ventana_grande(W, H=2.2, D=0.5, piso_bajo=0.62):
+    nombre = "16_Ventana_Grande_%03d" % round(W * 100)
+    def build():
+        A = Asset(nombre)
+        n_div = max(2, int(round(W / 1.05)))
+        vano(A, W, H, D)
+        vidrio_oscuro(A, W, H, D, n_div)
+        contramarco(A, W, H)
+        # alféizar que sale hacia la habitación + faldón
+        A.add(box(W + 0.42, 0.24, 0.07, 0.015), MAD_CLARA, M((0, -0.07, -0.07)))
+        A.add(box(W + 0.2, 0.04, 0.16), MAD_OSC, M((0, -0.02, -0.23)))
+        for s in (-1, 1):   # ménsulas
+            A.add(prism([(0, 0), (0.12, 0), (0, -0.16)], 0.06, bev=0.005), MAD_OSC, M((s * (W / 2 + 0.08) - 0.03, -0.0, -0.07), (90, 0, -90)))
+        # barra, cenefa y cortinas hasta el piso
+        zb = H + 0.48
+        barra_cortina(A, W, zb)
+        cenefa(A, W + 0.3, zb + 0.02, 0.12 + 0.02 * n_div, n_div + 1)
+        # calaverita al centro de la cenefa
+        A.add(sphere(0.07, 8, 5), HUESO, M((0, -0.2, zb - 0.06)))
+        A.add(box(0.07, 0.04, 0.04), HUESO, M((0, -0.22, zb - 0.14)))
+        for s_ in (-1, 1):
+            A.add(sphere(0.017, 4, 3), NEGRO, M((s_ * 0.026, -0.265, zb - 0.05)))
+        z_bot = -piso_bajo + 0.05
+        for s in (-1, 1):
+            x_ext = s * (W / 2 + 0.3)
+            x_in = s * (W / 2 - 0.2 * W)
+            z_am = H * 0.42
+            cortina_tela(A, x_ext, x_in, zb - 0.02, z_bot, z_am, s, pliegues=5 + n_div, nx=8 + 2 * n_div, nz=7)
+            amarre(A, s * (W / 2 + 0.3 - 0.11 * W * 0.5) - s * 0.06, z_am, 0.09 + 0.02 * W)
+        return A
+    build.__name__ = nombre
+    return build
+
+def vitral(A, W, H, D, n_pan):
+    """SIN fondo: solo el emplomado (rombos y divisiones) delante del cristal de la escena."""
+    yv = D * 0.5 - 0.12
+    for k in range(n_pan):
+        cx = -W / 2 + W * (k + 0.5) / n_pan
+        pw = W / n_pan
+        rh = (H - 0.2) * 0.42; rw = min(pw * 0.36, rh)
+        for (x0, z0), (x1, z1) in (((-rw, 0), (0, rh)), ((0, rh), (rw, 0)), ((rw, 0), (0, -rh)), ((0, -rh), (-rw, 0))):
+            ln = math.hypot(x1 - x0, z1 - z0); ang = math.degrees(math.atan2(z1 - z0, x1 - x0))
+            A.add(box(ln + 0.02, 0.025, 0.03), NEGRO, M((cx + (x0 + x1) / 2, yv, H / 2 + (z0 + z1) / 2 - 0.015), (0, -ang, 0)))
+        A.add(sphere(0.03, 6, 4), MAD_CLARA, M((cx, yv - 0.01, H / 2)))      # botón al centro del rombo
+        if k > 0:
+            A.add(box(0.05, 0.05, H - 0.1), NEGRO, M((-W / 2 + W * k / n_pan, yv, 0.05)))
+
+def a17_ventana_alargada(W, H=1.1, D=0.5):
+    nombre = "17_Ventana_Alargada_%03d" % round(W * 100)
+    def build():
+        A = Asset(nombre)
+        n_pan = max(3, int(round(W / 0.75)))
+        vano(A, W, H, D, jamba=0.06)
+        vidrio_oscuro(A, W, H, D, max(3, int(round(W / 1.05))), telarana=False)   # misma estructura que la grande
+        contramarco(A, W, H, ancho=0.11, saliente=0.05)
+        A.add(box(W + 0.3, 0.16, 0.05, 0.012), MAD_CLARA, M((0, -0.05, -0.05)))          # repisa
+        # barra y cenefa de flecos; cortinillas cortas recogidas arriba
+        zb = H + 0.3
+        barra_cortina(A, W, zb, y=-0.12)
+        cenefa(A, W + 0.2, zb + 0.02, 0.08, n_pan, y=-0.14)
+        for s in (-1, 1):
+            x_ext = s * (W / 2 + 0.22)
+            x_in = s * (W / 2 - 0.13 * W)
+            z_am = H * 0.45
+            cortina_tela(A, x_ext, x_in, zb - 0.02, -0.25, z_am, s, pliegues=4 + n_pan // 2, nx=6 + n_pan, nz=5, prof=0.05, y0=-0.1)
+            amarre(A, s * (W / 2 + 0.22 - 0.05 * W) - s * 0.03, z_am, 0.07 + 0.012 * W)
+        return A
+    build.__name__ = nombre
+    return build
+
+VENTANAS = [a16_ventana_grande(w) for w in (3.10, 4.20, 5.05, 5.40)] + \
+           [a17_ventana_alargada(w) for w in (3.75, 4.25)]
+
 BUILDERS = [a01_horno, a02_mesa_necropsia, a03_camara_morgue, a04_ataud, a05_banca,
             a06_candelabro, a07_corona, a08_banco_carpintero, a09_urna, a10_reloj,
-            a11_lampara_colgante, a12_lampara_pasillo, a13_planta_marchita, a14_planta_helecho, a15_cuadro]
+            a11_lampara_colgante, a12_lampara_pasillo, a13_planta_marchita, a14_planta_helecho, a15_cuadro] + VENTANAS
 
 # ================================================================== construir
 def reset_scene():
