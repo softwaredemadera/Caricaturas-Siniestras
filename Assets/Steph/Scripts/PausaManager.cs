@@ -1,7 +1,5 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -217,15 +215,6 @@ public class PausaManager : MonoBehaviour
             StopCoroutine(viewTransition);
 
         viewTransition = StartCoroutine(RotateView(targetRotation));
-    }
-
-    private IEnumerator HidePropsAfterTransition()
-    {
-        float waitTime = Mathf.Max(0.05f, viewTransitionDuration);
-        yield return new WaitForSecondsRealtime(waitTime);
-
-        if (isPaused && pauseCameraAnimation != null)
-            pauseCameraAnimation.HideTouchingProps();
     }
 
     private IEnumerator RotateView(Quaternion targetRotation)
