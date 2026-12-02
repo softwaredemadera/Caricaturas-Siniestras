@@ -111,6 +111,8 @@ public class PausaManager : MonoBehaviour
     // Pause the game
     public void ShowPauseMenu()
     {
+        if (cameraPivot != null)
+            gameplayViewRotation = cameraPivot.localRotation;
 
         hudInGame.SetActive(false);
         SetPauseCameraVisible(true);
@@ -124,8 +126,15 @@ public class PausaManager : MonoBehaviour
 
         isPaused = true;
 
-        gameplayViewRotation = cameraPivot.localRotation;
-        AnimateView(Quaternion.Euler(pauseViewPitch, 0f, 0f));
+        Quaternion pauseRotation = Quaternion.Euler(pauseViewPitch, 0f, 0f);
+        if (pauseCameraAnimation != null)
+        {
+            pauseRotation = pauseCameraAnimation.GetSafePauseViewRotation(
+                cameraPivot,
+                pauseRotation);
+        }
+
+        AnimateView(pauseRotation);
 
         // Detiene el tiempo
         Time.timeScale = 0f;

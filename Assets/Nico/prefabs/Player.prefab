@@ -2175,6 +2175,13 @@ MonoBehaviour:
   closeOffset: {x: 0, y: 0, z: -0.3}
   closeRotationOffset: {x: 0, y: 0, z: 0}
   cameraMoveDuration: 0.5
+  playerViewCamera: {fileID: 3636467919076654634}
+  obstructionMask:
+    serializedVersion: 2
+    m_Bits: 1
+  castRadius: 0.3
+  surfaceClearance: 0.1
+  viewCheckDistance: 2
 --- !u!1 &1811581707996816136
 GameObject:
   m_ObjectHideFlags: 0
@@ -11675,7 +11682,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.5
+      value: -1.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalPosition.z
