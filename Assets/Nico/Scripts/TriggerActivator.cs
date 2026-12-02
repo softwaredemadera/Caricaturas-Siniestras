@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 [RequireComponent(typeof(Collider))]
 public class TriggerActivator : MonoBehaviour
@@ -10,7 +12,9 @@ public class TriggerActivator : MonoBehaviour
         Appear,     // SetActive(true)
         Disappear,  // SetActive(false)
         Toggle,     // invierte el estado actual
-        Dialogue    // activa el objeto, pausa y reproduce las líneas (dejar al final)
+        Dialogue,    // activa el objeto, pausa y reproduce las líneas (dejar al final)
+        Move,       // mueve el objeto a la posición indicada
+        PlaySound  // reproduce un sonido (dejar al final)
     }
 
     [Serializable]
@@ -19,9 +23,24 @@ public class TriggerActivator : MonoBehaviour
         public GameObject target;
         public ActionType action = ActionType.Appear;
 
-        [Tooltip("Solo se usa con la acción Dialogue")]
+        [Tooltip("Se usa con Dialogue, o con Move para un diálogo al terminar el movimiento")]
         [TextArea(2, 5)]
         public List<string> dialogueLines = new List<string>();
+
+        [Tooltip("Solo con Move: cuánto se mueve en cada eje (X, Y, Z) desde donde está")]
+        public Vector3 moveOffset = Vector3.zero;
+
+        [Tooltip("Solo con Move: activado = los ejes son los del propio objeto. Desactivado = ejes del mundo")]
+        public bool useObjectAxes = false;
+
+        [Tooltip("Solo con Move: segundos que tarda en llegar")]
+        public float moveDuration = 2f;
+
+        [Tooltip("Solo con Move: el jugador mira hacia el objeto mientras se mueve")]
+        public bool lookAtWhileMoving = false;
+
+        [Tooltip("Solo con Move: qué tan rápido gira la cámara hacia el objeto")]
+        public float lookTurnSpeed = 4f;
     }
 
     [Header("Objetos a afectar")]
@@ -38,6 +57,7 @@ public class TriggerActivator : MonoBehaviour
     [SerializeField] private Color gizmoColor = new Color(1f, 0.8f, 0f, 0.35f);
 
     private bool alreadyTriggered;
+    private PlayerController player;
 
     // Se ejecuta al agregar el componente: deja el collider listo como trigger
     private void Reset()
@@ -50,6 +70,7 @@ public class TriggerActivator : MonoBehaviour
     {
         if (dialogueController == null)
             dialogueController = FindFirstObjectByType<DialogueController>();
+        player = FindFirstObjectByType<PlayerController>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -82,12 +103,47 @@ public class TriggerActivator : MonoBehaviour
                     break;
                 case ActionType.Dialogue:
                     if (dialogueController != null)
-                        dialogueController.StartDialogue(item.target, item.dialogueLines);
+                        dialogueController.StartDialogue(item.dialogueLines);
                     else
                         Debug.LogWarning("No hay un DialogueController en la escena", this);
                     break;
+                case ActionType.Move:
+                    Vector3 offset = item.useObjectAxes
+                        ? item.target.transform.TransformDirection(item.moveOffset)
+                        : item.moveOffset;
+                    Vector3 destination = item.target.transform.position + offset;
+
+                    StartCoroutine(MoveRoutine(item, destination));
+                    if (item.lookAtWhileMoving && player != null)
+                        player.LookAtTarget(item.target.transform, item.moveDuration, item.lookTurnSpeed);
+                    break;
+                case ActionType.PlaySound:
+                    item.target.GetComponent<AudioSource>()?.Play();
+                    break;
             }
         }
+    }
+
+    private IEnumerator MoveRoutine(TargetAction item, Vector3 destination)
+    {
+        Transform obj = item.target.transform;
+        Vector3 start = obj.position;
+        float t = 0f;
+
+        while (t < 1f)
+        {
+            if (obj == null) yield break;
+
+            t += Time.deltaTime / Mathf.Max(item.moveDuration, 0.01f);
+            obj.position = Vector3.Lerp(start, destination, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+
+        if (obj != null) obj.position = destination;
+
+        // Diálogo al terminar el movimiento
+        if (dialogueController != null && item.dialogueLines.Count > 0)
+            dialogueController.StartDialogue(item.dialogueLines);
     }
 
     // Dibuja la zona en la Scene view para ver dónde está el activador
