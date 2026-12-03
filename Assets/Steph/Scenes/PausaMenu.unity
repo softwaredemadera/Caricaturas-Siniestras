@@ -1319,7 +1319,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2128602163}
         m_TargetAssemblyTypeName: PausaManager, Assembly-CSharp
-        m_MethodName: ShowConfirmMainMenuPanel
+        m_MethodName: ReturnToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3840,7 +3840,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2128602163}
         m_TargetAssemblyTypeName: PausaManager, Assembly-CSharp
-        m_MethodName: ShowConfirmMainMenuPanel
+        m_MethodName: ReturnToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4243,6 +4243,7 @@ MonoBehaviour:
   panelTransition: {fileID: 480563912}
   fadeDuration: 0.2
   pausaManager: {fileID: 2128602163}
+  panelVictoria: {fileID: 1721200252}
 --- !u!114 &816577189
 MonoBehaviour:
   m_ObjectHideFlags: 0
