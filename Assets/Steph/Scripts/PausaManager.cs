@@ -22,6 +22,12 @@ public class PausaManager : MonoBehaviour
     [Header("Referencia a objeto bateria")]
     [SerializeField] private GameObject bateria;
 
+
+    [Header("Referencia al objeto Camara")]
+    [SerializeField] private Transform pauseCameraModel;
+    [SerializeField] private Canvas pauseWorldCanvas;
+
+    private Renderer[] pauseCameraRenderers;
     private bool isPaused;
 
     // Referencia a script PanelTransition
@@ -40,6 +46,8 @@ public class PausaManager : MonoBehaviour
           controlsPanel,
           confirmMainMenuPanel
         };
+
+        pauseCameraRenderers = pauseCameraModel.GetComponentsInChildren<Renderer>(true);
     }
 
     private void Start()
@@ -48,6 +56,8 @@ public class PausaManager : MonoBehaviour
         Time.timeScale = 1f;
         // Juego comienza sin estar pausado
         isPaused = false;
+
+        SetPauseCameraVisible(false);
     }
 
     private void ShowPanel(GameObject panelToShow)
@@ -88,6 +98,7 @@ public class PausaManager : MonoBehaviour
     public void ShowPauseMenu()
     {
 
+        SetPauseCameraVisible(true);
         hudInGame.SetActive(false);
 
         // Libera el cursor
@@ -108,6 +119,7 @@ public class PausaManager : MonoBehaviour
     }
     public void BackToGame()
     {
+        SetPauseCameraVisible(false);
         // Vuelve a bloquear el curso
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -131,6 +143,18 @@ public class PausaManager : MonoBehaviour
         Cursor.visible = true;
     }
 
+    // Muestra u oculta la cámara de pausa y su canvas
+    private void SetPauseCameraVisible(bool visible)
+    {
+        foreach (Renderer visual in pauseCameraRenderers)
+        {
+            if (visual != null)
+                visual.enabled = visible;
+        }
+
+        if (pauseWorldCanvas != null)
+            pauseWorldCanvas.enabled = visible;
+    }
     private void Update()
     {
         //Comprueba que no se pueda pausar mientras GameOver esta activo
