@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+
 public class DamageUIController : MonoBehaviour
 {
     [Header("Referencias a las imágenes de grietas")]
@@ -24,6 +25,9 @@ public class DamageUIController : MonoBehaviour
     [Header("Referencia a PausaManager")]
     [SerializeField] private PausaManager pausaManager;
 
+    [Header("Elementos victoria")]
+    [SerializeField] private GameObject panelVictoria;
+
     // Arreglo que nos permite manejar las tres grietas en un ciclo
     private CanvasGroup[] grietas;
     // Referencia a la corutina
@@ -37,12 +41,19 @@ public class DamageUIController : MonoBehaviour
         // Al iniciar, ocultamos todas las grietas
         HideStatus();
     }
+    private static void SetCursorLocked(bool locked)
+    {
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !locked;
+    }
 
     // Estos métodos permiten llamar cada estado por separado
     public void ShowGolpeado() => Show(golpeado);
     public void ShowHerido() => Show(herido);
     public void ShowMuerto()
     {
+        Time.timeScale = 0f;
+        SetCursorLocked(false);
         Show(muerto);
         // Mostrar estatica de fondo
         if (backGround != null)
@@ -58,6 +69,17 @@ public class DamageUIController : MonoBehaviour
             // Llama al metodo GameOver
             pausaManager.ShowGameOver();
         }
+    }
+
+    public void ShowVictoria()
+    {
+        Time.timeScale = 0f;
+        SetCursorLocked(false);
+        if (panelVictoria != null)
+            panelVictoria.SetActive(true);
+
+        if (pausaManager != null)
+            pausaManager.ShowGameOver();
     }
 
     public void HideStatus()
@@ -152,6 +174,8 @@ public class DamageUIController : MonoBehaviour
             ShowHerido();
         if (Keyboard.current.jKey.wasPressedThisFrame)
             ShowMuerto();
+        if (Keyboard.current.vKey.wasPressedThisFrame)
+            ShowVictoria();
     }
 
 #endif

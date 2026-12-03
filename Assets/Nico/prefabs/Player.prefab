@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5918157588475425271}
   - component: {fileID: 3643425205357446236}
   - component: {fileID: 8489658586185762629}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 6244383373272428608}
   - component: {fileID: 1977525193563603867}
   - component: {fileID: 4217747860719699060}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 5247616888271285422}
   - component: {fileID: 8848736160270914896}
   - component: {fileID: 7648696416784569451}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelControles2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -185,8 +185,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 17, y: -35}
-  m_SizeDelta: {x: 246.751, y: 30}
+  m_AnchoredPosition: {x: 17, y: -28}
+  m_SizeDelta: {x: 246.751, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8848736160270914896
 CanvasRenderer:
@@ -239,7 +239,8 @@ GameObject:
   - component: {fileID: 3905374633534496261}
   - component: {fileID: 2967240834638664841}
   - component: {fileID: 4924232164264450217}
-  m_Layer: 0
+  - component: {fileID: 8236121897691652364}
+  m_Layer: 7
   m_Name: MenuPrincipal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -361,6 +362,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &4924232164264450217
 Animator:
   serializedVersion: 7
@@ -383,6 +396,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8236121897691652364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216960987096218183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &567990608191007979
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,7 +438,8 @@ GameObject:
   - component: {fileID: 5977728735834620398}
   - component: {fileID: 881710212141264989}
   - component: {fileID: 5641259570811298214}
-  m_Layer: 0
+  - component: {fileID: 3536883376309306541}
+  m_Layer: 7
   m_Name: VolverJuego
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,6 +561,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &5641259570811298214
 Animator:
   serializedVersion: 7
@@ -540,6 +595,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3536883376309306541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567990608191007979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &577215706667744266
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,7 +636,7 @@ GameObject:
   - component: {fileID: 6344509622136461893}
   - component: {fileID: 466304146017774033}
   - component: {fileID: 5608263085034359170}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ControlesPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -642,7 +726,7 @@ GameObject:
   - component: {fileID: 9082471937041008053}
   - component: {fileID: 6985239782272717508}
   - component: {fileID: 3459925335665328474}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -717,7 +801,7 @@ GameObject:
   - component: {fileID: 8690894208310916475}
   - component: {fileID: 3268199022815619912}
   - component: {fileID: 586319592098139650}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -792,7 +876,7 @@ GameObject:
   - component: {fileID: 1773819151489804773}
   - component: {fileID: 2579706251619789817}
   - component: {fileID: 8517892239178212478}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextoMusica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -929,7 +1013,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5143746432857556533}
   - component: {fileID: 2555959413072609029}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -980,7 +1064,7 @@ GameObject:
   - component: {fileID: 5499021531587563739}
   - component: {fileID: 5361016983011590020}
   - component: {fileID: 339392796120800566}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelControles4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1004,8 +1088,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 17, y: -100}
-  m_SizeDelta: {x: 246.751, y: 30}
+  m_AnchoredPosition: {x: 17, y: -88.4}
+  m_SizeDelta: {x: 246.751, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5361016983011590020
 CanvasRenderer:
@@ -1057,7 +1141,7 @@ GameObject:
   - component: {fileID: 3039547046906046355}
   - component: {fileID: 9091455872025764147}
   - component: {fileID: 3482064127449083846}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: "Confirmaci\xF3nMenuPanel"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1146,7 +1230,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2648766100476619859}
   - component: {fileID: 7305263425617033089}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1199,7 +1283,8 @@ GameObject:
   - component: {fileID: 946015444730619510}
   - component: {fileID: 7108285690152336667}
   - component: {fileID: 706856027923236502}
-  m_Layer: 0
+  - component: {fileID: 4472031219660173566}
+  m_Layer: 7
   m_Name: Siguiente
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1320,6 +1405,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &706856027923236502
 Animator:
   serializedVersion: 7
@@ -1342,6 +1439,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4472031219660173566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970715421468145279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &993061113401190935
 GameObject:
   m_ObjectHideFlags: 0
@@ -1353,7 +1479,7 @@ GameObject:
   - component: {fileID: 7266775822194464728}
   - component: {fileID: 3870669730815032751}
   - component: {fileID: 7952462115367074476}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TituloControles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1489,7 +1615,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5618039793692787191}
   - component: {fileID: 4803923984344677805}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: SliderGeneral
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1590,7 +1716,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5636866624268274179}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1647,6 +1773,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3301485577065550491}
+  - {fileID: 874336081176804252}
   m_Father: {fileID: 9112234380498418982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1376287539494031848
@@ -1660,7 +1787,7 @@ GameObject:
   - component: {fileID: 2769690540712505456}
   - component: {fileID: 1142388260909850064}
   - component: {fileID: 5655312762040542065}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1735,7 +1862,7 @@ GameObject:
   - component: {fileID: 1192127299245992084}
   - component: {fileID: 6709577405620203686}
   - component: {fileID: 3778686070688552484}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelTitulo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1813,7 +1940,7 @@ GameObject:
   - component: {fileID: 3483386409717479436}
   - component: {fileID: 1913893958490908776}
   - component: {fileID: 3930184528603643524}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1888,7 +2015,7 @@ GameObject:
   - component: {fileID: 779698995514468776}
   - component: {fileID: 731504830506211018}
   - component: {fileID: 2262610991940190680}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ESC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2027,7 +2154,7 @@ GameObject:
   - component: {fileID: 3542156907297327200}
   - component: {fileID: 9074988437454657247}
   - component: {fileID: 8700915461984350140}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Indicador
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2134,6 +2261,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 874336081176804252}
+  - component: {fileID: 4083403443882139873}
+  - component: {fileID: 6488343228212230322}
+  - component: {fileID: 2456617470853129806}
   m_Layer: 0
   m_Name: PauseCameraAnchor
   m_TagString: Untagged
@@ -2149,14 +2279,74 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1700432482560529687}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.039999995, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 699853358419418478}
-  m_Father: {fileID: 3301485577065550491}
+  m_Father: {fileID: 3472882602584446447}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4083403443882139873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700432482560529687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa514c1d87c35004a8580b9fa5f9555b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseCameraAnimation
+  pauseCameraMotion: {fileID: 874336081176804252}
+  closeOffset: {x: 0, y: 0, z: -0.3}
+  closeRotationOffset: {x: 0, y: 0, z: 0}
+  cameraMoveDuration: 0.5
+  collisionHandler: {fileID: 6488343228212230322}
+  occlusionHandler: {fileID: 2456617470853129806}
+--- !u!114 &6488343228212230322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700432482560529687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad6fcb7ff49e7594389d6f13a262928e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseCameraCollision
+  playerViewCamera: {fileID: 3636467919076654634}
+  obstructionMask:
+    serializedVersion: 2
+    m_Bits: 73
+  castRadius: 0.3
+  surfaceClearance: 0.1
+  viewCheckDistance: 2
+--- !u!114 &2456617470853129806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700432482560529687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5b4256b5a70cd4419f001dba2e4b7ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseCameraOcclusion
+  obstructionMask:
+    serializedVersion: 2
+    m_Bits: 73
+  protectedStructureMask:
+    serializedVersion: 2
+    m_Bits: 136
+  touchCheckRadius: 4
+  playerTransform: {fileID: 1620413254352264854}
+  hidePlayerDistance: 2.5
+  pauseCameraVisual: {fileID: 699853358419418478}
+  pauseCameraMotion: {fileID: 874336081176804252}
 --- !u!1 &1811581707996816136
 GameObject:
   m_ObjectHideFlags: 0
@@ -2168,7 +2358,7 @@ GameObject:
   - component: {fileID: 9051649329977792954}
   - component: {fileID: 1808241318012596077}
   - component: {fileID: 7387248983124993516}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2243,7 +2433,7 @@ GameObject:
   - component: {fileID: 5187232758113845343}
   - component: {fileID: 6159255061917903590}
   - component: {fileID: 6916461329635815671}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2265,7 +2455,7 @@ RectTransform:
   m_Father: {fileID: 723714378912138329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2318,7 +2508,7 @@ GameObject:
   - component: {fileID: 1215238708595240243}
   - component: {fileID: 8746488331442228892}
   - component: {fileID: 1169056794157581300}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2393,7 +2583,7 @@ GameObject:
   - component: {fileID: 591140488921263273}
   - component: {fileID: 341023070135175527}
   - component: {fileID: 4772371086201116477}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2468,7 +2658,7 @@ GameObject:
   - component: {fileID: 7081623765717025069}
   - component: {fileID: 4084031008149947236}
   - component: {fileID: 89075846923845985}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ESC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2545,7 +2735,7 @@ GameObject:
   - component: {fileID: 5764832860545273544}
   - component: {fileID: 7427843215333177}
   - component: {fileID: 5943946690554464780}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextReiniciar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2684,7 +2874,8 @@ GameObject:
   - component: {fileID: 3957326168140542870}
   - component: {fileID: 8253530786757527282}
   - component: {fileID: 1194461597474424505}
-  m_Layer: 0
+  - component: {fileID: 9101973154030788839}
+  m_Layer: 7
   m_Name: Configuracion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2806,6 +2997,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &1194461597474424505
 Animator:
   serializedVersion: 7
@@ -2828,6 +3031,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &9101973154030788839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093714890028967902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &2160064243303257203
 GameObject:
   m_ObjectHideFlags: 0
@@ -2839,7 +3071,7 @@ GameObject:
   - component: {fileID: 8344143487434795368}
   - component: {fileID: 2805759115634948397}
   - component: {fileID: 5022419559213628877}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelTitulo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2854,7 +3086,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2160064243303257203}
   m_LocalRotation: {x: 0.00000010430813, y: -0.000000029802322, z: 0.00000014901161, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.000040395396}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2863,7 +3095,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1.499939, y: 69.500015}
+  m_AnchoredPosition: {x: 1.5, y: 73.5}
   m_SizeDelta: {x: -197, y: -185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2805759115634948397
@@ -2915,7 +3147,7 @@ GameObject:
   - component: {fileID: 3286261331028491693}
   - component: {fileID: 1790317927281069047}
   - component: {fileID: 3341588347195099094}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2990,7 +3222,7 @@ GameObject:
   - component: {fileID: 745582360178324428}
   - component: {fileID: 6113111429885862876}
   - component: {fileID: 4474233632993478741}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: REC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3054,6 +3286,143 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2330895586887061252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 369017385817130233}
+  - component: {fileID: 2101741890806843987}
+  - component: {fileID: 5071426673547141769}
+  m_Layer: 7
+  m_Name: E
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &369017385817130233
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2330895586887061252}
+  m_LocalRotation: {x: 0.00000005960463, y: -0.000000029802315, z: 0.00000011920926, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7011975639567643212}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.3000002, y: -0.99999523}
+  m_SizeDelta: {x: 18, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2101741890806843987
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2330895586887061252}
+  m_CullTransparentMesh: 1
+--- !u!114 &5071426673547141769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2330895586887061252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: E
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 63da7b7fe5d157440be7cd01fb201fac, type: 2}
+  m_sharedMaterial: {fileID: 7185486287493537680, guid: 63da7b7fe5d157440be7cd01fb201fac, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4280297783
+  m_fontColor: {r: 0.21568629, g: 0.16078432, b: 0.1254902, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 8
+  m_fontSizeBase: 8
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &2385898706763614486
 GameObject:
   m_ObjectHideFlags: 0
@@ -3065,7 +3434,7 @@ GameObject:
   - component: {fileID: 266052223381965400}
   - component: {fileID: 2949145949155010991}
   - component: {fileID: 1745469735093882476}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3140,7 +3509,7 @@ GameObject:
   - component: {fileID: 7723532561995433084}
   - component: {fileID: 8343928538847077710}
   - component: {fileID: 6735498209075458392}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3162,7 +3531,7 @@ RectTransform:
   m_Father: {fileID: 3706085034138440860}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3215,7 +3584,7 @@ GameObject:
   - component: {fileID: 2171734655852372896}
   - component: {fileID: 3088015150421965031}
   - component: {fileID: 1667587189537662353}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3288,7 +3657,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3706085034138440860}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3325,7 +3694,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9180812071872565954}
   - component: {fileID: 140013806639999647}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3378,7 +3747,8 @@ GameObject:
   - component: {fileID: 5482058020378046594}
   - component: {fileID: 4326133539353478290}
   - component: {fileID: 7898702210517044254}
-  m_Layer: 0
+  - component: {fileID: 8493473411814381885}
+  m_Layer: 7
   m_Name: Confirmar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3500,6 +3870,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &7898702210517044254
 Animator:
   serializedVersion: 7
@@ -3522,6 +3904,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8493473411814381885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2852662162615663445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &2876816575807444597
 GameObject:
   m_ObjectHideFlags: 0
@@ -3533,7 +3944,7 @@ GameObject:
   - component: {fileID: 359446547455336861}
   - component: {fileID: 4860790350305578996}
   - component: {fileID: 114947509083944321}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3608,7 +4019,7 @@ GameObject:
   - component: {fileID: 8140531284993621015}
   - component: {fileID: 2308717175425428808}
   - component: {fileID: 5695980624153293504}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3745,7 +4156,7 @@ GameObject:
   - component: {fileID: 4525171359467987671}
   - component: {fileID: 3673699953548027502}
   - component: {fileID: 2095592738873936337}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3767,7 +4178,7 @@ RectTransform:
   m_Father: {fileID: 3598053520689642690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3818,7 +4229,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5735164393613543468}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3856,7 +4267,7 @@ GameObject:
   - component: {fileID: 2638885210183083043}
   - component: {fileID: 6151408038806918155}
   - component: {fileID: 5797098517480216562}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Explicacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3993,7 +4404,7 @@ GameObject:
   - component: {fileID: 8249428245002659678}
   - component: {fileID: 7795598638104398581}
   - component: {fileID: 4590964972755877166}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Explicacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4130,7 +4541,7 @@ GameObject:
   - component: {fileID: 395132313231069256}
   - component: {fileID: 7205182694975258089}
   - component: {fileID: 6359004698134088331}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelTitulo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4208,7 +4619,7 @@ GameObject:
   - component: {fileID: 2944282054519721121}
   - component: {fileID: 6421542490902479369}
   - component: {fileID: 2433013309523103147}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextConfiguracion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4344,7 +4755,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3133648854863397919}
   - component: {fileID: 8590057897650251835}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4396,7 +4807,7 @@ GameObject:
   - component: {fileID: 5165719101139850748}
   - component: {fileID: 2430850033905611612}
   - component: {fileID: 4671632181053841060}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4497,7 +4908,7 @@ GameObject:
   - component: {fileID: 3751635508842159093}
   - component: {fileID: 7631771622683908917}
   - component: {fileID: 1673200753576840921}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextMenuPrincipal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4634,7 +5045,7 @@ GameObject:
   - component: {fileID: 3000879497262774730}
   - component: {fileID: 4775506537116206543}
   - component: {fileID: 5501390350857726664}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4709,7 +5120,7 @@ GameObject:
   - component: {fileID: 607126331276236504}
   - component: {fileID: 3152370195468195907}
   - component: {fileID: 5403038908415806355}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4784,7 +5195,7 @@ GameObject:
   - component: {fileID: 1595188635537102229}
   - component: {fileID: 2136701921491689277}
   - component: {fileID: 2465732699736060540}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4921,7 +5332,7 @@ GameObject:
   - component: {fileID: 1865814861058114680}
   - component: {fileID: 9034292223730895980}
   - component: {fileID: 6120652109605405192}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5058,7 +5469,7 @@ GameObject:
   - component: {fileID: 3330910552750742570}
   - component: {fileID: 1207080589079480735}
   - component: {fileID: 2281118523612862821}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TituloConfirmacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5195,7 +5606,7 @@ GameObject:
   - component: {fileID: 3131653588568030428}
   - component: {fileID: 8482105319681111671}
   - component: {fileID: 1876220730289170705}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextControles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5332,7 +5743,7 @@ GameObject:
   - component: {fileID: 5833527273999760354}
   - component: {fileID: 347451389412700470}
   - component: {fileID: 6087515073644282418}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelTitulo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5408,7 +5819,7 @@ GameObject:
   - component: {fileID: 2056599311080213228}
   - component: {fileID: 1345249792180993387}
   - component: {fileID: 3841239596214917088}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5483,7 +5894,7 @@ GameObject:
   - component: {fileID: 1857629120296249997}
   - component: {fileID: 245185765283097592}
   - component: {fileID: 3364862361756961444}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Mouse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5620,7 +6031,7 @@ GameObject:
   - component: {fileID: 8841439686297317103}
   - component: {fileID: 7226666422271767817}
   - component: {fileID: 8342208881381035974}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeCamara
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5697,7 +6108,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5555257005293738184}
   - component: {fileID: 6754107422630830629}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5737,6 +6148,82 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1 &4334343693170684618
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1989199421521118981}
+  - component: {fileID: 2483408267536257743}
+  - component: {fileID: 2444910770585010099}
+  m_Layer: 7
+  m_Name: PanelControles4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1989199421521118981
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4334343693170684618}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7011975639567643212}
+  m_Father: {fileID: 1099565329345038921}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 17, y: -118.7}
+  m_SizeDelta: {x: 246.751, y: 28}
+  m_Pivot: {x: 0, y: 1}
+--- !u!222 &2483408267536257743
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4334343693170684618}
+  m_CullTransparentMesh: 1
+--- !u!114 &2444910770585010099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4334343693170684618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: dedc626dfea961547857edb854ea49be, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &4395099923326801913
 GameObject:
   m_ObjectHideFlags: 0
@@ -5749,7 +6236,7 @@ GameObject:
   - component: {fileID: 8079993481669190881}
   - component: {fileID: 1486871015543133852}
   - component: {fileID: 7755515941588073233}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5836,7 +6323,7 @@ GameObject:
   - component: {fileID: 6570817611959906196}
   - component: {fileID: 2806954787519872716}
   - component: {fileID: 4071428906258901775}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5911,7 +6398,7 @@ GameObject:
   - component: {fileID: 7561700704378722158}
   - component: {fileID: 6082545021256978511}
   - component: {fileID: 3908562493715192495}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: S
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6048,7 +6535,7 @@ GameObject:
   - component: {fileID: 7327114537736396566}
   - component: {fileID: 8759138685827156811}
   - component: {fileID: 1130776356806567317}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextReanudar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6206,8 +6693,7 @@ Transform:
   m_LocalPosition: {x: 0.039999995, y: 0.51199996, z: 0.13000011}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 874336081176804252}
+  m_Children: []
   m_Father: {fileID: 3472882602584446447}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &3636467919076654634
@@ -6346,7 +6832,7 @@ GameObject:
   - component: {fileID: 5851164870786509397}
   - component: {fileID: 3924538686901617300}
   - component: {fileID: 5289945557290473934}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Explicacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6483,7 +6969,7 @@ GameObject:
   - component: {fileID: 6148004360791598922}
   - component: {fileID: 3109697750957556445}
   - component: {fileID: 2987222551413681670}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6505,7 +6991,7 @@ RectTransform:
   m_Father: {fileID: 5735164393613543468}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6558,7 +7044,7 @@ GameObject:
   - component: {fileID: 3957552336143865794}
   - component: {fileID: 642106593281932973}
   - component: {fileID: 4529772784207842566}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6632,7 +7118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5560965594850686969}
   - component: {fileID: 1374036665520772129}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6683,7 +7169,7 @@ GameObject:
   - component: {fileID: 70800681095887945}
   - component: {fileID: 1584613858343872078}
   - component: {fileID: 5214747571046767935}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Explicacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6821,7 +7307,7 @@ GameObject:
   - component: {fileID: 151984210957646330}
   - component: {fileID: 6084489513499173042}
   - component: {fileID: 7374035593344546196}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PausaMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6913,7 +7399,7 @@ GameObject:
   - component: {fileID: 6371798563548067231}
   - component: {fileID: 5894628125361953477}
   - component: {fileID: 3894947680682128788}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Espacio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6936,7 +7422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1, y: -1}
+  m_AnchoredPosition: {x: 1, y: -0.99999523}
   m_SizeDelta: {x: 30, y: 6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5894628125361953477
@@ -7050,7 +7536,7 @@ GameObject:
   - component: {fileID: 7523767985561552500}
   - component: {fileID: 3181487448584798193}
   - component: {fileID: 5248303374879272596}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Espacio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7129,7 +7615,8 @@ GameObject:
   - component: {fileID: 1152950371671171802}
   - component: {fileID: 262467603630099098}
   - component: {fileID: 552051752265511353}
-  m_Layer: 0
+  - component: {fileID: 6798300900619127921}
+  m_Layer: 7
   m_Name: VolverMainMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7251,6 +7738,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &552051752265511353
 Animator:
   serializedVersion: 7
@@ -7273,6 +7772,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6798300900619127921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5211793310264549178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &5253646871786826597
 GameObject:
   m_ObjectHideFlags: 0
@@ -7285,7 +7813,7 @@ GameObject:
   - component: {fileID: 7761059074677712139}
   - component: {fileID: 1341228070804189949}
   - component: {fileID: 5654793311219809463}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ReiniciarPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7375,7 +7903,7 @@ GameObject:
   - component: {fileID: 7437631744317257509}
   - component: {fileID: 4989879922223922833}
   - component: {fileID: 6149994240707360124}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7448,7 +7976,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 723714378912138329}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7486,7 +8014,7 @@ GameObject:
   - component: {fileID: 2786698136414451461}
   - component: {fileID: 5879666896633505278}
   - component: {fileID: 5127180462886498633}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: "TituloConfiguraci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7623,7 +8151,7 @@ GameObject:
   - component: {fileID: 1312675634912231352}
   - component: {fileID: 2108694289287830136}
   - component: {fileID: 720798745855674724}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelControles1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7638,7 +8166,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5640183404237262920}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7648,8 +8176,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 17, y: -1}
-  m_SizeDelta: {x: 246.751, y: 30}
+  m_AnchoredPosition: {x: 17, y: 2.4}
+  m_SizeDelta: {x: 246.751, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2108694289287830136
 CanvasRenderer:
@@ -7700,7 +8228,7 @@ GameObject:
   - component: {fileID: 6945513702007103105}
   - component: {fileID: 4406609521136468166}
   - component: {fileID: 6410482001474690851}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextoGeneral
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7838,7 +8366,7 @@ GameObject:
   - component: {fileID: 2493235532966264971}
   - component: {fileID: 9068722615295455843}
   - component: {fileID: 5750519813747531879}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TituloConfirmacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7977,7 +8505,8 @@ GameObject:
   - component: {fileID: 7802093687470233499}
   - component: {fileID: 8864183453760349774}
   - component: {fileID: 6453399724426368958}
-  m_Layer: 0
+  - component: {fileID: 8142108500373930255}
+  m_Layer: 7
   m_Name: Reanudar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8099,6 +8628,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &6453399724426368958
 Animator:
   serializedVersion: 7
@@ -8121,6 +8662,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8142108500373930255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5896118029052355107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &5896750618937418202
 GameObject:
   m_ObjectHideFlags: 0
@@ -8132,7 +8702,7 @@ GameObject:
   - component: {fileID: 3355362297685080885}
   - component: {fileID: 924782085648811673}
   - component: {fileID: 1631653720372876763}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Explicacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8267,7 +8837,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6450070061779981691}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: UI_Anchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8303,7 +8873,8 @@ GameObject:
   - component: {fileID: 3330993534835995827}
   - component: {fileID: 6419683723890625401}
   - component: {fileID: 151127643829069078}
-  m_Layer: 0
+  - component: {fileID: 3965754834717619439}
+  m_Layer: 7
   m_Name: Siguiente
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8424,6 +8995,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &151127643829069078
 Animator:
   serializedVersion: 7
@@ -8446,6 +9029,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3965754834717619439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6104799173089901679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &6134424852150866892
 GameObject:
   m_ObjectHideFlags: 0
@@ -8457,7 +9069,7 @@ GameObject:
   - component: {fileID: 455627518591795437}
   - component: {fileID: 3504804983944080891}
   - component: {fileID: 6410511768793177190}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8594,7 +9206,7 @@ GameObject:
   - component: {fileID: 6424359754413637079}
   - component: {fileID: 7508769752994494730}
   - component: {fileID: 5001224186746272472}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Mouse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8671,7 +9283,7 @@ GameObject:
   - component: {fileID: 3379037377619465335}
   - component: {fileID: 2708547759662827262}
   - component: {fileID: 3966151667402200663}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8746,7 +9358,7 @@ GameObject:
   - component: {fileID: 9184909569900403924}
   - component: {fileID: 3287085910073187999}
   - component: {fileID: 8465880994377147118}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Seleccion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8821,7 +9433,7 @@ GameObject:
   - component: {fileID: 1189991692624330243}
   - component: {fileID: 426488386104557202}
   - component: {fileID: 9151526958009041229}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8898,7 +9510,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4019842746683686653}
   - component: {fileID: 9041290378749169845}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: SliderMusica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9001,7 +9613,7 @@ GameObject:
   - component: {fileID: 4888417803666152704}
   - component: {fileID: 5452708361383304462}
   - component: {fileID: 761295830020270473}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9023,7 +9635,7 @@ RectTransform:
   m_Father: {fileID: 7480041446198930816}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -9076,7 +9688,7 @@ GameObject:
   - component: {fileID: 447944000086150829}
   - component: {fileID: 7179123593063919506}
   - component: {fileID: 3921771780093156513}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9154,7 +9766,7 @@ GameObject:
   - component: {fileID: 3394758296428109168}
   - component: {fileID: 903718793432908866}
   - component: {fileID: 1219319235413424338}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9231,8 +9843,10 @@ GameObject:
   - component: {fileID: 6531903233311056285}
   - component: {fileID: 3359948118797474414}
   - component: {fileID: 5882206281239346962}
+  - component: {fileID: 7061651386179067798}
+  - component: {fileID: 5880623315879277690}
   - component: {fileID: 4118122931595888284}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -9252,6 +9866,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1066346782326812905}
   - {fileID: 3472882602584446447}
   - {fileID: 1620413254352264854}
   m_Father: {fileID: 0}
@@ -9363,6 +9978,35 @@ MonoBehaviour:
   maxPitch: 85
   lockCursor: 1
   health: 3
+--- !u!114 &7061651386179067798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7352495580199063733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9610a9c9be7c3a241879af4ff96ea742, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+--- !u!114 &5880623315879277690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7352495580199063733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cf8edaec45de0449902abdb64c1642a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
+  cameraPivot: {fileID: 0}
+  range: 2.5
+  interactMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &4118122931595888284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9404,7 +10048,7 @@ GameObject:
   - component: {fileID: 8949934247709316176}
   - component: {fileID: 8681609444898529272}
   - component: {fileID: 6474118740155718734}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9426,7 +10070,7 @@ RectTransform:
   m_Father: {fileID: 5636866624268274179}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -9478,7 +10122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1008689026324131247}
   - component: {fileID: 8022284321321992280}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: SliderEfectos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9583,7 +10227,8 @@ GameObject:
   - component: {fileID: 2183427216197261004}
   - component: {fileID: 1256736271928506382}
   - component: {fileID: 7936955053129772143}
-  m_Layer: 0
+  - component: {fileID: 210028337639524917}
+  m_Layer: 7
   m_Name: Controles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9705,6 +10350,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &7936955053129772143
 Animator:
   serializedVersion: 7
@@ -9727,6 +10384,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &210028337639524917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7597893180210996538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &7687956225120767128
 GameObject:
   m_ObjectHideFlags: 0
@@ -9738,7 +10424,7 @@ GameObject:
   - component: {fileID: 1119013928561643285}
   - component: {fileID: 6640937042325109087}
   - component: {fileID: 3817037025611300446}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9814,7 +10500,7 @@ GameObject:
   - component: {fileID: 8349748923443581641}
   - component: {fileID: 6816014011224862779}
   - component: {fileID: 1303364604689066978}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ConfiguracionPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9904,7 +10590,7 @@ GameObject:
   - component: {fileID: 1719028483476768695}
   - component: {fileID: 4836598885516764705}
   - component: {fileID: 5974521551510528679}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10041,7 +10727,7 @@ GameObject:
   - component: {fileID: 2605605296961699338}
   - component: {fileID: 5118749119308527396}
   - component: {fileID: 5021745090139788127}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bateria
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10115,7 +10801,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7635913656135840956}
   - component: {fileID: 5823400327908034019}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10166,7 +10852,7 @@ GameObject:
   - component: {fileID: 8702634244956115355}
   - component: {fileID: 1174271836461114724}
   - component: {fileID: 6137802176968066872}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: W
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10305,7 +10991,7 @@ GameObject:
   - component: {fileID: 3937284797696090652}
   - component: {fileID: 6760415852318402246}
   - component: {fileID: 6175583284792882351}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10431,6 +11117,143 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &8056886104666905473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6107910155171148887}
+  - component: {fileID: 6871820915625605967}
+  - component: {fileID: 1352094849339510169}
+  m_Layer: 7
+  m_Name: Explicacion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6107910155171148887
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8056886104666905473}
+  m_LocalRotation: {x: 0.00000010430813, y: -0.000000029802322, z: 0.00000014901161, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7011975639567643212}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 124, y: -2}
+  m_SizeDelta: {x: 200, y: 20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6871820915625605967
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8056886104666905473}
+  m_CullTransparentMesh: 1
+--- !u!114 &1352094849339510169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8056886104666905473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Usa "E" para interactuar
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 63da7b7fe5d157440be7cd01fb201fac, type: 2}
+  m_sharedMaterial: {fileID: 7185486287493537680, guid: 63da7b7fe5d157440be7cd01fb201fac, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4287017160
+  m_fontColor: {r: 0.7843138, g: 0.6901961, b: 0.5254902, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 8
+  m_fontSizeBase: 8
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &8121803027369607718
 GameObject:
   m_ObjectHideFlags: 0
@@ -10442,7 +11265,7 @@ GameObject:
   - component: {fileID: 8239136054382764241}
   - component: {fileID: 8280684650112554329}
   - component: {fileID: 3618346988486115925}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: WASD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10501,6 +11324,83 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: bda154e535d3e1b4590af8af60285c6d, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8136225530551458043
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7011975639567643212}
+  - component: {fileID: 5745207441934067382}
+  - component: {fileID: 4390493041105367723}
+  m_Layer: 7
+  m_Name: E key
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7011975639567643212
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8136225530551458043}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 369017385817130233}
+  - {fileID: 6107910155171148887}
+  m_Father: {fileID: 1989199421521118981}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 22, y: -7}
+  m_SizeDelta: {x: 18, y: 15}
+  m_Pivot: {x: 0, y: 1}
+--- !u!222 &5745207441934067382
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8136225530551458043}
+  m_CullTransparentMesh: 1
+--- !u!114 &4390493041105367723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8136225530551458043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 554de0123a0097b40b9adec8b90167e1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10637,7 +11537,8 @@ GameObject:
   - component: {fileID: 2896072042103112301}
   - component: {fileID: 9156648260591634848}
   - component: {fileID: 1589116698743060977}
-  m_Layer: 0
+  - component: {fileID: 4798712736754010321}
+  m_Layer: 7
   m_Name: Volver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10759,6 +11660,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &1589116698743060977
 Animator:
   serializedVersion: 7
@@ -10781,6 +11694,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4798712736754010321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8213106079698593049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &8483346160270584815
 GameObject:
   m_ObjectHideFlags: 0
@@ -10793,7 +11735,7 @@ GameObject:
   - component: {fileID: 5175602194586726528}
   - component: {fileID: 2140518702339479381}
   - component: {fileID: 7241695623601049906}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BordeBoton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10878,7 +11820,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7480041446198930816}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10916,7 +11858,7 @@ GameObject:
   - component: {fileID: 6287499578505467709}
   - component: {fileID: 4227281797891128400}
   - component: {fileID: 3612338809029945092}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TextoEfectos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11053,7 +11995,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2866348183000575186}
   - component: {fileID: 3398138150335713756}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11106,7 +12048,8 @@ GameObject:
   - component: {fileID: 8610849024989867562}
   - component: {fileID: 7746626178015731971}
   - component: {fileID: 2604688592742299561}
-  m_Layer: 0
+  - component: {fileID: 5203469886798312788}
+  m_Layer: 7
   m_Name: Reiniciar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11228,6 +12171,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!95 &2604688592742299561
 Animator:
   serializedVersion: 7
@@ -11250,6 +12205,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5203469886798312788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8642095088687376471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 0}
+          m_TargetAssemblyTypeName: UISoundController, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &8732884996939610791
 GameObject:
   m_ObjectHideFlags: 0
@@ -11261,7 +12245,7 @@ GameObject:
   - component: {fileID: 6515568384520801085}
   - component: {fileID: 5721269567430752850}
   - component: {fileID: 7137933771370483341}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Explicacion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11398,7 +12382,7 @@ GameObject:
   - component: {fileID: 1099565329345038921}
   - component: {fileID: 2914980723480964690}
   - component: {fileID: 786336132144366493}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11421,6 +12405,7 @@ RectTransform:
   - {fileID: 5247616888271285422}
   - {fileID: 2001224632469968812}
   - {fileID: 5499021531587563739}
+  - {fileID: 1989199421521118981}
   m_Father: {fileID: 1984977282286413904}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -11476,7 +12461,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7174874833924299022}
   - component: {fileID: 4749111832901997171}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HoverVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11525,7 +12510,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3598053520689642690}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11563,7 +12548,7 @@ GameObject:
   - component: {fileID: 2001224632469968812}
   - component: {fileID: 7444275900298890457}
   - component: {fileID: 5951686536093434263}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PanelControles3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11587,8 +12572,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 17, y: -68}
-  m_SizeDelta: {x: 246.751, y: 30}
+  m_AnchoredPosition: {x: 17, y: -58.2}
+  m_SizeDelta: {x: 246.751, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &7444275900298890457
 CanvasRenderer:
@@ -11636,6 +12621,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 874336081176804252}
     m_Modifications:
+    - target: {fileID: -9166548779716604787, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8700617353114198275, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: -8700617353114198275, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -11658,47 +12651,263 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.1
+      value: -1.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.22
+      value: 0.14
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9998919
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.012273103
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.00804537
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.0009760694
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -1.407
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -0.921
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -0.101
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8168463554144304531, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8066452950409252015, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -7328051414464591885, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -7050824113386698490, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -6202208301740208544, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -6185683514870626257, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -6160882546566422348, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -5696766326890960259, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -5569357257869181658, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -4876808054094043266, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -4214908456621710563, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -3843056431718569461, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -3438208333899873185, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -2907607945686558945, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -2836941905786435659, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -2807202298893959276, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -2801450704408126580, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1764018839351616037, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1449704277585067445, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1064329448840945226, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -723143447942985337, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 34767798428739361, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 198154821102799344, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 334692163661512913, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 368293565644278968, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 525438015139538171, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 646621071622238519, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 711497161950799204, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 802809392588942674, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_Name
       value: CamaraTemporal
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1857458559147221232, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2919453091763547104, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2982564628497612206, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3064065317065813613, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3742437306269198371, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3753423223970552588, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4125400142660299337, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4232506957976638168, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4747480089796341183, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5094559818741843119, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5572426507043268816, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584967507076809797, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6681445612848357092, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945213990669278144, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749939595768979771, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7781024744124653375, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7997351832304706054, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
       propertyPath: m_LocalPosition.z
       value: -1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8171605772921054024, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8346256046987459562, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8626737277098066383, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8730947422680374885, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8843704397612327270, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9141279597977673703, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9165785346539506027, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9168128863533724995, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -11718,4 +12927,83 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5967235456882746626, guid: 2a4431e39bdf30047a5d351b8e8595ad, type: 3}
   m_PrefabInstance: {fileID: 1025934055982070405}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1108744331462675750
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9112234380498418982}
+    m_Modifications:
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.038408063
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.24607277
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.038408067
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.559
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.87700003
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.6610003
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9349417
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.15507735
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.31481484
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.05221785
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 18.836
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -37.219
+      objectReference: {fileID: 0}
+    - target: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4923051315755316811, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_Name
+      value: Hacha Item
+      objectReference: {fileID: 0}
+    - target: {fileID: 4923051315755316811, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 4043139429338235102, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+--- !u!4 &1066346782326812905 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 121423089018338767, guid: b6dbd3fc1d3053842bbaed4d5782dda6, type: 3}
+  m_PrefabInstance: {fileID: 1108744331462675750}
   m_PrefabAsset: {fileID: 0}

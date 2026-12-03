@@ -1,0 +1,246 @@
+{
+ "ventanas": [
+  {
+   "piso": 1,
+   "asset": "P_16_Ventana_Grande_310",
+   "x": 4.81,
+   "y": -24.6,
+   "z": 9.245,
+   "yaw": 180,
+   "anchoVano": 3.1,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 1,
+   "asset": "P_16_Ventana_Grande_420",
+   "x": -15.995,
+   "y": -24.6,
+   "z": -0.84,
+   "yaw": 90,
+   "anchoVano": 4.2,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 1,
+   "asset": "P_16_Ventana_Grande_505",
+   "x": 11.435,
+   "y": -24.6,
+   "z": 9.245,
+   "yaw": 180,
+   "anchoVano": 5.05,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 1,
+   "asset": "P_16_Ventana_Grande_540",
+   "x": -10.84,
+   "y": -24.6,
+   "z": 9.245,
+   "yaw": 180,
+   "anchoVano": 5.4,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 1,
+   "asset": "P_17_Ventana_Alargada_375",
+   "x": 0.995,
+   "y": -23.5,
+   "z": 5.505,
+   "yaw": -90,
+   "anchoVano": 3.75,
+   "altoVano": 1.1,
+   "alturaSobrePiso": 1.75
+  },
+  {
+   "piso": 1,
+   "asset": "P_17_Ventana_Alargada_425",
+   "x": -6.745,
+   "y": -23.5,
+   "z": 5.535,
+   "yaw": 90,
+   "anchoVano": 4.25,
+   "altoVano": 1.1,
+   "alturaSobrePiso": 1.75
+  },
+  {
+   "piso": 2,
+   "asset": "P_16_Ventana_Grande_310",
+   "x": 4.81,
+   "y": -16.1,
+   "z": 9.245,
+   "yaw": 180,
+   "anchoVano": 3.1,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 2,
+   "asset": "P_16_Ventana_Grande_420",
+   "x": -15.995,
+   "y": -16.1,
+   "z": -0.84,
+   "yaw": 90,
+   "anchoVano": 4.2,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 2,
+   "asset": "P_16_Ventana_Grande_505",
+   "x": 11.435,
+   "y": -16.1,
+   "z": 9.245,
+   "yaw": 180,
+   "anchoVano": 5.05,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 2,
+   "asset": "P_16_Ventana_Grande_540",
+   "x": -10.84,
+   "y": -16.1,
+   "z": 9.245,
+   "yaw": 180,
+   "anchoVano": 5.4,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 0.65
+  },
+  {
+   "piso": 2,
+   "asset": "P_17_Ventana_Alargada_375",
+   "x": 0.995,
+   "y": -15.0,
+   "z": 5.505,
+   "yaw": -90,
+   "anchoVano": 3.75,
+   "altoVano": 1.1,
+   "alturaSobrePiso": 1.75
+  },
+  {
+   "piso": 2,
+   "asset": "P_17_Ventana_Alargada_425",
+   "x": -6.745,
+   "y": -15.0,
+   "z": 5.535,
+   "yaw": 90,
+   "anchoVano": 4.25,
+   "altoVano": 1.1,
+   "alturaSobrePiso": 1.75
+  },
+  {
+   "piso": 3,
+   "asset": "P_16_Ventana_Grande_310",
+   "x": 4.81,
+   "y": -7.6,
+   "z": 9.745,
+   "yaw": 180,
+   "anchoVano": 3.1,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 1.15
+  },
+  {
+   "piso": 3,
+   "asset": "P_16_Ventana_Grande_420",
+   "x": -15.995,
+   "y": -7.65,
+   "z": -0.34,
+   "yaw": 90,
+   "anchoVano": 4.2,
+   "altoVano": 2.25,
+   "alturaSobrePiso": 1.1
+  },
+  {
+   "piso": 3,
+   "asset": "P_16_Ventana_Grande_505",
+   "x": 11.435,
+   "y": -7.6,
+   "z": 9.745,
+   "yaw": 180,
+   "anchoVano": 5.05,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 1.15
+  },
+  {
+   "piso": 3,
+   "asset": "P_16_Ventana_Grande_540",
+   "x": -10.84,
+   "y": -7.6,
+   "z": 9.745,
+   "yaw": 180,
+   "anchoVano": 5.4,
+   "altoVano": 2.2,
+   "alturaSobrePiso": 1.15
+  },
+  {
+   "piso": 3,
+   "asset": "P_17_Ventana_Alargada_375",
+   "x": 0.995,
+   "y": -6.5,
+   "z": 6.005,
+   "yaw": -90,
+   "anchoVano": 3.75,
+   "altoVano": 1.1,
+   "alturaSobrePiso": 2.25
+  },
+  {
+   "piso": 3,
+   "asset": "P_17_Ventana_Alargada_425",
+   "x": -6.745,
+   "y": -6.5,
+   "z": 6.035,
+   "yaw": 90,
+   "anchoVano": 4.25,
+   "altoVano": 1.1,
+   "alturaSobrePiso": 2.25
+  },
+  {
+   "piso": 4,
+   "asset": "P_16_Ventana_Grande_310",
+   "x": 4.8,
+   "y": 0.85,
+   "z": 9.995,
+   "yaw": 180,
+   "anchoVano": 3.1,
+   "altoVano": 2.25,
+   "alturaSobrePiso": 0.6
+  },
+  {
+   "piso": 4,
+   "asset": "P_16_Ventana_Grande_420",
+   "x": -15.995,
+   "y": 0.85,
+   "z": -0.095,
+   "yaw": 90,
+   "anchoVano": 4.2,
+   "altoVano": 2.25,
+   "alturaSobrePiso": 0.6
+  },
+  {
+   "piso": 4,
+   "asset": "P_16_Ventana_Grande_505",
+   "x": 11.425,
+   "y": 0.85,
+   "z": 9.995,
+   "yaw": 180,
+   "anchoVano": 5.05,
+   "altoVano": 2.25,
+   "alturaSobrePiso": 0.6
+  },
+  {
+   "piso": 4,
+   "asset": "P_16_Ventana_Grande_540",
+   "x": -10.85,
+   "y": 0.85,
+   "z": 9.995,
+   "yaw": 180,
+   "anchoVano": 5.4,
+   "altoVano": 2.25,
+   "alturaSobrePiso": 0.6
+  }
+ ]
+}

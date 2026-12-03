@@ -55,6 +55,6 @@ public class MenuManager : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("PausaMenu");
+        SceneManager.LoadScene("Gameplay");
     }
 }

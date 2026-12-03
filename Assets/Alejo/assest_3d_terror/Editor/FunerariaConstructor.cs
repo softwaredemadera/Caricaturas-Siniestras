@@ -22,7 +22,7 @@ using UnityEngine.Rendering.Universal;
 public static class FunerariaConstructor
 {
     const string MENU = "Caricaturas Siniestras/Funeraria/";
-    const string BASE = "Assets/assest_3d_terror";
+    const string BASE = "Assets/Alejo/assest_3d_terror";
     const string TEX = BASE + "/Texturas/Escenario";
     const string MATS = BASE + "/Materiales/Escenario";
     const string GEN = BASE + "/Generado";
@@ -38,12 +38,13 @@ public static class FunerariaConstructor
     [Serializable] public class Alfombra { public string piso, material, eje; public float x0, z0, x1, z1, y; }
     [Serializable] public class Zona { public string piso, material; public float x0, z0, x1, z1; }
     [Serializable] public class Piso { public string id, nombre; public float y; }
+    [Serializable] public class Escalera { public string nombre, eje; public float desde, hasta, a0, a1, y0, y1; public int peldanos; }
     [Serializable] public class PiezaTecho { public string nombre, tipo, lados, arriba, abajo, frente; public float x0, y0, z0, x1, y1, z1, alto; }
     [Serializable] public class PisoMat { public string piso, material; }
     [Serializable] public class Datos
     {
         public Item[] items; public Luz[] luces; public Alfombra[] alfombras; public Zona[] zonasMuro;
-        public Piso[] pisos; public PisoMat[] materialPiso; public PisoMat[] materialMuro; public PiezaTecho[] techo;
+        public Piso[] pisos; public PisoMat[] materialPiso; public PisoMat[] materialMuro; public PiezaTecho[] techo; public Escalera[] escaleras;
     }
 
     static Datos Cargar()
@@ -54,7 +55,7 @@ public static class FunerariaConstructor
     }
 
     // ------------------------------------------------------------------ menú
-    [MenuItem(MENU + "Hacer todo (1 a 5)", false, 0)]
+    [MenuItem(MENU + "Hacer todo (1 a 6)", false, 0)]
     static void Todo()
     {
         if (!Preparar()) return;
@@ -62,6 +63,7 @@ public static class FunerariaConstructor
         AplicarMateriales(false);
         Decorar(false);
         Techo(false);
+        Escaleras(false);
         Ambiente(false);
         GuardarEscena();
         EditorUtility.DisplayDialog("Funeraria", "Listo: materiales, decoración, techo, luces y ambiente aplicados.\nRevisa cada piso y retoca lo que quieras (todo es editable / Ctrl+Z).", "OK");
@@ -523,6 +525,105 @@ public static class FunerariaConstructor
         RenderSettings.ambientLight *= Mathf.Sqrt(f);
         EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
         Debug.Log($"[Funeraria] {n} luces x{f}. Luz ambiente ajustada.");
+    }
+
+
+    // ------------------------------------------------------------------ 6. escaleras transitables
+    [MenuItem(MENU + "6. Arreglar escaleras (peldaños de 20 cm + rampa invisible)", false, 16)]
+    static void MenuEscaleras() { if (Preparar()) { Escaleras(true); GuardarEscena(); } }
+
+    /// Reconstruye cada tramo: peldaños de ~20 cm (el CharacterController sube hasta 30 cm), arranque al ras
+    /// del piso y llegada exacta al borde del descanso o de la losa superior. Añade una rampa invisible
+    /// (BoxCollider) sobre las narices de los peldaños para que el personaje suba y baje sin trabarse.
+    public static void Escaleras(bool avisar)
+    {
+        var d = Cargar();
+        if (d.escaleras == null) return;
+        var porNombre = new Dictionary<string, UnityEngine.ProBuilder.ProBuilderMesh>();
+        foreach (var pb in UnityEngine.Object.FindObjectsByType<UnityEngine.ProBuilder.ProBuilderMesh>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (!porNombre.ContainsKey(pb.gameObject.name)) porNombre[pb.gameObject.name] = pb;
+        var mat = Mat("TablonOscuro");
+        int ok = 0; var faltan = new List<string>();
+        foreach (var e in d.escaleras)
+        {
+            if (!porNombre.TryGetValue(e.nombre, out var pb)) { faltan.Add(e.nombre); continue; }
+            var go = pb.gameObject;
+            // la forma paramétrica de ProBuilder (interna) reconstruiría la escalera vieja: se quita
+            foreach (var c in go.GetComponents<Component>())
+                if (c != null && c.GetType().Name == "ProBuilderShape") Undo.DestroyObjectImmediate(c);
+            Undo.RecordObject(pb, "Escaleras");
+            Undo.RecordObject(go.transform, "Escaleras");
+
+            int n = Mathf.Max(1, e.peldanos);
+            float L = e.hasta - e.desde, H = e.y1 - e.y0, t = L / n, r = H / n;
+            bool ejeX = e.eje == "x";
+            Func<float, float, float, Vector3> W = (run, lat, y) => ejeX ? new Vector3(run, y, lat) : new Vector3(lat, y, run);
+            Vector3 avance = ejeX ? Vector3.right : Vector3.forward;
+            Vector3 lado = ejeX ? Vector3.forward : Vector3.right;      // a0 -> a1
+            var pos = new List<Vector3>(); var uvs = new List<Vector2>(); var caras = new List<UnityEngine.ProBuilder.Face>();
+            for (int i = 1; i <= n; i++)
+            {
+                float r0 = e.desde + (i - 1) * t, r1 = e.desde + i * t, yTop = e.y0 + i * r, yPrev = e.y0 + (i - 1) * r;
+                QuadEsc(pos, uvs, caras, new[] { W(r0, e.a0, yTop), W(r1, e.a0, yTop), W(r1, e.a1, yTop), W(r0, e.a1, yTop) }, Vector3.up, e.y0);              // huella
+                QuadEsc(pos, uvs, caras, new[] { W(r0, e.a0, yPrev), W(r0, e.a0, yTop), W(r0, e.a1, yTop), W(r0, e.a1, yPrev) }, -avance, e.y0);            // contrahuella
+                QuadEsc(pos, uvs, caras, new[] { W(r0, e.a0, e.y0), W(r0, e.a0, yTop), W(r1, e.a0, yTop), W(r1, e.a0, e.y0) }, -lado, e.y0);                // costado a0
+                QuadEsc(pos, uvs, caras, new[] { W(r0, e.a1, e.y0), W(r0, e.a1, yTop), W(r1, e.a1, yTop), W(r1, e.a1, e.y0) }, lado, e.y0);                 // costado a1
+            }
+            QuadEsc(pos, uvs, caras, new[] { W(e.hasta, e.a0, e.y0), W(e.hasta, e.a0, e.y1), W(e.hasta, e.a1, e.y1), W(e.hasta, e.a1, e.y0) }, avance, e.y0); // fondo
+            QuadEsc(pos, uvs, caras, new[] { W(e.desde, e.a0, e.y0), W(e.hasta, e.a0, e.y0), W(e.hasta, e.a1, e.y0), W(e.desde, e.a1, e.y0) }, Vector3.down, e.y0); // base
+
+            var inv = go.transform.worldToLocalMatrix;
+            var local = pos.Select(p => inv.MultiplyPoint3x4(p)).ToList();
+            pb.RebuildWithPositionsAndFaces(local, caras);
+            foreach (var f in pb.faces) { f.manualUV = true; f.submeshIndex = 0; }
+            pb.textures = uvs;
+            var mr = go.GetComponent<MeshRenderer>();
+            Undo.RecordObject(mr, "Escaleras");
+            mr.sharedMaterials = new[] { mat };
+            pb.ToMesh();
+            pb.Refresh();
+            EditorUtility.SetDirty(pb);
+
+            // rampa invisible sobre la línea de narices: de (desde - t, y0) a (hasta - t, y1)
+            var vieja = go.transform.Find("Rampa_Colision");
+            if (vieja != null) Undo.DestroyObjectImmediate(vieja.gameObject);
+            var rampa = new GameObject("Rampa_Colision");
+            Undo.RegisterCreatedObjectUndo(rampa, "Escaleras");
+            rampa.transform.SetParent(go.transform, true);
+            float latC = (e.a0 + e.a1) / 2f, ancho = Mathf.Abs(e.a1 - e.a0);
+            Vector3 p0 = W(e.desde - t, latC, e.y0), p1 = W(e.hasta - t, latC, e.y1);
+            Vector3 dir = (p1 - p0).normalized;
+            Vector3 normal = Vector3.Cross(dir, ejeX ? Vector3.forward : Vector3.left).normalized;
+            if (normal.y < 0) normal = -normal;
+            const float grosor = 0.2f;
+            rampa.transform.position = (p0 + p1) / 2f - normal * (grosor / 2f);
+            rampa.transform.rotation = Quaternion.LookRotation(dir, normal);
+            var bc = rampa.AddComponent<BoxCollider>();
+            bc.size = new Vector3(ancho, grosor, (p1 - p0).magnitude);
+            ok++;
+            Debug.Log($"[Funeraria] {e.nombre}: {n} peldaños de {r * 100f:0.0} cm, huella {t * 100f:0} cm, pendiente {Mathf.Atan2(H, L) * Mathf.Rad2Deg:0.0}°");
+        }
+        var msg = $"Escaleras ajustadas: {ok}." + (faltan.Count > 0 ? "\nNo encontradas: " + string.Join(", ", faltan) : "");
+        Debug.Log("[Funeraria] " + msg);
+        if (avisar) EditorUtility.DisplayDialog("Funeraria", msg + "\n\nPeldaños de ~20 cm (el personaje sube hasta 30 cm) y rampa invisible en cada tramo.", "OK");
+    }
+
+    static void QuadEsc(List<Vector3> pos, List<Vector2> uvs, List<UnityEngine.ProBuilder.Face> caras, Vector3[] v, Vector3 nDeseada, float yBase)
+    {
+        var n = Vector3.Cross(v[1] - v[0], v[2] - v[0]);
+        if (n.sqrMagnitude < 1e-10f) return;                         // cara degenerada
+        if (Vector3.Dot(n, nDeseada) < 0) Array.Reverse(v);
+        int b0 = pos.Count;
+        foreach (var w in v)
+        {
+            pos.Add(w);
+            Vector2 uv;
+            if (Mathf.Abs(nDeseada.y) >= 0.5f) uv = new Vector2(w.x, w.z) / 2f;
+            else if (Mathf.Abs(nDeseada.x) > Mathf.Abs(nDeseada.z)) uv = new Vector2((nDeseada.x > 0 ? -w.z : w.z) / 2f, (w.y - yBase) / 2f);
+            else uv = new Vector2((nDeseada.z > 0 ? w.x : -w.x) / 2f, (w.y - yBase) / 2f);
+            uvs.Add(uv);
+        }
+        caras.Add(new UnityEngine.ProBuilder.Face(new[] { b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3 }));
     }
 
     // ------------------------------------------------------------------ 5. techo del piso 4 (ProBuilder)

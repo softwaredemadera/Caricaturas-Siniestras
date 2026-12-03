@@ -11,6 +11,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioSource dialogueSound;
     [SerializeField] private AudioSource elevatorSound;
 
+
     [Header("Musica")]
     [SerializeField] private AudioSource suspenseMusic;
     [SerializeField] private AudioSource actionMusic;
@@ -20,36 +21,97 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private int mediumLimit = 60;   // hasta aquí: media
     [SerializeField] private int longLimit = 100;    // hasta aquí: larga
 
+    [Header("Transición de música")]
+    [SerializeField] private float musicFadeDuration = 2f;
+
+    private AudioSource currentMusic;
+    private Coroutine musicFadeCoroutine;
+    private float suspenseMaxVolume;
+    private float actionMaxVolume;
+
+    [Header("Rango de pitch de dialogos")]
+
     [SerializeField] private float shortPitch = 0.85f;
     [SerializeField] private float mediumPitch = 0.95f;
     [SerializeField] private float longPitch = 1.1f;
     [SerializeField] private float veryLongPitch = 1.25f;
     Coroutine stepCoroutine;
     private float stepSpeed = 1f;
+
+
+    void Awake()
+    {
+        suspenseMaxVolume = suspenseMusic.volume;
+        actionMaxVolume = actionMusic.volume;
+
+        AudioSource[] shortSounds =
+        {
+            hitSound, mechanismSound, recordingNoiseSound,
+            stepSound, dialogueSound, elevatorSound
+        };
+
+        foreach (AudioSource source in shortSounds)
+        {
+            if (source != null && source.clip != null)
+                source.clip.LoadAudioData();
+        }
+    }
     void Start()
     {
         DontDestroyOnLoad(gameObject);
     }
 
-    public void ChangeMusic(string musicName) //cambia la música según el nombre especificado
+    public void ChangeMusic(string musicName)
     {
+        AudioSource target = null, other = null;
+        float targetMax = 0f, otherMax = 0f;
+
         switch (musicName)
         {
             case "suspense":
-                if (!suspenseMusic.isPlaying)
-                {
-                    actionMusic.Stop();
-                    suspenseMusic.Play();
-                }
+                target = suspenseMusic; targetMax = suspenseMaxVolume;
+                other = actionMusic; otherMax = actionMaxVolume;
                 break;
             case "action":
-                if (!actionMusic.isPlaying)
-                {
-                    suspenseMusic.Stop();
-                    actionMusic.Play();
-                }
+                target = actionMusic; targetMax = actionMaxVolume;
+                other = suspenseMusic; otherMax = suspenseMaxVolume;
                 break;
+            default:
+                return;
         }
+
+        // Si ya es la canción actual no hace nada
+        if (target == currentMusic) return;
+        if (currentMusic == null && target.isPlaying) { currentMusic = target; return; }
+
+        currentMusic = target;
+
+        if (musicFadeCoroutine != null) StopCoroutine(musicFadeCoroutine);
+        musicFadeCoroutine = StartCoroutine(CrossfadeMusic(other, otherMax, target, targetMax));
+    }
+
+    IEnumerator CrossfadeMusic(AudioSource from, float fromMax, AudioSource to, float toMax)
+    {
+        float fromStart = from.isPlaying ? from.volume : 0f;
+        float toStart = to.isPlaying ? to.volume : 0f;
+
+        to.volume = toStart;
+        if (!to.isPlaying) to.Play();
+
+        float t = 0f;
+        while (t < 1f)
+        {
+            // unscaled para que también funcione durante una pausa o un diálogo
+            t += Time.unscaledDeltaTime / Mathf.Max(musicFadeDuration, 0.01f);
+            to.volume = Mathf.Lerp(toStart, toMax, t);
+            from.volume = Mathf.Lerp(fromStart, 0f, t);
+            yield return null;
+        }
+
+        to.volume = toMax;
+        from.Stop();
+        from.volume = fromMax; // se deja listo para la próxima vez
+        musicFadeCoroutine = null;
     }
 
     public void PlaySound(AudioSource audioSource, float duration) //reproduce un sonido y lo detiene después de la duración especificada
@@ -92,6 +154,25 @@ public class SoundManager : MonoBehaviour
                 break;
             case "elevator":
                 PlaySound(elevatorSound);
+                break;
+        }
+    }
+
+    public void StopSound(string soundName) //detiene un sonido según su nombre
+    {
+        switch (soundName)
+        {
+            case "hit":
+                hitSound.Stop();
+                break;
+            case "mechanism":
+                mechanismSound.Stop();
+                break;
+            case "recordingNoise":
+                recordingNoiseSound.Stop();
+                break;
+            case "elevator":
+                elevatorSound.Stop();
                 break;
         }
     }
