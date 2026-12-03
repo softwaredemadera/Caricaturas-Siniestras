@@ -93,7 +93,7 @@ public class PausaManager : MonoBehaviour
         // Tiempo se restaura para evitar inicio en pausa
         Time.timeScale = 1f;
         // Carga la escena inicial
-        SceneManager.LoadScene("PausaMenu");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     // Regresa al menú principal
