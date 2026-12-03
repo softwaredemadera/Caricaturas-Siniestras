@@ -359,6 +359,86 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2362088031054292852, guid: f63083f4b5b2b8d238bf9fc0499aaac0, type: 3}
   m_PrefabInstance: {fileID: 8704728}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &11073328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 11073329}
+  - component: {fileID: 11073331}
+  - component: {fileID: 11073330}
+  m_Layer: 0
+  m_Name: ReproductorEstatica
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &11073329
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11073328}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.000000029802322, w: 1}
+  m_LocalPosition: {x: 148119.11, y: -255.32239, z: 328121.12}
+  m_LocalScale: {x: 200, y: 200.00005, z: 200}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1217857806}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11073330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11073328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f5de4aaed225404db7340a3fb21ccfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraStaticVideo
+  videoPlayer: {fileID: 11073331}
+--- !u!328 &11073331
+VideoPlayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11073328}
+  m_Enabled: 1
+  m_VideoClip: {fileID: 32900000, guid: cdadf50f07231574e85eb467462cde33, type: 3}
+  m_TargetCameraAlpha: 1
+  m_TargetCamera3DLayout: 0
+  m_TargetCamera: {fileID: 0}
+  m_TargetTexture: {fileID: 8400000, guid: d0bb9f67b71e0914ebbac71630fd1576, type: 2}
+  m_TimeReference: 0
+  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialProperty: <noninit>
+  m_RenderMode: 2
+  m_AspectRatio: 2
+  m_DataSource: 1
+  m_TimeUpdateMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 2
+  m_TargetAudioSources: []
+  m_DirectAudioVolumes: []
+  m_Url: file://C:/Users/estef/Caricaturas-Siniestras/Assets/StreamingAssets/Estatica_Final.mp4
+  m_EnabledAudioTracks: 
+  m_DirectAudioMutes: 
+  m_ControlledAudioTrackCount: 0
+  m_PlayOnAwake: 1
+  m_SkipOnDrop: 1
+  m_Looping: 1
+  m_WaitForFirstFrame: 1
+  m_FrameReadyEventEnabled: 0
+  m_VideoShaders: []
 --- !u!1001 &18723929
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14257,6 +14337,7 @@ GameObject:
   m_Component:
   - component: {fileID: 642898207}
   - component: {fileID: 642898208}
+  - component: {fileID: 642898209}
   m_Layer: 0
   m_Name: ReproductorEstatica
   m_TagString: Untagged
@@ -14297,13 +14378,13 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
   m_TargetAudioSources: []
   m_DirectAudioVolumes: []
-  m_Url: 
+  m_Url: file://C:/Users/estef/Caricaturas-Siniestras/Assets/StreamingAssets/Estatica_Final.mp4
   m_EnabledAudioTracks: 
   m_DirectAudioMutes: 
   m_ControlledAudioTrackCount: 0
@@ -14313,6 +14394,19 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &642898209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642898206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f5de4aaed225404db7340a3fb21ccfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraStaticVideo
+  videoPlayer: {fileID: 642898208}
 --- !u!43 &658307148
 Mesh:
   m_ObjectHideFlags: 0
@@ -31367,6 +31461,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3395844911599078878, guid: 799bd3eb15c35b32ea4fa8f9d545ba42, type: 3}
   m_PrefabInstance: {fileID: 1216659024}
   m_PrefabAsset: {fileID: 0}
+--- !u!224 &1217857806 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 447944000086150829, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+  m_PrefabInstance: {fileID: 1877862124}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1219875915
 GameObject:
   m_ObjectHideFlags: 0
@@ -45009,7 +45108,10 @@ PrefabInstance:
       objectReference: {fileID: 82829693}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 447944000086150829, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 11073329}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
 --- !u!114 &1877862125 stripped
