@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 namespace AI.Enemy.Testing
 {
@@ -62,6 +63,17 @@ namespace AI.Enemy.Testing
             }
 
             onAwakenTriggered?.Invoke();
+        }
+
+        public void ExecuteAwakenTriggerDelayed() //llamado desde el trigger para despertar al enemigo al entrar en la zona
+        {
+            StartCoroutine(AwakenNextFrame());
+        }
+
+        private IEnumerator AwakenNextFrame()
+        {
+            yield return null;
+            ExecuteAwakenTrigger();
         }
 
         public void ExecuteTeleportTrigger()
