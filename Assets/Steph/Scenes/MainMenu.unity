@@ -9363,6 +9363,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1687894036}
   - component: {fileID: 1687894035}
+  - component: {fileID: 1687894037}
   m_Layer: 0
   m_Name: ReproductorEstatica
   m_TagString: Untagged
@@ -9388,13 +9389,13 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
   m_TargetAudioSources: []
   m_DirectAudioVolumes: []
-  m_Url: 
+  m_Url: file://C:/Users/estef/Caricaturas-Siniestras/Assets/StreamingAssets/Estatica_Final.mp4
   m_EnabledAudioTracks: 
   m_DirectAudioMutes: 
   m_ControlledAudioTrackCount: 0
@@ -9419,6 +9420,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1687894037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1687894034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f5de4aaed225404db7340a3fb21ccfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraStaticVideo
+  videoPlayer: {fileID: 1687894035}
 --- !u!1 &1693638237
 GameObject:
   m_ObjectHideFlags: 0
