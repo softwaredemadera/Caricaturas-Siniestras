@@ -18,6 +18,8 @@ public class MenuManager : MonoBehaviour
     [Header("Referencia a script PanelTransition")]
     [SerializeField] private PanelTransition panelTransition;
 
+    [Header("Referencia a objeto bateria")]
+    [SerializeField] private GameObject bateria;
     private GameObject[] panels;
 
     // Lista de paneles
@@ -37,7 +39,11 @@ public class MenuManager : MonoBehaviour
 
     private void ShowPanel(GameObject panelToShow)
     {
-        panelTransition.ShowPanel(panels, panelToShow);
+        panelTransition.ShowPanel(panels, panelToShow, () =>
+        {
+            if (bateria != null)
+                bateria.SetActive(panelToShow == mainMenuPanel);
+        });
     }
 
     // Methods to show different panels
@@ -49,6 +55,6 @@ public class MenuManager : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene("Gameplay");
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
@@ -14,6 +15,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpHeight = 1.1f;
     [SerializeField] private float gravity = -20f;
 
+    [SerializeField] private Animator animator;
+
     [Header("Cámara")]
     [SerializeField] private float mouseSensitivity = 0.1f;
     [SerializeField] private float gamepadSensitivity = 120f;
@@ -22,6 +25,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private bool lockCursor = true;
 
     [SerializeField] private float health = 3f;
+
+    private Coroutine lookCoroutine;
+    public bool IsForcedLooking { get; private set; }
     private float maxHealth;
     private CharacterController controller;
     private GameManager gameManager;
@@ -58,9 +64,12 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame) //daño provisional para probar el efecto
+        if (Time.timeScale <= 0f)
+            return;
+
+        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame) //daño provisional para probar el efecto
         {
-            health -= maxHealth * 0.45f;
+            health -= maxHealth * 0.48f;
             gameManager.SetHealth(health, maxHealth);
         }
 
@@ -70,12 +79,58 @@ public class PlayerController : MonoBehaviour
         if (lockCursor && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
             SetCursorLocked(true);
 
+        if (IsForcedLooking) return;
         HandleLook();
         HandleMovement();
     }
 
+    public void LookAtTarget(Transform target, float duration, float turnSpeed = 4f)
+    {
+        if (lookCoroutine != null) StopCoroutine(lookCoroutine);
+        lookCoroutine = StartCoroutine(LookAtRoutine(target, duration, turnSpeed));
+    }
+
+    private IEnumerator LookAtRoutine(Transform target, float duration, float turnSpeed)
+    {
+        IsForcedLooking = true;
+        float elapsed = 0f;
+
+        while (elapsed < duration && target != null)
+        {
+            Vector3 dir = target.position - cameraPivot.position;
+            Vector3 flat = new Vector3(dir.x, 0f, dir.z);
+
+            // Yaw: gira el cuerpo hacia el objeto
+            if (flat.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetYaw = Quaternion.LookRotation(flat);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetYaw, turnSpeed * Time.deltaTime);
+            }
+
+            // Pitch: inclina solo la cámara (el signo negativo porque pitch positivo mira hacia abajo)
+            float targetPitch = -Mathf.Atan2(dir.y, flat.magnitude) * Mathf.Rad2Deg;
+            targetPitch = Mathf.Clamp(targetPitch, minPitch, maxPitch);
+            pitch = Mathf.Lerp(pitch, targetPitch, turnSpeed * Time.deltaTime);
+            cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        IsForcedLooking = false;
+        lookCoroutine = null;
+    }
+
     private void HandleLook()
     {
+        if (DialogueController.IsOpen)
+        {
+            horizontalVelocity = Vector3.zero;
+            gameManager.Walk(false, 1f);
+            animator.SetBool("Walking", false);
+            return;
+        }
+        
         if (Cursor.lockState != CursorLockMode.Locked) return;
 
         Vector2 look = playerInput.actions["Look"].ReadValue<Vector2>();
@@ -109,6 +164,7 @@ public class PlayerController : MonoBehaviour
         bool isMoving = input != Vector2.zero && controller.isGrounded; //logica para activar el sonido de pasos solo cuando el jugador se mueve y está en el suelo
         float speedSteps = playerInput.actions["Sprint"].IsPressed() ? 2f : 1f;
         gameManager.Walk(isMoving, speedSteps);
+        animator.SetBool("Walking", isMoving); 
 
         // Gravedad y salto
         if (controller.isGrounded && verticalVelocity < 0f)
