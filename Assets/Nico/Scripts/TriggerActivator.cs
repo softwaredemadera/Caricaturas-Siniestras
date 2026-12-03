@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using static UnityEditor.Progress;
+
 
 [RequireComponent(typeof(Collider))]
 public class TriggerActivator : MonoBehaviour
