@@ -105,7 +105,16 @@ public class PausaManager : MonoBehaviour
         // Carga la escena del main menu
         SceneManager.LoadScene("MainMenu");
     }
-    
+
+    public void ReturnToMainMenuWebGL()
+    {
+        // Restablece el tiempo para que el menú no quede pausado
+        Time.timeScale = 1f;
+
+        // Carga la escena del main menu
+        SceneManager.LoadScene("MainMenuWebGL");
+    }
+
     // Pause the game
     public void ShowPauseMenu()
     {
