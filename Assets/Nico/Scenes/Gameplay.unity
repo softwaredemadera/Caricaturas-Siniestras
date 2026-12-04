@@ -359,86 +359,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2362088031054292852, guid: f63083f4b5b2b8d238bf9fc0499aaac0, type: 3}
   m_PrefabInstance: {fileID: 8704728}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &11073328
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 11073329}
-  - component: {fileID: 11073331}
-  - component: {fileID: 11073330}
-  m_Layer: 0
-  m_Name: ReproductorEstatica
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &11073329
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 11073328}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.000000029802322, w: 1}
-  m_LocalPosition: {x: 148119.11, y: -255.32239, z: 328121.12}
-  m_LocalScale: {x: 200, y: 200.00005, z: 200}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1217857806}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &11073330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 11073328}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f5de4aaed225404db7340a3fb21ccfb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraStaticVideo
-  videoPlayer: {fileID: 11073331}
---- !u!328 &11073331
-VideoPlayer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 11073328}
-  m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: cdadf50f07231574e85eb467462cde33, type: 3}
-  m_TargetCameraAlpha: 1
-  m_TargetCamera3DLayout: 0
-  m_TargetCamera: {fileID: 0}
-  m_TargetTexture: {fileID: 8400000, guid: d0bb9f67b71e0914ebbac71630fd1576, type: 2}
-  m_TimeReference: 0
-  m_TargetMaterialRenderer: {fileID: 0}
-  m_TargetMaterialProperty: <noninit>
-  m_RenderMode: 2
-  m_AspectRatio: 2
-  m_DataSource: 1
-  m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 1
-  m_AudioOutputMode: 2
-  m_TargetAudioSources: []
-  m_DirectAudioVolumes: []
-  m_Url: file://C:/Users/estef/Caricaturas-Siniestras/Assets/StreamingAssets/Estatica_Final.mp4
-  m_EnabledAudioTracks: 
-  m_DirectAudioMutes: 
-  m_ControlledAudioTrackCount: 0
-  m_PlayOnAwake: 1
-  m_SkipOnDrop: 1
-  m_Looping: 1
-  m_WaitForFirstFrame: 1
-  m_FrameReadyEventEnabled: 0
-  m_VideoShaders: []
 --- !u!1001 &18723929
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1140,6 +1060,117 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7457878833956290813, guid: 372ccdd2c891daf05a1a3545c3cf003a, type: 3}
   m_PrefabInstance: {fileID: 32697960}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &40872031
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1197511244}
+    m_Modifications:
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: targets.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: canTriggerMultipleTimes
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: targets.Array.data[0].action
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: targets.Array.data[0].target
+      value: 
+      objectReference: {fileID: 1219875915}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: targets.Array.data[0].lookAtWhileMoving
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: targets.Array.data[0].dialogueLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: 'targets.Array.data[0].dialogueLines.Array.data[0]'
+      value: El ascensor necesita una llave...
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: 'targets.Array.data[0].dialogueLines.Array.data[1]'
+      value: "esto es demasiado aterrador pero el ascensor sigue all\xED\u2026"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: 'targets.Array.data[0].dialogueLines.Array.data[2]'
+      value: "esto es demasiado aterrador pero el ascensor sigue all\xED\u2026"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: 'targets.Array.data[0].dialogueLines.Array.data[3]'
+      value: "Mira las telara\xF1as y el polvo, pareciera que fue dejado hace mucho
+        tiempo..."
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.9923244
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.9537545
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -17.705
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3199997
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.869
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.009066122
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.99995893
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -181.039
+      objectReference: {fileID: 0}
+    - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8009652755477543135, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+      propertyPath: m_Name
+      value: 4 Activador dialogo inicial piso madera 2 (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+--- !u!4 &40872032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
+  m_PrefabInstance: {fileID: 40872031}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &51282931
 GameObject:
@@ -9499,7 +9530,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 720421425}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -14384,7 +14415,7 @@ VideoPlayer:
   m_AudioOutputMode: 2
   m_TargetAudioSources: []
   m_DirectAudioVolumes: []
-  m_Url: file://C:/Users/estef/Caricaturas-Siniestras/Assets/StreamingAssets/Estatica_Final.mp4
+  m_Url: 
   m_EnabledAudioTracks: 
   m_DirectAudioMutes: 
   m_ControlledAudioTrackCount: 0
@@ -14637,7 +14668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: targets.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: canTriggerMultipleTimes
@@ -14650,18 +14681,18 @@ PrefabInstance:
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: targets.Array.data[0].target
       value: 
-      objectReference: {fileID: 1219875915}
+      objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: targets.Array.data[0].dialogueLines.Array.size
-      value: 4
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: 'targets.Array.data[0].dialogueLines.Array.data[0]'
-      value: Wow! No puedo creerlo
+      value: Uff... eso estuvo cerca.
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: 'targets.Array.data[0].dialogueLines.Array.data[1]'
@@ -14682,7 +14713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -14691,7 +14722,7 @@ PrefabInstance:
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1773063525}
+      objectReference: {fileID: 679431392}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -14706,7 +14737,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: ShowVictoria
+      value: ChangeMusic
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -14714,7 +14745,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: DamageUIController, Assembly-CSharp
+      value: SoundManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4210128450118580110, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: onActivate.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
@@ -14734,11 +14765,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.1313274
+      value: 3.3894498
       objectReference: {fileID: 0}
     - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.916
+      value: -10.3
       objectReference: {fileID: 0}
     - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -14746,7 +14777,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.453
+      value: -6.45
       objectReference: {fileID: 0}
     - target: {fileID: 6161109894980525052, guid: 8dff9ca52516cd944b500001e242741f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -30806,6 +30837,7 @@ Transform:
   - {fileID: 879767140}
   - {fileID: 1423385552}
   - {fileID: 765205696}
+  - {fileID: 40872032}
   - {fileID: 1554091417}
   - {fileID: 252126121}
   - {fileID: 524985864}
@@ -31460,11 +31492,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3395844911599078878, guid: 799bd3eb15c35b32ea4fa8f9d545ba42, type: 3}
   m_PrefabInstance: {fileID: 1216659024}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &1217857806 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 447944000086150829, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-  m_PrefabInstance: {fileID: 1877862124}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1219875915
 GameObject:
@@ -44910,18 +44937,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 82829693}
-    - target: {fileID: 1066346782326812905, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.438
-      objectReference: {fileID: 0}
-    - target: {fileID: 1066346782326812905, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.027
-      objectReference: {fileID: 0}
-    - target: {fileID: 1066346782326812905, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.429
-      objectReference: {fileID: 0}
     - target: {fileID: 1256736271928506382, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -44930,10 +44945,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 82829693}
-    - target: {fileID: 1700432482560529687, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2090469159667354158, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: volume
       value: 
@@ -44950,10 +44961,6 @@ PrefabInstance:
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 82829693}
-    - target: {fileID: 3636467919076654634, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      propertyPath: m_Depth
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3965754834717619439, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -44982,10 +44989,6 @@ PrefabInstance:
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 82829693}
-    - target: {fileID: 5418177860769872749, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6419683723890625401, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -45108,10 +45111,7 @@ PrefabInstance:
       objectReference: {fileID: 82829693}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 447944000086150829, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 11073329}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
 --- !u!114 &1877862125 stripped
