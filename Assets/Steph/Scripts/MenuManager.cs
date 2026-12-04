@@ -57,4 +57,9 @@ public class MenuManager : MonoBehaviour
     {
         SceneManager.LoadScene("Gameplay");
     }
+
+    public void StartGameWeb()
+    {
+        SceneManager.LoadScene("GameplayWebGL");
+    }
 }
