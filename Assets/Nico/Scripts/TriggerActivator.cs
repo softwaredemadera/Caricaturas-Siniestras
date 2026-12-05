@@ -88,7 +88,7 @@ public class TriggerActivator : MonoBehaviour
         Execute();
     }
 
-    private void Execute()
+    public void Execute()
     {
         foreach (TargetAction item in targets)
         {
@@ -128,6 +128,7 @@ public class TriggerActivator : MonoBehaviour
         }
         onActivate?.Invoke();
     }
+
 
     private IEnumerator MoveRoutine(TargetAction item, Vector3 destination)
     {
