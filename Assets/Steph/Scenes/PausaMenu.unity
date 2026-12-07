@@ -5701,13 +5701,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FilmScratchesEffect
   scratchContainer: {fileID: 1204449339}
-  maxScratches: 4
-  widthRange: {x: 1, y: 3}
-  heightRange: {x: 100, y: 400}
-  speedRange: {x: 100, y: 300}
+  maxScratches: 3
+  widthRange: {x: 10, y: 15}
+  heightRange: {x: 500, y: 1000}
+  speedRange: {x: 400, y: 500}
+  maxAngle: 2
+  diagonalChance: 0.2
+  diagonalAngleRange: {x: 3, y: 6}
+  sweepChance: 0.5
   intervalRange: {x: 0.5, y: 2}
   lifetimeRange: {x: 0.5, y: 1.5}
-  maxAlpha: 0.65
+  maxAlpha: 3
+  scratchColors:
+  - {r: 0.941, g: 0.769, b: 0.541, a: 1}
+  - {r: 0.745, g: 0.604, b: 0.439, a: 1}
+  - {r: 0.306, g: 0.239, b: 0.192, a: 1}
+  - {r: 0.075, g: 0.063, b: 0.051, a: 1}
+  - {r: 0.216, g: 0.161, b: 0.125, a: 1}
 --- !u!1 &1312878799
 GameObject:
   m_ObjectHideFlags: 0
@@ -8034,7 +8044,6 @@ SceneRoots:
   - {fileID: 2128602164}
   - {fileID: 1198447554}
   - {fileID: 769339482}
-  - {fileID: 1891451015}
   - {fileID: 5486363}
   - {fileID: 1793729072}
   - {fileID: 881769733}
@@ -8043,3 +8052,4 @@ SceneRoots:
   - {fileID: 1766139552}
   - {fileID: 1568756087}
   - {fileID: 213820097}
+  - {fileID: 1891451015}
