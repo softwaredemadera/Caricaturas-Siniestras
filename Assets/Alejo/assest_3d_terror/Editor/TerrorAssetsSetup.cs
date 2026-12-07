@@ -90,7 +90,8 @@ public static class TerrorAssetsSetup
         EditorApplication.delayCall += () =>
         {
             if ((!File.Exists(BASE + "/Prefabs/P_01_Horno_Crematorio.prefab") || !File.Exists(BASE + "/Prefabs/P_11_Lampara_Colgante.prefab") ||
-                 (!File.Exists(BASE + "/Prefabs/P_16_Ventana_Grande_420.prefab") && File.Exists(BASE + "/FBX/16_Ventana_Grande_420.fbx"))) && Directory.Exists(BASE + "/FBX"))
+                 (!File.Exists(BASE + "/Prefabs/P_16_Ventana_Grande_420.prefab") && File.Exists(BASE + "/FBX/16_Ventana_Grande_420.fbx")) ||
+                 (!File.Exists(BASE + "/Prefabs/P_18_Horno_Caldero.prefab") && File.Exists(BASE + "/FBX/18_Horno_Caldero.fbx"))) && Directory.Exists(BASE + "/FBX"))
                 CrearPrefabs();
         };
     }
@@ -108,6 +109,7 @@ public static class TerrorAssetsSetup
             var modelo = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (modelo == null) continue;
             var nombre = Path.GetFileNameWithoutExtension(path);
+            if (nombre.StartsWith("18_")) continue;   // el horno-caldero lo arma HornoCalderoConstructor (lleva puerta con bisagra)
             if (nombre.StartsWith("15_Cuadro"))
             {
                 // una variante por pintura: Texturas/Cuadros/T_Cuadro_XX.png
@@ -124,6 +126,7 @@ public static class TerrorAssetsSetup
             GuardarPrefab(modelo, nombre, "P_" + nombre, new[] { mat });
             n++;
         }
+        HornoCalderoConstructor.Construir(false);
         AssetDatabase.SaveAssets();
         Debug.Log($"[Funeraria] {n} prefabs creados en {BASE}/Prefabs con el material {MAT}");
     }
