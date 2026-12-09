@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 
 [RequireComponent(typeof(RectTransform))]
-public class FilmScratchesEffect : MonoBehaviour
+public class FilmScratchesEffect : FilmEffectBase
 {
     // Referencia al contenedor UI donde se generarán las rayas.
     [Header("Referencias")]
@@ -52,21 +52,21 @@ public class FilmScratchesEffect : MonoBehaviour
 
     // Colores disponibles para las rayas, siguiendo la paleta de la película.
     [Header("Colores de la paleta")]
-    [SerializeField]
-    private Color[] scratchColors =
-    {
-        new (0.941f, 0.769f, 0.541f), // #F0C48A
-        new (0.745f, 0.604f, 0.439f), // #BE9A70
-        new (0.306f, 0.239f, 0.192f), // #4E3D31
-        new (0.075f, 0.063f, 0.051f), // #13100D
-        new (0.216f, 0.161f, 0.125f)  // #372920
-    };
+    private Color[] ScratchColors => FilmEffectPalette.All;
 
     // Lista que almacena todas las rayas que se encuentran activas.
-    private readonly List<Scratch> scratches = new ();
+    private readonly List<Scratch> scratches = new();
 
-    // Momento en el que debe aparecer la siguiente raya.
-    private float nextSpawnTime;
+    // Configuración del sistema de aparición heredado de FilmEffectBase.
+    protected override Vector2 SpawnIntervalRange => intervalRange;
+    protected override int MaxActiveEffects => maxScratches;
+    protected override int ActiveEffectsCount => scratches.Count;
+
+    protected override void SpawnEffect()
+    {
+        CreateScratch();
+    }
+
 
     // Clase que almacena los componentes y propiedades individuales de cada raya.
     private class Scratch
@@ -97,7 +97,7 @@ public class FilmScratchesEffect : MonoBehaviour
         public float horizontalOffset;
     }
 
-    private void Start()
+    private void Awake()
     {
         // Si no se asignó un contenedor desde el Inspector,
         // intenta utilizar el RectTransform del mismo objeto.
@@ -112,18 +112,12 @@ public class FilmScratchesEffect : MonoBehaviour
             enabled = false;
             return;
         }
-
-        // Programa la primera aparición utilizando un intervalo aleatorio.
-        nextSpawnTime = Time.time + Random.Range(intervalRange.x, intervalRange.y);
     }
 
-    private void Update()
+    protected override void UpdateEffect()
     {
-        // Actualiza la posición, transparencia y duración de las rayas activas.
+        // Actualiza la posición, transparencia y duración de la rayas
         UpdateScratches();
-
-        // Comprueba si corresponde generar una nueva raya.
-        TrySpawnScratch();
     }
 
     private void UpdateScratches()
@@ -183,20 +177,6 @@ public class FilmScratchesEffect : MonoBehaviour
                 scratches.RemoveAt(i);
             }
         }
-    }
-
-    private void TrySpawnScratch()
-    {
-        // Evita generar rayas antes del momento programado
-        // o cuando ya se alcanzó la cantidad máxima permitida.
-        if (Time.time < nextSpawnTime || scratches.Count >= maxScratches)
-            return;
-
-        // Genera una nueva raya.
-        CreateScratch();
-
-        // Programa la siguiente aparición con un intervalo aleatorio.
-        nextSpawnTime = Time.time + Random.Range(intervalRange.x, intervalRange.y);
     }
 
     private void CreateScratch()
@@ -416,17 +396,17 @@ public class FilmScratchesEffect : MonoBehaviour
     private Color ChooseScratchColor()
     {
         // Si no hay colores configurados, utiliza el blanco como alternativa.
-        if (scratchColors == null || scratchColors.Length == 0)
+        if (ScratchColors == null || ScratchColors.Length == 0)
             return Color.white;
 
         // El 80 % de las veces selecciona uno de los dos tonos más claros.
         // Esto ayuda a que las rayas sean visibles sobre fondos oscuros.
         // El resto de las veces puede utilizar cualquier color de la paleta.
         int colorIndex = Random.value < 0.8f
-            ? Random.Range(0, Mathf.Min(2, scratchColors.Length))
-            : Random.Range(0, scratchColors.Length);
+            ? Random.Range(0, Mathf.Min(2, ScratchColors.Length))
+            : Random.Range(0, ScratchColors.Length);
 
-        return scratchColors[colorIndex];
+        return ScratchColors[colorIndex];
     }
 
     private void DestroyScratch(Scratch scratch)
@@ -444,7 +424,7 @@ public class FilmScratchesEffect : MonoBehaviour
             Destroy(scratch.texture);
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         // Cuando se destruye este componente, elimina los recursos
         // de todas las rayas que todavía permanecen activas.
@@ -455,4 +435,3 @@ public class FilmScratchesEffect : MonoBehaviour
         scratches.Clear();
     }
 }
-
