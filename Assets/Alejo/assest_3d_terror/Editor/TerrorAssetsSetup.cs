@@ -92,7 +92,8 @@ public static class TerrorAssetsSetup
             if ((!File.Exists(BASE + "/Prefabs/P_01_Horno_Crematorio.prefab") || !File.Exists(BASE + "/Prefabs/P_11_Lampara_Colgante.prefab") ||
                  (!File.Exists(BASE + "/Prefabs/P_16_Ventana_Grande_420.prefab") && File.Exists(BASE + "/FBX/16_Ventana_Grande_420.fbx")) ||
                  (!File.Exists(BASE + "/Prefabs/P_18_Horno_Caldero.prefab") && File.Exists(BASE + "/FBX/18_Horno_Caldero.fbx")) ||
-                 (!File.Exists(BASE + "/Prefabs/P_30_Telarana_Plana.prefab") && File.Exists(BASE + "/FBX/30_Telarana_Plana.fbx"))) && Directory.Exists(BASE + "/FBX"))
+                 (!File.Exists(BASE + "/Prefabs/P_30_Telarana_Plana.prefab") && File.Exists(BASE + "/FBX/30_Telarana_Plana.fbx")) ||
+                 (!File.Exists(BASE + "/Prefabs/P_31_Camara_Morgue_Modular.prefab") && File.Exists(BASE + "/FBX/31_Camara_Morgue_Cuerpo.fbx"))) && Directory.Exists(BASE + "/FBX"))
                 CrearPrefabs();
         };
     }
@@ -111,6 +112,7 @@ public static class TerrorAssetsSetup
             if (modelo == null) continue;
             var nombre = Path.GetFileNameWithoutExtension(path);
             if (nombre.StartsWith("18_")) continue;   // el horno-caldero lo arma HornoCalderoConstructor (lleva puerta con bisagra)
+            if (nombre.StartsWith("31_") || nombre.StartsWith("32_")) continue;   // la morgue modular la arma MorgueModularConstructor
             if (nombre.StartsWith("15_Cuadro"))
             {
                 // una variante por pintura: Texturas/Cuadros/T_Cuadro_XX.png
@@ -128,6 +130,7 @@ public static class TerrorAssetsSetup
             n++;
         }
         HornoCalderoConstructor.Construir(false);
+        MorgueModularConstructor.Construir(false);
         AssetDatabase.SaveAssets();
         Debug.Log($"[Funeraria] {n} prefabs creados en {BASE}/Prefabs con el material {MAT}");
     }
