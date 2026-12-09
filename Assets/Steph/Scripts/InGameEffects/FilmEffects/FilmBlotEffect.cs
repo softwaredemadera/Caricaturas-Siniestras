@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 // Exige que el objeto que tenga este script también tenga un RectTransform.
 [RequireComponent(typeof(RectTransform))]
-public class FilmBlotEffect : MonoBehaviour
+public class FilmBlotEffect : FilmEffectBase
 {
     [Header("Referencias")]
 
@@ -45,16 +45,32 @@ public class FilmBlotEffect : MonoBehaviour
         new (0.306f, 0.239f, 0.192f)  // #4E3D31
     };
 
-    // Momento en el que corresponde generar la siguiente mancha
-    private float nextSpawnTime;
-
-    // Cantidad de manchas que existen actualmente
-    private int activeBlots;
-
     // Listas que guardan los elementos generados para poder limpiarlos
-    private readonly List<GameObject> activeObjects = new ();
-    private readonly List<Sprite> generatedSprites = new ();
-    private readonly List<Texture2D> generatedTextures = new ();
+    private readonly List<Blot> activeBlots = new ();
+
+    // CONEXIÓN CON LA CLASE BASE
+    protected override Vector2 SpawnIntervalRange => intervalRange;
+    protected override int MaxActiveEffects => maxBlots;
+    protected override int ActiveEffectsCount => activeBlots.Count;
+    protected override void SpawnEffect()
+    {
+        CreateBlot();
+    }
+
+    // AGRUPACIÓN DE RECURSOS DE CADA MANCHA
+    private class Blot
+    {
+        public GameObject blotObject;
+        public Sprite sprite;
+        public Texture2D texture;
+
+        public Blot(GameObject obj, Sprite spr, Texture2D tex)
+        {
+            blotObject = obj;
+            sprite = spr;
+            texture = tex;
+        }
+    }
 
     private void Awake()
     {
@@ -62,36 +78,7 @@ public class FilmBlotEffect : MonoBehaviour
         // utiliza el RectTransform del propio GameObject
         if (blotContainer == null)
             blotContainer = GetComponent<RectTransform>();
-
-        // Programa el momento de la primera aparición
-        ScheduleNextBlot();
     }
-
-
-    // CONTROL DE APARICIÓN
-    private void Update()
-    {
-        // Espera si todavía no llega el momento de aparición
-        // o si ya alcanzamos el máximo de manchas permitidas
-        if (Time.time < nextSpawnTime || activeBlots >= maxBlots)
-            return;
-
-        // Crea una nueva mancha
-        CreateBlot();
-
-        // Programa la siguiente aparición
-        ScheduleNextBlot();
-    }
-
-
-    // PROGRAMA LA SIGUIENTE APARICIÓN
-    private void ScheduleNextBlot()
-    {
-        // Calcula un tiempo aleatorio entre los valores configurados
-        // Se suma al tiempo actual para determinar cuándo aparecerá otra mancha
-        nextSpawnTime = Time.time + Random.Range(intervalRange.x, intervalRange.y);
-    }
-
 
     // CREACIÓN DE LA MANCHA
     private void CreateBlot()
@@ -174,16 +161,15 @@ public class FilmBlotEffect : MonoBehaviour
 
         // REGISTRO DE ELEMENTOS
 
-        // Guarda las referencias para poder destruir los elementos después
-        activeObjects.Add(blotObject);
-        generatedSprites.Add(sprite);
-        generatedTextures.Add(texture);
+        // Agrupa los recursos de esta mancha
+        Blot blot = new(blotObject, sprite, texture);
 
-        // Aumenta el contador de manchas activas
-        activeBlots++;
+        // Guarda la mancha en la lista de elementos activos
+        activeBlots.Add(blot);
 
-        // Inicia la corrutina encargada de mostrar y ocultar la mancha
-        StartCoroutine(FadeBlot(blotObject, sprite, texture, image, lifetime, targetAlpha));
+        // Inicia la animación
+        StartCoroutine(FadeBlot(blot, image, lifetime, targetAlpha));
+
     }
 
 
@@ -288,9 +274,7 @@ public class FilmBlotEffect : MonoBehaviour
 
     // ANIMACIÓN DE APARICIÓN Y DESAPARICIÓN
     private IEnumerator FadeBlot(
-        GameObject blotObject,
-        Sprite sprite,
-        Texture2D texture,
+        Blot blot,
         Image image,
         float lifetime,
         float targetAlpha)
@@ -334,18 +318,13 @@ public class FilmBlotEffect : MonoBehaviour
 
         // LIMPIEZA AL TERMINAR LA ANIMACIÓN
 
-        // Reduce el contador de manchas activas
-        activeBlots--;
+        // Elimina la mancha de lista de elementos activos
+        activeBlots.Remove(blot);
 
-        // Elimina las referencias de las listas
-        activeObjects.Remove(blotObject);
-        generatedSprites.Remove(sprite);
-        generatedTextures.Remove(texture);
-
-        // Destruye los elementos que ya no necesitamos
-        Destroy(blotObject);
-        Destroy(sprite);
-        Destroy(texture);
+        // Destruye los recursos asociados a esta mancha
+        Destroy(blot.blotObject);
+        Destroy(blot.sprite);
+        Destroy(blot.texture);
     }
 
 
@@ -353,23 +332,19 @@ public class FilmBlotEffect : MonoBehaviour
     private void OnDisable()
     {
         // Destruye todas las manchas que todavía estén activas
-        foreach (GameObject obj in activeObjects)
-            if (obj != null) Destroy(obj);
+        foreach (Blot blot in activeBlots)
+        {
+            if (blot.blotObject != null)
+                Destroy(blot.blotObject);
 
-        // Destruye los sprites generados
-        foreach (Sprite sprite in generatedSprites)
-            if (sprite != null) Destroy(sprite);
+            if (blot.sprite != null)
+                Destroy(blot.sprite);
 
-        // Destruye las texturas generadas
-        foreach (Texture2D texture in generatedTextures)
-            if (texture != null) Destroy(texture);
+            if (blot.texture != null)
+                Destroy(blot.texture);
+        }
 
-        // Vacía las listas para liberar sus referencias
-        activeObjects.Clear();
-        generatedSprites.Clear();
-        generatedTextures.Clear();
-
-        // Reinicia el contador de manchas activas
-        activeBlots = 0;
+        // Vacía la lista de manchas activas
+        activeBlots.Clear();
     }
 }

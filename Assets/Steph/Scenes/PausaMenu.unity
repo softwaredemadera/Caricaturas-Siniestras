@@ -2397,7 +2397,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1665, y: -91}
-  m_SizeDelta: {x: 120, y: 60}
+  m_SizeDelta: {x: 130, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &651934490
 MonoBehaviour:
@@ -2753,6 +2753,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 2605605296961699338, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2605605296961699338, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2646259219627775208, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -3025,6 +3033,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 5021745090139788127, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b980f50aca5811040b32394a694f30bf, type: 3}
     - target: {fileID: 5105927431124772847, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Layer
       value: 7
