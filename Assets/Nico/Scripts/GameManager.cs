@@ -57,6 +57,11 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator ChangeMission(string newMission)
     {
+        
+        if(newMission == textMission.text)
+        {
+            yield break; // No hacer nada si la misión es la misma
+        }
         // 1. Desaparecer letra por letra
         string currentText = textMission.text;
 
