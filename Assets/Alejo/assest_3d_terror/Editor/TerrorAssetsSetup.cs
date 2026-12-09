@@ -90,7 +90,9 @@ public static class TerrorAssetsSetup
         EditorApplication.delayCall += () =>
         {
             if ((!File.Exists(BASE + "/Prefabs/P_01_Horno_Crematorio.prefab") || !File.Exists(BASE + "/Prefabs/P_11_Lampara_Colgante.prefab") ||
-                 (!File.Exists(BASE + "/Prefabs/P_16_Ventana_Grande_420.prefab") && File.Exists(BASE + "/FBX/16_Ventana_Grande_420.fbx"))) && Directory.Exists(BASE + "/FBX"))
+                 (!File.Exists(BASE + "/Prefabs/P_16_Ventana_Grande_420.prefab") && File.Exists(BASE + "/FBX/16_Ventana_Grande_420.fbx")) ||
+                 (!File.Exists(BASE + "/Prefabs/P_18_Horno_Caldero.prefab") && File.Exists(BASE + "/FBX/18_Horno_Caldero.fbx")) ||
+                 (!File.Exists(BASE + "/Prefabs/P_30_Telarana_Plana.prefab") && File.Exists(BASE + "/FBX/30_Telarana_Plana.fbx"))) && Directory.Exists(BASE + "/FBX"))
                 CrearPrefabs();
         };
     }
@@ -108,6 +110,7 @@ public static class TerrorAssetsSetup
             var modelo = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (modelo == null) continue;
             var nombre = Path.GetFileNameWithoutExtension(path);
+            if (nombre.StartsWith("18_")) continue;   // el horno-caldero lo arma HornoCalderoConstructor (lleva puerta con bisagra)
             if (nombre.StartsWith("15_Cuadro"))
             {
                 // una variante por pintura: Texturas/Cuadros/T_Cuadro_XX.png
@@ -124,6 +127,7 @@ public static class TerrorAssetsSetup
             GuardarPrefab(modelo, nombre, "P_" + nombre, new[] { mat });
             n++;
         }
+        HornoCalderoConstructor.Construir(false);
         AssetDatabase.SaveAssets();
         Debug.Log($"[Funeraria] {n} prefabs creados en {BASE}/Prefabs con el material {MAT}");
     }
@@ -132,8 +136,13 @@ public static class TerrorAssetsSetup
     {
         var go = (GameObject)PrefabUtility.InstantiatePrefab(modelo);
         go.name = prefab;
+        int num = 0; int.TryParse(nombre.Split('_')[0], out num);
+        bool utileria = num >= 19 && num <= 30;                                      // objetos pequeños de piso y telarañas
+        bool telarana = num == 29 || num == 30;
         bool sinCollider = nombre.StartsWith("11_") || nombre.StartsWith("12_") || nombre.StartsWith("15_") ||
-                           nombre.StartsWith("16_") || nombre.StartsWith("17_");   // ventanas: el vano ya está en el muro
+                           nombre.StartsWith("16_") || nombre.StartsWith("17_") ||   // ventanas: el vano ya está en el muro
+                           utileria;                                                  // el jugador no se tropieza con un lápiz
+        bool sinSombra = (sinCollider && !utileria) || telarana;
         foreach (var r in go.GetComponentsInChildren<MeshRenderer>())
         {
             var mf = r.GetComponent<MeshFilter>();
@@ -141,7 +150,7 @@ public static class TerrorAssetsSetup
             var lista = new Material[sub];
             for (int i = 0; i < sub; i++) lista[i] = mats[Mathf.Min(i, mats.Length - 1)];
             r.sharedMaterials = lista;
-            r.shadowCastingMode = sinCollider ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
+            r.shadowCastingMode = sinSombra ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
             r.receiveShadows = true;
             if (!sinCollider && mf != null && mf.sharedMesh != null && r.GetComponent<Collider>() == null)
             {
