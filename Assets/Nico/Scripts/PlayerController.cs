@@ -29,6 +29,8 @@ public class PlayerController : MonoBehaviour
 
     private Coroutine lookCoroutine;
     public bool IsForcedLooking { get; private set; }
+
+    public bool MovementLocked { get; set; }
     private float maxHealth;
     private CharacterController controller;
     private GameManager gameManager;
@@ -83,6 +85,15 @@ public class PlayerController : MonoBehaviour
 
         if (IsForcedLooking) return;
         HandleLook();
+
+        if (MovementLocked)
+        {
+            horizontalVelocity = Vector3.zero;
+            gameManager.Walk(false, 1f);
+            animator.SetBool("Walking", false);
+            return;
+        }
+
         HandleMovement();
     }
 
