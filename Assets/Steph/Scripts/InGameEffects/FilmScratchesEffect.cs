@@ -1,8 +1,8 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
+[RequireComponent(typeof(RectTransform))]
 public class FilmScratchesEffect : MonoBehaviour
 {
     // Referencia al contenedor UI donde se generarán las rayas.
@@ -15,13 +15,13 @@ public class FilmScratchesEffect : MonoBehaviour
 
     // Rango aleatorio del grosor y la longitud de las rayas, en píxeles UI.
     [Header("Tamaño")]
-    [SerializeField] private Vector2 widthRange = new Vector2(1f, 3f);
-    [SerializeField] private Vector2 heightRange = new Vector2(100f, 400f);
+    [SerializeField] private Vector2 widthRange = new (1f, 3f);
+    [SerializeField] private Vector2 heightRange = new (100f, 400f);
 
     // Velocidad de desplazamiento de las rayas que atraviesan la pantalla.
     [Header("Barrido")]
     [Tooltip("Velocidad del barrido en píxeles por segundo.")]
-    [SerializeField] private Vector2 speedRange = new Vector2(100f, 500f);
+    [SerializeField] private Vector2 speedRange = new (100f, 500f);
 
     // Determina la inclinación aleatoria de las rayas respecto a la vertical.
     [Tooltip("Inclinación máxima de las rayas, en grados.")]
@@ -33,7 +33,7 @@ public class FilmScratchesEffect : MonoBehaviour
     [SerializeField] private float diagonalChance = 0.20f;
 
     // Rango de inclinación de las rayas diagonales.
-    [SerializeField] private Vector2 diagonalAngleRange = new Vector2(6f, 12f);
+    [SerializeField] private Vector2 diagonalAngleRange = new (6f, 12f);
 
     // Probabilidad de que una raya atraviese la pantalla.
     // Las rayas restantes tendrán un desplazamiento mínimo.
@@ -42,10 +42,10 @@ public class FilmScratchesEffect : MonoBehaviour
 
     // Tiempo aleatorio entre la aparición de nuevas rayas.
     [Header("Aparición")]
-    [SerializeField] private Vector2 intervalRange = new Vector2(0.25f, 1.8f);
+    [SerializeField] private Vector2 intervalRange = new (0.25f, 1.8f);
 
     // Duración aleatoria de las rayas que no realizan barridos.
-    [SerializeField] private Vector2 lifetimeRange = new Vector2(0.4f, 1.5f);
+    [SerializeField] private Vector2 lifetimeRange = new (0.4f, 1.5f);
 
     // Transparencia máxima que pueden alcanzar las rayas.
     [SerializeField] private float maxAlpha = 0.5f;
@@ -55,15 +55,15 @@ public class FilmScratchesEffect : MonoBehaviour
     [SerializeField]
     private Color[] scratchColors =
     {
-        new Color(0.941f, 0.769f, 0.541f), // #F0C48A
-        new Color(0.745f, 0.604f, 0.439f), // #BE9A70
-        new Color(0.306f, 0.239f, 0.192f), // #4E3D31
-        new Color(0.075f, 0.063f, 0.051f), // #13100D
-        new Color(0.216f, 0.161f, 0.125f)  // #372920
+        new (0.941f, 0.769f, 0.541f), // #F0C48A
+        new (0.745f, 0.604f, 0.439f), // #BE9A70
+        new (0.306f, 0.239f, 0.192f), // #4E3D31
+        new (0.075f, 0.063f, 0.051f), // #13100D
+        new (0.216f, 0.161f, 0.125f)  // #372920
     };
 
     // Lista que almacena todas las rayas que se encuentran activas.
-    private readonly List<Scratch> scratches = new List<Scratch>();
+    private readonly List<Scratch> scratches = new ();
 
     // Momento en el que debe aparecer la siguiente raya.
     private float nextSpawnTime;
@@ -147,18 +147,16 @@ public class FilmScratchesEffect : MonoBehaviour
                 scratch.travelDistance
             );
 
-            // Actualiza la posición de la raya según su dirección y distancia recorrida.
-            scratch.rect.anchoredPosition = scratch.initialPosition + scratch.travelDirection * distanceMoved;
+            // Calcula el desplazamiento lateral
+            float lateralMovement = Mathf.Sin(progress * Mathf.PI);
 
-            // Añade un desplazamiento lateral progresivo sin interrumpir la bajada.
-            float lateralMovement = Mathf.SmoothStep(0f, 1f, progress);
-
-            Vector2 position = scratch.rect.anchoredPosition;
+            // Calcula la posición desde el punto inicial
+            Vector2 position = scratch.initialPosition + scratch.travelDirection * distanceMoved;
             position.x += scratch.horizontalOffset * lateralMovement;
 
             scratch.rect.anchoredPosition = position;
 
-            // Calcula una entrada y salida progresivas de la transparencia.
+            // Calcula una entrada y salida progresivas de la transparencia
             float fadeIn = Mathf.Clamp01(progress / 0.15f);
             float fadeOut = Mathf.Clamp01((1f - progress) / 0.2f);
 
@@ -256,7 +254,7 @@ public class FilmScratchesEffect : MonoBehaviour
 
         // Crea un nuevo objeto UI con los componentes necesarios
         // para representar una raya dentro del Canvas.
-        GameObject scratchObject = new GameObject(
+        GameObject scratchObject = new (
             "FilmScratch",
             typeof(RectTransform),
             typeof(CanvasRenderer),
@@ -289,7 +287,7 @@ public class FilmScratchesEffect : MonoBehaviour
             ? scratchContainer.rect.height + height * 0.5f
             : Random.Range(0f, scratchContainer.rect.height);
 
-        Vector2 initialPosition = new Vector2(randomX, startY);
+        Vector2 initialPosition = new (randomX, startY);
         rect.anchoredPosition = initialPosition;
 
         // Genera una textura individual para la raya.
@@ -319,7 +317,7 @@ public class FilmScratchesEffect : MonoBehaviour
 
         // Guarda todas las propiedades de la nueva raya
         // para poder actualizarla durante su tiempo de vida.
-        Scratch scratch = new Scratch
+        Scratch scratch = new()
         {
             rect = rect,
             image = image,
@@ -350,22 +348,23 @@ public class FilmScratchesEffect : MonoBehaviour
         const int textureWidth = 16;
         const int textureHeight = 128;
 
-        // Crea una textura RGBA para controlar tanto el color como la transparencia.
-        Texture2D texture = new Texture2D(
-            textureWidth,
-            textureHeight,
-            TextureFormat.RGBA32,
-            false
-        );
+        // Crea una textura RGBA para controlar tanto el color como la transparencia
 
-        // Suaviza los bordes de la textura y evita que se repita en sus extremos.
-        texture.filterMode = FilterMode.Bilinear;
-        texture.wrapMode = TextureWrapMode.Clamp;
+        Texture2D texture = new(
+        textureWidth,
+        textureHeight,
+        TextureFormat.RGBA32,
+        false)
+        {
+            // Suaviza los bordes de la textura y evita que se repita en sus extremos
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp
+        };
 
-        // Calcula el centro horizontal de la textura.
+        // Calcula el centro horizontal de la textura
         float center = (textureWidth - 1) / 2f;
 
-        // Genera una semilla aleatoria para variar la forma de cada raya.
+        // Genera una semilla aleatoria para variar la forma de cada raya
         float seed = Random.Range(0f, 1000f);
 
         // Recorre todas las filas verticales de la textura.
