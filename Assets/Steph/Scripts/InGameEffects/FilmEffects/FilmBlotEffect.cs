@@ -37,13 +37,13 @@ public class FilmBlotEffect : FilmEffectBase
 
     // Paleta de colores disponibles para las manchas
     // Cada mancha selecciona uno de estos colores aleatoriamente
-    [SerializeField]
-    private Color[] blotColors =
+    private Color[] BlotColors => new Color[]
     {
-        new (0.941f, 0.769f, 0.541f), // #F0C48A
-        new (0.745f, 0.604f, 0.439f), // #BE9A70
-        new (0.306f, 0.239f, 0.192f)  // #4E3D31
+        FilmEffectPalette.Cream,
+        FilmEffectPalette.Beige,
+        FilmEffectPalette.Brown
     };
+
 
     // Listas que guardan los elementos generados para poder limpiarlos
     private readonly List<Blot> activeBlots = new ();
@@ -143,10 +143,10 @@ public class FilmBlotEffect : FilmEffectBase
         // COLOR Y TRANSPARENCIA INICIAL
 
         // Selecciona un color aleatorio de nuestra paleta
-        Color color = blotColors[Random.Range(0, blotColors.Length)];
+        Color blotColor = BlotColors[Random.Range(0, BlotColors.Length)];
 
         // La mancha comienza completamente transparente
-        image.color = new Color(color.r, color.g, color.b, 0f);
+        image.color = new Color(blotColor.r, blotColor.g, blotColor.b, 0f);
 
 
         // DURACIÓN Y OPACIDAD

@@ -2358,10 +2358,6 @@ MonoBehaviour:
   sizeRange: {x: 60, y: 150}
   lifetimeRange: {x: 1, y: 3}
   maxAlpha: 0.8
-  blotColors:
-  - {r: 0.941, g: 0.769, b: 0.541, a: 1}
-  - {r: 0.745, g: 0.604, b: 0.439, a: 1}
-  - {r: 0.306, g: 0.239, b: 0.192, a: 1}
 --- !u!1 &651934488
 GameObject:
   m_ObjectHideFlags: 0
@@ -2396,7 +2392,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1665, y: -91}
+  m_AnchoredPosition: {x: 1665, y: -90}
   m_SizeDelta: {x: 130, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &651934490
@@ -5839,12 +5835,6 @@ MonoBehaviour:
   intervalRange: {x: 0.5, y: 2}
   lifetimeRange: {x: 0.5, y: 1.5}
   maxAlpha: 3
-  scratchColors:
-  - {r: 0.941, g: 0.769, b: 0.541, a: 1}
-  - {r: 0.745, g: 0.604, b: 0.439, a: 1}
-  - {r: 0.306, g: 0.239, b: 0.192, a: 1}
-  - {r: 0.075, g: 0.063, b: 0.051, a: 1}
-  - {r: 0.216, g: 0.161, b: 0.125, a: 1}
 --- !u!1 &1312878799
 GameObject:
   m_ObjectHideFlags: 0

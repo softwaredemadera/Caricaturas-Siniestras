@@ -18,6 +18,11 @@ public abstract class FilmEffectBase : MonoBehaviour
     private float nextEffectSpawnTime;
     private bool schedulerInitialized;
 
+    protected virtual void OnEnable()
+    {
+        schedulerInitialized = false;
+    }
+
     protected virtual void Update()
     {
         // Primero ejecutamos la lógica particular del efecto

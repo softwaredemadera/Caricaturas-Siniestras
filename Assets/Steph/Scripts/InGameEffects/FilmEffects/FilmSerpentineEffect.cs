@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 // Exige que el objeto que tenga este script también tenga un RectTransform
 [RequireComponent(typeof(RectTransform))]
-public class FilmSerpentineEffect : MonoBehaviour
+public class FilmSerpentineEffect : FilmEffectBase
 {
     // Referencias
     [Header("Referencias")]
@@ -43,11 +43,46 @@ public class FilmSerpentineEffect : MonoBehaviour
     // Transparencia máxima que puede alcanzar cada marca
     [SerializeField] private float maxAlpha = 0.4f;
 
-    // Lista de marcas que están activas en pantalla
-    private readonly List<GameObject> activeMarks = new();
+    // AGRUPACIÓN DE RECURSOS DE CADA MARCA
+    private class Mark
+    {
+        public GameObject markObject;
+        public Sprite sprite;
+        public Texture2D texture;
 
-    // Momento en el que se debe crear la siguiente marca
-    private float nextSpawnTime;
+        public Mark(GameObject obj, Sprite spr, Texture2D tex)
+        {
+            markObject = obj;
+            sprite = spr;
+            texture = tex;
+        }
+    }
+
+    // Lista de marcas que están activas en pantalla
+    private readonly List<Mark> activeMarks = new();
+
+    // CONEXIÓN CON LA CLASE BASE
+
+    protected override Vector2 SpawnIntervalRange => intervalRange;
+
+    protected override int MaxActiveEffects => maxMarks;
+
+    protected override int ActiveEffectsCount => activeMarks.Count;
+
+    protected override void SpawnEffect()
+    {
+        CreateMark();
+    }
+
+    // Paleta de colores inspirada en los tonos de una película antigua
+    private Color[] MarkColors => new Color[]
+    {
+            FilmEffectPalette.Cream,
+            FilmEffectPalette.Beige,
+            FilmEffectPalette.Brown,
+            FilmEffectPalette.Dark,
+            FilmEffectPalette.DeepBrown
+    };
 
     // Se ejecuta al iniciar el objeto
     private void Awake()
@@ -56,28 +91,6 @@ public class FilmSerpentineEffect : MonoBehaviour
         // utiliza el RectTransform del propio objeto
         if (markContainer == null)
             markContainer = GetComponent<RectTransform>();
-
-        // Programa el momento de la primera aparición
-        ScheduleNextMark();
-    }
-
-    // Se ejecuta una vez por cada frame
-    private void Update()
-    {
-        // Evita crear una marca antes del tiempo programado
-        // o cuando ya se alcanzó la cantidad máxima permitida
-        if (Time.time < nextSpawnTime || activeMarks.Count >= maxMarks)
-            return;
-
-        // Crea una nueva marca y programa la siguiente aparición
-        CreateMark();
-        ScheduleNextMark();
-    }
-
-    // Calcula aleatoriamente cuándo aparecerá la siguiente marca
-    private void ScheduleNextMark()
-    {
-        nextSpawnTime = Time.time + Random.Range(intervalRange.x, intervalRange.y);
     }
 
     // Crea y configura una nueva marca serpenteante
@@ -151,19 +164,10 @@ public class FilmSerpentineEffect : MonoBehaviour
         image.fillOrigin = 0;
 
         // La imagen comienza completamente oculta
-        image.fillAmount = 0f;
-
-        // Paleta de colores inspirada en los tonos de una película antigua
-        Color[] colors =
-        {
-            new(0.941f, 0.769f, 0.541f),
-            new(0.745f, 0.604f, 0.439f),
-            new(0.306f, 0.239f, 0.192f),
-            new(0.075f, 0.063f, 0.055f)
-        };
+        image.fillAmount = 0f; 
 
         // Selecciona aleatoriamente uno de los colores disponibles
-        Color selectedColor = colors[Random.Range(0, colors.Length)];
+        Color selectedColor = MarkColors[Random.Range(0, MarkColors.Length)];
 
         // Aplica el color seleccionado y establece la transparencia inicial
         image.color = new Color(
@@ -173,17 +177,14 @@ public class FilmSerpentineEffect : MonoBehaviour
             1f);
 
         // Registra la nueva marca en la lista de objetos activos
-        activeMarks.Add(markObject);
+        Mark mark = new(markObject, sprite, texture);
+        activeMarks.Add(mark);
 
-        // Calcula aleatoriamente cuánto tiempo permanecerá activa
         float lifetime = Random.Range(lifetimeRange.x, lifetimeRange.y);
-
-        // Calcula una velocidad de movimiento aleatoria
         float speed = Random.Range(speedRange.x, speedRange.y);
 
-        // Inicia la animación de aparición, movimiento y desaparición
-        StartCoroutine(AnimateMark(
-            markObject, rect, image, sprite, texture, lifetime, speed));
+        StartCoroutine(AnimateMark(mark, rect, image, lifetime, speed));
+
     }
 
     // Genera una textura procedural con una trayectoria serpenteante irregular
@@ -262,11 +263,9 @@ public class FilmSerpentineEffect : MonoBehaviour
 
     // Controla la aparición, el movimiento y la desaparición de cada marca
     private System.Collections.IEnumerator AnimateMark(
-        GameObject markObject,
+        Mark mark,
         RectTransform rect,
         Image image,
-        Sprite sprite,
-        Texture2D texture,
         float lifetime,
         float speed)
     {
@@ -349,26 +348,30 @@ public class FilmSerpentineEffect : MonoBehaviour
         }
 
         // Elimina la marca de la lista de objetos activos
-        activeMarks.Remove(markObject);
+        activeMarks.Remove(mark);
 
         // Destruye el objeto, su Sprite y la textura generada para liberar memoria
-        Destroy(markObject);
-        Destroy(sprite);
-        Destroy(texture);
+        Destroy(mark.markObject);
+        Destroy(mark.sprite);
+        Destroy(mark.texture);
     }
 
     // Se ejecuta cuando el componente se desactiva
     private void OnDisable()
     {
-        // Destruye todas las marcas que todavía estén activas
-        foreach (GameObject mark in activeMarks)
+        foreach (Mark mark in activeMarks)
         {
-            if (mark != null)
-                Destroy(mark);
+            if (mark.markObject != null)
+                Destroy(mark.markObject);
+
+            if (mark.sprite != null)
+                Destroy(mark.sprite);
+
+            if (mark.texture != null)
+                Destroy(mark.texture);
         }
 
-        // Limpia la lista de referencias a las marcas
         activeMarks.Clear();
+
     }
 }
-
