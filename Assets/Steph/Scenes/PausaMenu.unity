@@ -2415,7 +2415,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b980f50aca5811040b32394a694f30bf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: aa189b0118615e44c8df070962708909, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3032,7 +3032,7 @@ PrefabInstance:
     - target: {fileID: 5021745090139788127, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b980f50aca5811040b32394a694f30bf, type: 3}
+      objectReference: {fileID: 21300000, guid: aa189b0118615e44c8df070962708909, type: 3}
     - target: {fileID: 5105927431124772847, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -4837,6 +4837,8 @@ MonoBehaviour:
   stepSound: {fileID: 2100107060}
   dialogueSound: {fileID: 0}
   elevatorSound: {fileID: 0}
+  movingElevatorSound: {fileID: 0}
+  earthquakeSound: {fileID: 0}
   suspenseMusic: {fileID: 128522834}
   actionMusic: {fileID: 1950293211}
   shortLimit: 30
