@@ -2,7 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Progress;
+using UnityEngine.Events;
+
 
 [RequireComponent(typeof(Collider))]
 public class TriggerActivator : MonoBehaviour
@@ -14,7 +15,7 @@ public class TriggerActivator : MonoBehaviour
         Toggle,     // invierte el estado actual
         Dialogue,    // activa el objeto, pausa y reproduce las líneas (dejar al final)
         Move,       // mueve el objeto a la posición indicada
-        PlaySound  // reproduce un sonido (dejar al final)
+        PlaySound  // reproduce un sonido
     }
 
     [Serializable]
@@ -56,6 +57,9 @@ public class TriggerActivator : MonoBehaviour
     [Header("Gizmo")]
     [SerializeField] private Color gizmoColor = new Color(1f, 0.8f, 0f, 0.35f);
 
+    [Header("Custom Events")]
+    public UnityEvent onActivate;
+
     private bool alreadyTriggered;
     private PlayerController player;
 
@@ -84,11 +88,11 @@ public class TriggerActivator : MonoBehaviour
         Execute();
     }
 
-    private void Execute()
+    public void Execute()
     {
         foreach (TargetAction item in targets)
         {
-            if (item.target == null) continue;
+            //if (item.target == null) continue;
 
             switch (item.action)
             {
@@ -122,7 +126,9 @@ public class TriggerActivator : MonoBehaviour
                     break;
             }
         }
+        onActivate?.Invoke();
     }
+
 
     private IEnumerator MoveRoutine(TargetAction item, Vector3 destination)
     {

@@ -27,6 +27,8 @@ public class Interactable : MonoBehaviour
     [Header("Qué pasa al interactuar")]
     public UnityEvent onInteract;
 
+    public UnityEvent onMissteract;
+
     private bool used;
 
     public bool CanBeUsed => !(singleUse && used);
@@ -36,10 +38,11 @@ public class Interactable : MonoBehaviour
     {
         if (!CanBeUsed) return;
 
-        // Falta el objeto requerido: mensaje y no pasa nada
+        // Falta el objeto requerido: mensaje y ejecuta al evento de error
         if (!string.IsNullOrEmpty(requiredItem) && !inventory.Has(requiredItem))
         {
             if (ui != null) ui.ShowMessage(lockedMessage);
+            onMissteract.Invoke();
             return;
         }
 

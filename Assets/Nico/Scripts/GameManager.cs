@@ -6,11 +6,14 @@ public class GameManager : MonoBehaviour
     CameraDamageEffect cameraDamageEffect;
     SoundManager soundManager;
     DamageUIController damageUIController;
+
+    PlayerController playerController;
     void Start()
     {
         soundManager = FindFirstObjectByType<SoundManager>();
         cameraDamageEffect = FindFirstObjectByType<CameraDamageEffect>();
         damageUIController = FindFirstObjectByType<DamageUIController>();
+        playerController = FindFirstObjectByType<PlayerController>();
     }
 
     public void SetHealth(float health, float maxHealth)
@@ -21,8 +24,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void DamagePlayer()
+    {
+        playerController.MakeDamage();
+    }
+
     public void OpenElevator()
     {
+        soundManager.StopSound("elevator");
         soundManager.PlaySound("elevator");
     }
 

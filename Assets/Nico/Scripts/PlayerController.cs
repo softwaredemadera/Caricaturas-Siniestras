@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using AI.Enemy;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
@@ -32,6 +33,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private GameManager gameManager;
     private PlayerInput playerInput;
+
 
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
@@ -185,4 +187,19 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !locked;
     }
+
+    public void MakeDamage()
+    {
+        health -= maxHealth * 0.48f;
+        gameManager.SetHealth(health, maxHealth);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            MakeDamage();
+        }
+    }
+
 }
