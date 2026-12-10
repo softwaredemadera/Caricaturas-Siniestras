@@ -32,6 +32,8 @@ namespace AI.Enemy.States
                 context.Animator.ResetTrigger(EnemyContext.AwakenHash);
                 context.Animator.SetTrigger(EnemyContext.AwakenHash);
             }
+
+            context.Audio?.StopBreathingLoop();
         }
 
         public override void Tick(float deltaTime)

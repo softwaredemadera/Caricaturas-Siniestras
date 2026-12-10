@@ -28,6 +28,8 @@ namespace AI.Enemy.States
                 context.Animator.SetFloat(EnemyContext.SpeedHash, 0f);
                 context.Animator.SetBool(EnemyContext.IsDormantHash, true);
             }
+
+            context.Audio?.StartStateBreathingLoop(EnemyBreathType.Dormant);
         }
 
         public override void Exit()
@@ -36,6 +38,8 @@ namespace AI.Enemy.States
             {
                 context.Animator.SetBool(EnemyContext.IsDormantHash, false);
             }
+
+            context.Audio?.StopStateBreathingLoop(EnemyBreathType.Dormant);
         }
 
         public void TriggerAwakening()

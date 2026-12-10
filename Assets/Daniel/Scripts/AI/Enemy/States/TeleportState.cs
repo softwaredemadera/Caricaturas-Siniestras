@@ -38,6 +38,9 @@ namespace AI.Enemy.States
                 context.Animator.ResetTrigger(EnemyContext.TeleportHash);
                 context.Animator.SetTrigger(EnemyContext.TeleportHash);
             }
+
+            context.Audio?.StartStateBreathingLoop(EnemyBreathType.Teleport);
+            context.Audio?.PlayTeleport();
         }
 
         public override void Tick(float deltaTime)
@@ -61,6 +64,8 @@ namespace AI.Enemy.States
                 context.Animator.SetBool(EnemyContext.IsTeleportingHash, false);
                 context.Animator.ResetTrigger(EnemyContext.TeleportHash);
             }
+
+            context.Audio?.StopStateBreathingLoop(EnemyBreathType.Teleport);
         }
 
         public void RequestTeleport()

@@ -11,6 +11,21 @@ namespace AI.Enemy
             controller = GetComponentInParent<EnemyController>();
         }
 
+        public void OnWalkFootstep()
+        {
+            controller?.OnWalkFootstep();
+        }
+
+        public void OnRunFootstep()
+        {
+            controller?.OnRunFootstep();
+        }
+
+        public void OnAwakeningStarted()
+        {
+            controller?.OnAwakeningStarted();
+        }
+
         public void OnAwakeningFinished()
         {
             controller?.OnAwakeningFinished();
@@ -29,6 +44,11 @@ namespace AI.Enemy
         public void OnAttackFinished()
         {
             controller?.OnAttackFinished();
+        }
+
+        public void OnReachedStarted()
+        {
+            controller?.OnReachedStarted();
         }
 
         public void OnReachedFinished()

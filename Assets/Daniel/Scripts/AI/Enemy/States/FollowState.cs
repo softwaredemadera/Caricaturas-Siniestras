@@ -23,6 +23,7 @@ namespace AI.Enemy.States
 
             context.Agent.isStopped = false;
             context.Agent.speed = context.Config.followSpeed;
+            context.Audio?.StartStateBreathingLoop(EnemyBreathType.Follow);
             UpdateDestination();
         }
 
@@ -41,6 +42,11 @@ namespace AI.Enemy.States
                 refreshTimer = 0f;
                 UpdateDestination();
             }
+        }
+
+        public override void Exit()
+        {
+            context.Audio?.StopStateBreathingLoop(EnemyBreathType.Follow);
         }
 
         private void UpdateDestination()
