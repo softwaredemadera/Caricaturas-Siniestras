@@ -15017,11 +15017,10 @@ GameObject:
   m_Component:
   - component: {fileID: 362867448}
   - component: {fileID: 362867451}
-  - component: {fileID: 362867452}
   - component: {fileID: 362867450}
   - component: {fileID: 362867449}
   m_Layer: 5
-  m_Name: Scrollbar
+  m_Name: Stamina Scrollbar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15134,18 +15133,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 362867447}
   m_CullTransparentMesh: 1
---- !u!114 &362867452
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 362867447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84a109bbe086d594599edbab3c6da5a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIprovisional
 --- !u!1 &371033529
 GameObject:
   m_ObjectHideFlags: 0
@@ -64739,7 +64726,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   textMission: {fileID: 925165992}
   letterDelay: 0.04
-  staminaBar: {fileID: 0}
+  staminaBar: {fileID: 362867449}
 --- !u!4 &1438771321
 Transform:
   m_ObjectHideFlags: 0
