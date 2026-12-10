@@ -8,7 +8,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Steph/Scenes/MainMenu.unity
     guid: d7eea93f27260044596bdee8e91f187b
   - enabled: 0
@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Steph/Scenes/PausaMenu.unity
     guid: 242fc4ec13209024e9640c03da812157
+  - enabled: 1
+    path: Assets/Steph/Scenes/NewMainMenu.unity
+    guid: f843aa99584541f4384cb264e6c12227
+  - enabled: 1
+    path: Assets/Steph/Scenes/IntroScene.unity
+    guid: 0ff1ab6b6b38c0044843576bd8bc8037
   - enabled: 1
     path: Assets/Nico/Scenes/Gameplay.unity
     guid: d83b4ae772619c54c85414c366426c78

@@ -116,20 +116,7 @@ public class MenuManager : MonoBehaviour
             if (menuCanvas != null)
                 menuCanvas.SetActive(false);
 
-            SceneManager.LoadScene("Gameplay");
-        });
-    }
-
-    public void StartGameWeb()
-    {
-        EventSystem.current.SetSelectedGameObject(null);
-        SetMenuRaycasts(false);
-        cameraTransition.ZoomToDevice(() =>
-        {
-            if (menuCanvas != null)
-                menuCanvas.SetActive(false);
-
-            SceneManager.LoadScene("GameplayWebGL");
+            SceneManager.LoadScene("IntroScene");
         });
     }
 
