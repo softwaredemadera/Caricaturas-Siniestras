@@ -40,6 +40,9 @@ namespace AI.Enemy.States
                 context.Animator.SetTrigger(EnemyContext.AttackHash);
             }
 
+            context.Audio?.StartStateBreathingLoop(EnemyBreathType.Attack);
+            context.Audio?.PlayAttackSwing();
+
             Debug.Log($"[{context.Transform.name}] Ejecutando ataque.");
         }
 
@@ -71,6 +74,8 @@ namespace AI.Enemy.States
                 context.Animator.SetBool(EnemyContext.IsAttackingHash, false);
                 context.Animator.ResetTrigger(EnemyContext.AttackHash);
             }
+
+            context.Audio?.StopStateBreathingLoop(EnemyBreathType.Attack);
         }
 
         public void NotifyAttackHit()
@@ -85,6 +90,7 @@ namespace AI.Enemy.States
             if (context.HasValidTarget() && context.GetDistanceToTarget() <= context.Config.attackRange + 0.5f)
             {
                 DidHitTarget = true;
+                context.Audio?.PlayAttackHit();
                 Debug.Log($"[{context.Transform.name}] Impacto confirmado sobre {context.Target.name}.");
             }
             else

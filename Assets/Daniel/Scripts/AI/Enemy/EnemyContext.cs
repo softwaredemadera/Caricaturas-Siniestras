@@ -19,6 +19,7 @@ namespace AI.Enemy
         public NavMeshAgent Agent { get; }
         public Animator Animator { get; }
         public EnemyConfig Config { get; }
+        public EnemyAudioController Audio { get; }
         public Transform Target { get; set; }
         public Transform[] PatrolPoints { get; }
         public Transform TeleportPoint { get; }
@@ -31,6 +32,7 @@ namespace AI.Enemy
             NavMeshAgent agent,
             Animator animator,
             EnemyConfig config,
+            EnemyAudioController audio,
             Transform target,
             Transform[] patrolPoints,
             Transform teleportPoint)
@@ -39,6 +41,7 @@ namespace AI.Enemy
             Agent = agent;
             Animator = animator;
             Config = config;
+            Audio = audio;
             Target = target;
             PatrolPoints = patrolPoints;
             TeleportPoint = teleportPoint;

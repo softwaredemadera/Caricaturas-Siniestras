@@ -19,7 +19,7 @@ MonoBehaviour:
   attackRange: 1.8
   waypointTolerance: 0.5
   awakeningDuration: 3
-  teleportDuration: 7.5
+  teleportDuration: 3.5
   idleDuration: 2
   attackDuration: 2.3
   attackCooldown: 5

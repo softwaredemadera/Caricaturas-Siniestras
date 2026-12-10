@@ -25,11 +25,17 @@ namespace AI.Enemy.States
             }
 
             context.Animator?.SetFloat(EnemyContext.SpeedHash, 0f);
+            context.Audio?.StartStateBreathingLoop(EnemyBreathType.Idle);
         }
 
         public override void Tick(float deltaTime)
         {
             elapsedTime += deltaTime;
+        }
+
+        public override void Exit()
+        {
+            context.Audio?.StopStateBreathingLoop(EnemyBreathType.Idle);
         }
     }
 }

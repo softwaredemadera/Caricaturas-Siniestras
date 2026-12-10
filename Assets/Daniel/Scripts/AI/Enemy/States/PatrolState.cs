@@ -35,6 +35,7 @@ namespace AI.Enemy.States
             context.Agent.isStopped = false;
             context.Agent.speed = context.Config.patrolSpeed;
             context.Agent.SetDestination(destinationPoint.position);
+            context.Audio?.StartStateBreathingLoop(EnemyBreathType.Patrol);
         }
 
         public override void Tick(float deltaTime)
@@ -56,6 +57,11 @@ namespace AI.Enemy.States
                 AdvancePatrolIndex();
                 HasReachedWaypoint = true;
             }
+        }
+
+        public override void Exit()
+        {
+            context.Audio?.StopStateBreathingLoop(EnemyBreathType.Patrol);
         }
 
         private void AdvancePatrolIndex()

@@ -35,6 +35,7 @@ namespace AI.Enemy.States
                 context.Animator.SetBool(EnemyContext.IsReachedHash, true);
             }
 
+            context.Audio?.StartStateBreathingLoop(EnemyBreathType.Reached);
             OnEntered?.Invoke();
         }
 
@@ -55,6 +56,7 @@ namespace AI.Enemy.States
         public override void Exit()
         {
             context.Animator?.SetBool(EnemyContext.IsReachedHash, false);
+            context.Audio?.StopStateBreathingLoop(EnemyBreathType.Reached);
             OnExited?.Invoke();
         }
 
