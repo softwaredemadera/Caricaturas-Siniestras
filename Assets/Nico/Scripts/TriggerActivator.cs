@@ -82,14 +82,16 @@ public class TriggerActivator : MonoBehaviour
         // Solo el jugador activa la zona
         if (other.GetComponent<CharacterController>() == null) return;
 
-        if (!canTriggerMultipleTimes && alreadyTriggered) return;
-
-        alreadyTriggered = true;
+        
         Execute();
     }
 
     public void Execute()
     {
+        if (!canTriggerMultipleTimes && alreadyTriggered) return;
+
+        alreadyTriggered = true;
+
         foreach (TargetAction item in targets)
         {
             //if (item.target == null) continue;

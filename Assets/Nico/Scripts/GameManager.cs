@@ -1,4 +1,6 @@
 using JetBrains.Annotations;
+using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -6,6 +8,13 @@ public class GameManager : MonoBehaviour
     CameraDamageEffect cameraDamageEffect;
     SoundManager soundManager;
     DamageUIController damageUIController;
+
+    [Header("Texto de misión")]
+    [SerializeField] private TMP_Text textMission;
+
+    [SerializeField] private float letterDelay = 0.04f;
+
+    private Coroutine missionCoroutine;
 
     PlayerController playerController;
     void Start()
@@ -34,6 +43,46 @@ public class GameManager : MonoBehaviour
         soundManager.StopSound("elevator");
         soundManager.PlaySound("elevator");
     }
+
+    public void setMission(string mission)
+    {
+        if (textMission == null) return;
+
+        // Cancelar animación anterior si existe
+        if (missionCoroutine != null)
+            StopCoroutine(missionCoroutine);
+
+        missionCoroutine = StartCoroutine(ChangeMission(mission));
+    }
+
+    private IEnumerator ChangeMission(string newMission)
+    {
+        
+        if(newMission == textMission.text)
+        {
+            yield break; // No hacer nada si la misión es la misma
+        }
+        // 1. Desaparecer letra por letra
+        string currentText = textMission.text;
+
+        for (int i = currentText.Length; i >= 0; i--)
+        {
+            textMission.text = currentText.Substring(0, i);
+
+            yield return new WaitForSeconds(letterDelay);
+        }
+
+        // 2. Aparecer la nueva misión letra por letra
+        for (int i = 0; i <= newMission.Length; i++)
+        {
+            textMission.text = newMission.Substring(0, i);
+
+            yield return new WaitForSeconds(letterDelay);
+        }
+
+        missionCoroutine = null;
+    }
+
 
     public void chooseDamagedUI(float health, float maxHealth)
     {
