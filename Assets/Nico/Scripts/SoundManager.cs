@@ -10,7 +10,9 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioSource stepSound;
     [SerializeField] private AudioSource dialogueSound;
     [SerializeField] private AudioSource elevatorSound;
+    [SerializeField] private AudioSource movingElevatorSound;
 
+    [SerializeField] private AudioSource earthquakeSound;
 
     [Header("Musica")]
     [SerializeField] private AudioSource suspenseMusic;
@@ -58,7 +60,7 @@ public class SoundManager : MonoBehaviour
     }
     void Start()
     {
-        DontDestroyOnLoad(gameObject);
+        //DontDestroyOnLoad(gameObject);
     }
 
     public void ChangeMusic(string musicName)
@@ -155,8 +157,27 @@ public class SoundManager : MonoBehaviour
             case "elevator":
                 PlaySound(elevatorSound);
                 break;
+            case "movingElevator":
+                playMovingElevatorSound(3f);
+                break;
+            case "earthquake":
+                PlaySound(earthquakeSound);
+                break;
         }
     }
+
+    public void playMovingElevatorSound(float delay)
+    {
+        StartCoroutine(CplayElevatorSound(delay));
+    }
+
+    IEnumerator CplayElevatorSound(float delay)
+    {
+        PlaySound(movingElevatorSound);
+        yield return new WaitForSeconds(delay);
+        StopSound("movingElevator");
+    }
+
 
     public void StopSound(string soundName) //detiene un sonido según su nombre
     {
@@ -173,6 +194,12 @@ public class SoundManager : MonoBehaviour
                 break;
             case "elevator":
                 elevatorSound.Stop();
+                break;
+            case "movingElevator":
+                movingElevatorSound.Stop();
+                break;
+            case "earthquake":
+                earthquakeSound.Stop();
                 break;
         }
     }

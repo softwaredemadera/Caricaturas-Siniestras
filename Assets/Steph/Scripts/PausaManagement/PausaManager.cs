@@ -17,6 +17,10 @@ public class PausaManager : MonoBehaviour
     [Header("Referencia al canvas InGame")]
     [SerializeField] private GameObject hudInGame;
 
+    // Referencia al Canvas que contiene los efectos de película.
+    [Header("Efectos de película")]
+    [SerializeField] private GameObject filmEffectsCanvas;
+
     [Header("Referencia a objeto bateria")]
     [SerializeField] private GameObject bateria;
 
@@ -42,8 +46,10 @@ public class PausaManager : MonoBehaviour
     // Evita iniciar varias animaciones de regreso a la vez
     private bool isResuming;
 
-    // Referencia a script PanelTransition
+    [Header("Referencia a script PanelTransition")]
     [SerializeField] private PanelTransition panelTransition;
+
+
     private GameObject[] panels;
 
     private bool isGameOver;
@@ -119,6 +125,9 @@ public class PausaManager : MonoBehaviour
     public void ShowPauseMenu()
     {
         hudInGame.SetActive(false);
+        // Oculta los efectos de película durante la pausa
+        if (filmEffectsCanvas != null)
+            filmEffectsCanvas.SetActive(false);
         SetPauseCameraVisible(true);
 
         if (pauseCameraAnimation != null)
@@ -175,6 +184,10 @@ public class PausaManager : MonoBehaviour
             pauseMenuPanel.SetActive(false);
 
             hudInGame.SetActive(true);
+
+            // Muestra los efectos de película nuevamente
+            if (filmEffectsCanvas != null)
+                filmEffectsCanvas.SetActive(true);
 
             // Devuelve el control del cursor al jugador
             Cursor.lockState = CursorLockMode.Locked;
