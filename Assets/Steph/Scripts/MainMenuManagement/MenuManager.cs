@@ -21,6 +21,9 @@ public class MenuManager : MonoBehaviour
     [Header("Botón de salir")]
     [SerializeField] private GameObject botonSalir;
 
+    [Header("Botón Continuar")]
+    [SerializeField] private GameObject botonContinuar;
+
     [Header("Transición de cámara")]
     [SerializeField] private MainMenuCameraTransition cameraTransition;
 
@@ -49,6 +52,10 @@ public class MenuManager : MonoBehaviour
         if (botonSalir != null)
             botonSalir.SetActive(false);
 #endif
+
+        // Muestra Continuar únicamente si existe progreso guardado
+        if (botonContinuar != null)
+            botonContinuar.SetActive(ProgresoJuego.TieneProgreso);
 
         // Menu principal inicia activo
         ShowMainMenu();
@@ -106,32 +113,45 @@ public class MenuManager : MonoBehaviour
         });
     }
 
-    // Oculta la interfaz y carga la escena de juego después del acercamiento
+    // Inicia una partida nueva desde el principio
     public void StartGame()
+    {
+        ProgresoJuego.BorrarProgreso();
+        LoadGameWithTransition();
+    }
+
+    // Continúa la partida desde el último checkpoint guardado
+    public void ContinueGame()
     {
         EventSystem.current.SetSelectedGameObject(null);
         SetMenuRaycasts(false);
+
         cameraTransition.ZoomToDevice(() =>
         {
             if (menuCanvas != null)
                 menuCanvas.SetActive(false);
 
+            // Carga directamente la escena principal del gameplay.
             SceneManager.LoadScene("Gameplay");
         });
     }
 
-    public void StartGameWeb()
+
+    // Transición compartida para ambos botones
+    private void LoadGameWithTransition()
     {
         EventSystem.current.SetSelectedGameObject(null);
         SetMenuRaycasts(false);
+
         cameraTransition.ZoomToDevice(() =>
         {
             if (menuCanvas != null)
                 menuCanvas.SetActive(false);
 
-            SceneManager.LoadScene("GameplayWebGL");
+            SceneManager.LoadScene("IntroScene");
         });
     }
+
 
     // Habilita o bloquea los eventos del cursor sobre el menú.
     private void SetMenuRaycasts(bool enabled)
@@ -145,8 +165,10 @@ public class MenuManager : MonoBehaviour
     // Cierra el juego en Windows
     public void ExitGame()
     {
-#if UNITY_STANDALONE_WIN
-        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+    Application.Quit();
 #endif
     }
 }
