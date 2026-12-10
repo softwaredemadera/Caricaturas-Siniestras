@@ -2,6 +2,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// Secuencias del ascensor (comparten cabina, puertas, luces y manejo del jugador):
+///  - StartSequence():      intenta subir, se atasca con luces parpadeando y se desploma.
+///  - StartFinalSequence(): sube y baja cada vez más rápido, "regresa al mundo" y abre las puertas.
+/// Se llaman desde el onInteract de un Interactable.
+/// </summary>
 public class ElevatorSequence : MonoBehaviour
 {
     [Header("Referencias")]
@@ -54,12 +60,43 @@ public class ElevatorSequence : MonoBehaviour
     public UnityEvent onImpact;
     public UnityEvent onFinished;       // ej: disparar el diálogo "¡Esto es una pesadilla!"
 
+    // ------------------------------------------------------------------
+    //  SECUENCIA FINAL
+    // ------------------------------------------------------------------
+    [Header("Secuencia final: sube y baja desesperado")]
+    [Tooltip("Opcional: objeto vacío a la altura del piso más alto al que llega (solo se usa su altura). Si está vacío se usa 'Final Height'.")]
+    [SerializeField] private Transform finalTopTarget;
+    [Tooltip("Metros que sube desde donde esté la cabina (si no hay Final Top Target)")]
+    [SerializeField] private float finalHeight = 8f;
+    [Tooltip("Cuántas veces sube y baja")]
+    [SerializeField] private int finalCycles = 6;
+    [Tooltip("Duración de cada trayecto (subida o bajada) al principio...")]
+    [SerializeField] private float slowLegDuration = 2f;
+    [Tooltip("...y al final. Va acelerando poco a poco entre los dos valores.")]
+    [SerializeField] private float fastLegDuration = 0.4f;
+    [Tooltip("Tiempo con las puertas abiertas mientras Travis toca los botones, antes de que se cierren")]
+    [SerializeField] private float finalButtonsTime = 2f;
+    [Tooltip("Tiempo entre 'regresa a su mundo' y que se abran las puertas (ej: lo que dura un fundido)")]
+    [SerializeField] private float returnToWorldDelay = 1.2f;
+    [SerializeField] private float finalShakeAmount = 0.05f;
+
+    public UnityEvent onFinalStart;      // Travis empieza a tocar los botones (anim. de la mano, sonidos)
+    public UnityEvent onFrenzyStart;     // empieza el sube y baja
+    public UnityEvent onReturnToWorld;   // cambio de mundo (fundido, luces normales, apagar el Volume de pesadilla)
+    public UnityEvent onFinalFinished;   // puertas abiertas y jugador libre: ya puede salir corriendo
+
     private bool running;
     private bool hasPlayed;
+    private bool hasPlayedFinal;
     private bool flickering;
     private float flickerTimer;
     private float shakeSeed;
     private float[] baseIntensity;
+
+    private PlayerController player;
+    private CharacterController playerCC;
+    private Transform playerTf;
+    private Transform originalParent;
 
     private void Awake()
     {
@@ -73,6 +110,12 @@ public class ElevatorSequence : MonoBehaviour
     {
         if (running || hasPlayed) return;
         StartCoroutine(Sequence());
+    }
+
+    public void StartFinalSequence()
+    {
+        if (running || hasPlayedFinal) return;
+        StartCoroutine(FinalSequence());
     }
 
     private void Update()
@@ -92,15 +135,39 @@ public class ElevatorSequence : MonoBehaviour
         }
     }
 
+    // ------------------------------------------------------------------
+    //  Jugador: sin movimiento y pegado a la cabina mientras dura la secuencia
+    // ------------------------------------------------------------------
+    private void GrabPlayer()
+    {
+        player = FindFirstObjectByType<PlayerController>();
+        if (player == null) return;
+
+        playerCC = player.GetComponent<CharacterController>();
+        playerTf = player.transform;
+        originalParent = playerTf.parent;
+
+        player.MovementLocked = true;
+        if (playerCC != null) playerCC.enabled = false; // evita que pelee con el movimiento de la cabina
+        playerTf.SetParent(cabin, true);
+    }
+
+    private void ReleasePlayer()
+    {
+        if (player == null) return;
+
+        playerTf.SetParent(originalParent, true);
+        if (playerCC != null) playerCC.enabled = true;
+        player.MovementLocked = false;
+    }
+
+    // ------------------------------------------------------------------
+    //  Secuencia 1: intenta subir, se atasca y cae
+    // ------------------------------------------------------------------
     private IEnumerator Sequence()
     {
         running = true;
         hasPlayed = true;
-
-        PlayerController player = FindFirstObjectByType<PlayerController>();
-        CharacterController playerCC = player != null ? player.GetComponent<CharacterController>() : null;
-        Transform playerTf = player != null ? player.transform : null;
-        Transform originalParent = playerTf != null ? playerTf.parent : null;
 
         // Posición y rotación de partida (donde esté la cabina ahora mismo)
         Vector3 startPos = cabin.position;
@@ -110,23 +177,16 @@ public class ElevatorSequence : MonoBehaviour
             ? new Vector3(startPos.x, fallTarget.position.y, startPos.z)
             : startPos + Vector3.down * fallDistance;
 
-        // --- Preparar al jugador: sin movimiento, pegado a la cabina ---
-        if (player != null)
-        {
-            player.MovementLocked = true;
-            if (playerCC != null) playerCC.enabled = false; // evita que pelee con el movimiento de la cabina
-            playerTf.SetParent(cabin, true);
-        }
-
+        GrabPlayer();
         if (doorSensor != null) doorSensor.SetActive(false);
 
-        //  Cerrar puertas 
+        //  Cerrar puertas
         yield return new WaitForSeconds(startDelay);
         onDoorsClosing.Invoke();
         if (doorAnimator != null) doorAnimator.SetBool("EstaAbierto", false);
         yield return new WaitForSeconds(doorsCloseTime);
 
-        //  Intenta subir (arranque suave) 
+        //  Intenta subir (arranque suave)
         onRiseStart.Invoke();
         float t = 0f;
         while (t < 1f)
@@ -137,7 +197,7 @@ public class ElevatorSequence : MonoBehaviour
             yield return null;
         }
 
-        //  Se atasca: luces parpadeando y temblor que va creciendo 
+        //  Se atasca: luces parpadeando y temblor que va creciendo
         onStallStart.Invoke();
         flickering = true;
         t = 0f;
@@ -149,7 +209,7 @@ public class ElevatorSequence : MonoBehaviour
             yield return null;
         }
 
-        //  Caída súbita (acelera como en caída libre) 
+        //  Caída súbita (acelera como en caída libre)
         onDropStart.Invoke();
         if (lightsOffDuringDrop)
         {
@@ -166,7 +226,7 @@ public class ElevatorSequence : MonoBehaviour
             yield return null;
         }
 
-        //  Impacto 
+        //  Impacto
         flickering = false;
         SetLights(true);
         onImpact.Invoke();
@@ -180,21 +240,82 @@ public class ElevatorSequence : MonoBehaviour
             yield return null;
         }
 
-        // Dejar todo en su sitio 
+        // Dejar todo en su sitio
         cabin.SetPositionAndRotation(bottomPos, startRot);
 
-        if (player != null)
-        {
-            playerTf.SetParent(originalParent, true);
-            if (playerCC != null) playerCC.enabled = true;
-            player.MovementLocked = false;
-        }
-
+        ReleasePlayer();
         if (doorSensor != null) doorSensor.SetActive(true);
         if (openDoorsAtEnd && doorAnimator != null) doorAnimator.SetBool("EstaAbierto", true);
 
         running = false;
         onFinished.Invoke();
+    }
+
+    // ------------------------------------------------------------------
+    //  Secuencia 2 (final): sube y baja cada vez más rápido y regresa a su mundo
+    // ------------------------------------------------------------------
+    private IEnumerator FinalSequence()
+    {
+        running = true;
+        hasPlayedFinal = true;
+
+        Vector3 groundPos = cabin.position;
+        Quaternion rot = cabin.rotation;
+        Vector3 topPos = finalTopTarget != null
+            ? new Vector3(groundPos.x, finalTopTarget.position.y, groundPos.z)
+            : groundPos + Vector3.up * finalHeight;
+
+        GrabPlayer();
+        if (doorSensor != null) doorSensor.SetActive(false);
+
+        // Travis toca los botones con desespero (con las puertas todavía abiertas)
+        yield return new WaitForSeconds(startDelay);
+        onFinalStart.Invoke();
+        yield return new WaitForSeconds(finalButtonsTime);
+
+        // Se cierran las puertas
+        onDoorsClosing.Invoke();
+        if (doorAnimator != null) doorAnimator.SetBool("EstaAbierto", false);
+        yield return new WaitForSeconds(doorsCloseTime);
+
+        // Sube y baja cada vez más rápido
+        onFrenzyStart.Invoke();
+        flickering = true;
+
+        int legs = Mathf.Max(2, finalCycles * 2); // siempre par: termina abajo
+        for (int i = 0; i < legs; i++)
+        {
+            float progress = i / (float)(legs - 1);
+            float duration = Mathf.Max(0.05f, Mathf.Lerp(slowLegDuration, fastLegDuration, progress));
+
+            bool goingUp = i % 2 == 0;
+            Vector3 from = goingUp ? groundPos : topPos;
+            Vector3 to = goingUp ? topPos : groundPos;
+
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / duration;
+                float eased = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
+                SetCabin(Vector3.Lerp(from, to, eased), rot, finalShakeAmount);
+                yield return null;
+            }
+        }
+
+        // Regresa a su mundo
+        cabin.SetPositionAndRotation(groundPos, rot);
+        onReturnToWorld.Invoke();
+        yield return new WaitForSeconds(returnToWorldDelay);
+
+        flickering = false;
+        SetLights(true);
+
+        ReleasePlayer();
+        if (doorSensor != null) doorSensor.SetActive(true);
+        if (doorAnimator != null) doorAnimator.SetBool("EstaAbierto", true);
+
+        running = false;
+        onFinalFinished.Invoke();
     }
 
     // Coloca la cabina en 'basePos' y le suma un temblor suave (Perlin) de la intensidad dada

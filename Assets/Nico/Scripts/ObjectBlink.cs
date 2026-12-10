@@ -8,8 +8,9 @@ public class ObjectBlink : MonoBehaviour
     [SerializeField] private GameObject target;
     [SerializeField] private float blinkInterval = 0.2f;
     [SerializeField] private float blinkDuration = 2f;
-
+    [SerializeField] private AudioSource blinkSound;
     [SerializeField] private bool startBlinking = true;
+
 
     private Coroutine blinkCoroutine;
 
@@ -72,7 +73,7 @@ public class ObjectBlink : MonoBehaviour
     private IEnumerator BlinkRoutine(bool finalState, bool timed)
     {
         float elapsed = 0f;
-
+        blinkSound?.Play();
         while (!timed || elapsed < blinkDuration)
         {
             target.SetActive(!target.activeSelf);
@@ -81,7 +82,7 @@ public class ObjectBlink : MonoBehaviour
 
             elapsed += blinkInterval;
         }
-
+        blinkSound?.Stop();
         target.SetActive(finalState);
         blinkCoroutine = null;
     }
