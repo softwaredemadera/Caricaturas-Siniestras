@@ -6,6 +6,7 @@ using UnityEngine.Events;
 namespace AI.Enemy
 {
     [RequireComponent(typeof(NavMeshAgent))]
+    [RequireComponent(typeof(EnemyAudioController))]
     public class EnemyController : MonoBehaviour
     {
         [Header("Configuración")]
@@ -13,6 +14,7 @@ namespace AI.Enemy
 
         [Header("Referencias")]
         [SerializeField] private Animator animator;
+        [SerializeField] private EnemyAudioController audioController;
         [SerializeField] private Transform targetOverride;
         [SerializeField] private Transform[] patrolPoints;
         [SerializeField] private Transform teleportPoint;
@@ -37,6 +39,11 @@ namespace AI.Enemy
         {
             agent = GetComponent<NavMeshAgent>();
 
+            if (audioController == null)
+            {
+                audioController = GetComponent<EnemyAudioController>();
+            }
+
             if (animator == null)
             {
                 animator = GetComponentInChildren<Animator>();
@@ -51,7 +58,16 @@ namespace AI.Enemy
 
             Transform target = ResolveTarget();
 
-            context = new EnemyContext(transform, agent, animator, config, target, patrolPoints, teleportPoint);
+            context = new EnemyContext(
+                transform,
+                agent,
+                animator,
+                config,
+                audioController,
+                target,
+                patrolPoints,
+                teleportPoint
+            );
             behaviorSetup = new EnemyBehaviorSetup();
             stateMachine = behaviorSetup.Build(context);
 
@@ -114,6 +130,32 @@ namespace AI.Enemy
             hasEverAwakened = true;
             behaviorSetup.Teleport.RequestTeleport();
         }
+
+        // --- Eventos de Animación: Audio de Inicio ---
+
+        public void OnAwakeningStarted()
+        {
+            audioController?.PlayAwakenStart();
+        }
+
+        public void OnReachedStarted()
+        {
+            audioController?.PlayReachedStart();
+        }
+
+        // --- Eventos de Animación: Pasos ---
+
+        public void OnWalkFootstep()
+        {
+            audioController?.PlayWalkFootstep();
+        }
+
+        public void OnRunFootstep()
+        {
+            audioController?.PlayRunFootstep();
+        }
+
+        // --- Eventos de Animación: Flujo de Estados ---
 
         public void OnAwakeningFinished()
         {
