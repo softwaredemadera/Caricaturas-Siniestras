@@ -109,7 +109,7 @@ public class PausaManager : MonoBehaviour
         Time.timeScale = 1f;
 
         // Carga la escena del main menu
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("NewMainMenu");
     }
 
     public void ReturnToMainMenuWebGL()

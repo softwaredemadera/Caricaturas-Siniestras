@@ -13,6 +13,7 @@ AudioMixerGroupController:
   - {fileID: 771124796142218460}
   - {fileID: 7623605413291365534}
   - {fileID: 6983954470470620609}
+  - {fileID: 4154834146331108147}
   m_Volume: f7c95a822573698429e946615d0c516e
   m_Pitch: 55fed0481e944794f8362c9f688708b6
   m_Send: 00000000000000000000000000000000
@@ -32,6 +33,20 @@ AudioMixerEffectController:
   m_EffectID: a6bcfd7d33ec1d04bbb3ac6d9b897725
   m_EffectName: Attenuation
   m_MixLevel: 7d52a452d80a31d43bde32989b8a7461
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &-3618325547236129439
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: e416ea19b0c847e47889b1345eed2d0b
+  m_EffectName: Attenuation
+  m_MixLevel: a74910ef710ec104abda905e3672ddac
   m_Parameters: []
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
@@ -113,6 +128,7 @@ AudioMixerController:
     - b7fa1c818cf37db47a29cd0bc7c0a6c7
     - a9409f8a263b8b2479fa31e16763a7f9
     - 5b73b11aa880a4c4a83fdb395d33dc05
+    - 199720fefb977454897d946d9bc7da63
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -162,9 +178,10 @@ AudioMixerSnapshotController:
   m_SnapshotID: e619590bddf8f3b4eb90e89c6ffff442
   m_FloatValues:
     e69d80f56ccbd3e48ac91233333d3c3a: 5.1526933
-    e00c3b8696eb2e644831d66714a2deca: 9.925883
+    e00c3b8696eb2e644831d66714a2deca: 9.260412
     112e4f081ed8ad947b09c0a1e24d564a: 7.9871106
     7e37ba386d361464686fd2a489990136: -0.08374829
+    eb5350fb7b58bd34c8a0b3ebe96ccbf4: -6.1337094
   m_TransitionOverrides: {}
 --- !u!244 &556658059780638740
 AudioMixerEffectController:
@@ -213,6 +230,25 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!243 &4154834146331108147
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: blink lights
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 199720fefb977454897d946d9bc7da63
+  m_Children: []
+  m_Volume: eb5350fb7b58bd34c8a0b3ebe96ccbf4
+  m_Pitch: c929f0074df90e148b50e69f255bf3aa
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -3618325547236129439}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!243 &6983954470470620609
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
