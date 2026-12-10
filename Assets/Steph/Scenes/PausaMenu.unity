@@ -2045,6 +2045,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 506881028}
   m_CullTransparentMesh: 1
+--- !u!1 &508201097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 508201099}
+  - component: {fileID: 508201098}
+  m_Layer: 0
+  m_Name: CameraEffects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &508201098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508201097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc074790c7967bb458556034b15f14f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraVintageEffects
+  globalVolume: {fileID: 1766139551}
+  mainCamera: {fileID: 1674393836}
+  staticImage: {fileID: 816577189}
+  staticAlpha: 0.25
+  staticDuration: 0.6
+  fearSaturation: -15
+  fearContrast: 12
+  fearColorFilter: {r: 0.78039217, g: 0.48235294, b: 0.39607844, a: 1}
+  colorTransitionDuration: 0.2
+  shakeDuration: 0.8
+  shakeIntensity: 0.15
+  shakeRotation: 8
+--- !u!4 &508201099
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508201097}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.09877, y: -0, z: 13.19477}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &521569724
 GameObject:
   m_ObjectHideFlags: 0
@@ -3485,9 +3541,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 663160563}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4765797367276432064, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1674393832}
     - targetCorrespondingSourceObject: {fileID: 1700432482560529687, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 941997746}
@@ -6386,28 +6439,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7774314717619498041, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
   m_PrefabInstance: {fileID: 655306036}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1674393827 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4765797367276432064, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+--- !u!4 &1674393836 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3301485577065550491, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
   m_PrefabInstance: {fileID: 655306036}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1674393832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1674393827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc074790c7967bb458556034b15f14f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraVintageEffects
-  globalVolume: {fileID: 1766139551}
-  glitchDuration: 2
-  grainIntensity: 1
-  chromaticIntensity: 1
-  distortionIntensity: -0.15
 --- !u!1 &1701410218
 GameObject:
   m_ObjectHideFlags: 0
@@ -8175,3 +8211,4 @@ SceneRoots:
   - {fileID: 1568756087}
   - {fileID: 213820097}
   - {fileID: 1891451015}
+  - {fileID: 508201099}
