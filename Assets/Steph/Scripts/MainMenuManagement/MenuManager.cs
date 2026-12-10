@@ -18,6 +18,9 @@ public class MenuManager : MonoBehaviour
     [Header("Referencia a objeto bateria")]
     [SerializeField] private GameObject bateria;
 
+    [Header("Botón de salir")]
+    [SerializeField] private GameObject botonSalir;
+
     [Header("Transición de cámara")]
     [SerializeField] private MainMenuCameraTransition cameraTransition;
 
@@ -41,6 +44,12 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
+        // Oculta el botón de salir en WebGL
+#if UNITY_WEBGL
+        if (botonSalir != null)
+            botonSalir.SetActive(false);
+#endif
+
         // Menu principal inicia activo
         ShowMainMenu();
     }
@@ -131,5 +140,13 @@ public class MenuManager : MonoBehaviour
         {
             menuCanvasGroup.blocksRaycasts = enabled;
         }
+    }
+
+    // Cierra el juego en Windows
+    public void ExitGame()
+    {
+#if UNITY_STANDALONE_WIN
+        Application.Quit();
+#endif
     }
 }
