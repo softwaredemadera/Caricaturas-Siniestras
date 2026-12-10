@@ -135,6 +135,7 @@ public static class VFXConstructor
         Tamano(ps, 0.6f, 1.3f);
         var nz = ps.noise; nz.enabled = true; nz.strength = 0.2f; nz.frequency = 0.4f;
         UnaVez(ps);
+        Orientar(ps, "humo");
     }
 
     static void Viento(ParticleSystem ps)
@@ -148,6 +149,7 @@ public static class VFXConstructor
         var c = ps.colorOverLifetime; c.enabled = true; c.color = Alfa(0f, 0f, 0.15f, 1f, 0.8f, 1f, 1f, 0f);
         var f = ps.externalForces; f.enabled = true;          // lo mueve un Wind Zone si hay uno
         UnaVez(ps);
+        Orientar(ps, "viento");
     }
 
     static void Neblina(ParticleSystem ps)
@@ -165,6 +167,7 @@ public static class VFXConstructor
         t.timeMode = ParticleSystemAnimationTimeMode.FPS; t.fps = 4f;
         t.startFrame = R(0f, 7f);
         var r = ps.GetComponent<ParticleSystemRenderer>(); r.maxParticleSize = 2f;
+        Orientar(ps, "neblina");
     }
 
     static void Chispa(ParticleSystem ps)
@@ -179,6 +182,7 @@ public static class VFXConstructor
         var c = ps.colorOverLifetime; c.enabled = true; c.color = Alfa(0f, 1f, 0.7f, 1f, 1f, 0f);
         var nz = ps.noise; nz.enabled = true; nz.strength = 0.5f; nz.frequency = 1f;
         UnaVez(ps);
+        Orientar(ps, "chispa");
     }
 
     static void Tinta(ParticleSystem ps)
@@ -192,6 +196,57 @@ public static class VFXConstructor
         var s = ps.shape; s.enabled = false;
         var c = ps.colorOverLifetime; c.enabled = true; c.color = Alfa(0f, 1f, 0.75f, 1f, 1f, 0f);
         UnaVez(ps);
+        Orientar(ps, "tinta");
+    }
+
+    // ------------------------------------------------------------------ orientacion hacia el jugador
+    // Las particulas ya se dibujan de frente a la camara del jugador (billboard): no necesitan el script LookAt,
+    // que giraria el emisor y cambiaria hacia donde sale el efecto. Lo que si importa es si el dibujo puede inclinarse:
+    //  · Fuego, humo y tinta: Vertical Billboard -> siempre de frente pero de pie, como el LookAt con lockYAxis.
+    //  · Neblina, viento y chispas: Billboard normal -> de frente desde cualquier angulo, tambien mirando arriba o abajo.
+    static void Orientar(ParticleSystem ps, string nombre)
+    {
+        var r = ps.GetComponent<ParticleSystemRenderer>();
+        bool dePie = nombre == "fuego" || nombre == "humo" || nombre == "tinta";
+        r.renderMode = dePie ? ParticleSystemRenderMode.VerticalBillboard : ParticleSystemRenderMode.Billboard;
+        r.alignment = ParticleSystemRenderSpace.View;
+    }
+
+    [MenuItem("Caricaturas Siniestras/VFX/Orientar efectos hacia el jugador")]
+    public static void OrientarTodos()
+    {
+        int n = 0, quitados = 0;
+        foreach (var guid in AssetDatabase.FindAssets("t:Prefab", new[] { PRE }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            var raiz = PrefabUtility.LoadPrefabContents(path);
+            foreach (var ps in raiz.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                Orientar(ps, Path.GetFileNameWithoutExtension(path).Replace("VFX_", "").ToLower());
+                n++;
+            }
+            // Un LookAt en un efecto de particulas solo giraria el emisor: se quita.
+            foreach (var mb in raiz.GetComponentsInChildren<MonoBehaviour>(true))
+                if (mb != null && mb.GetType().Name == "LookAt") { Object.DestroyImmediate(mb); quitados++; }
+            PrefabUtility.SaveAsPrefabAsset(raiz, path);
+            PrefabUtility.UnloadPrefabContents(raiz);
+        }
+        // Copias en la escena que tengan el modo cambiado a mano: vuelven a tomar el del prefab.
+        int escena = 0;
+        foreach (var r in Object.FindObjectsByType<ParticleSystemRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var src = PrefabUtility.GetCorrespondingObjectFromSource(r);
+            if (src == null || !AssetDatabase.GetAssetPath(src).StartsWith(PRE)) continue;
+            var so = new SerializedObject(r);
+            var prop = so.FindProperty("m_RenderMode");
+            if (prop != null && prop.prefabOverride) { PrefabUtility.RevertPropertyOverride(prop, InteractionMode.UserAction); escena++; }
+        }
+        AssetDatabase.SaveAssets();
+        string msg = n + " efectos orientados (fuego, humo y tinta de pie; neblina, viento y chispas libres)." +
+                     (quitados > 0 ? "\n" + quitados + " LookAt quitados de efectos." : "") +
+                     (escena > 0 ? "\n" + escena + " copias de la escena devueltas al ajuste del prefab." : "");
+        Debug.Log("[VFX] " + msg);
+        EditorUtility.DisplayDialog("VFX", msg, "OK");
     }
 }
 

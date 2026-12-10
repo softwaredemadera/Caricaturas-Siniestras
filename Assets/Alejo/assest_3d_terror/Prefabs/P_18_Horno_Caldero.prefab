@@ -9,8 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1497534311608886355}
-  - component: {fileID: 508489162935010880}
-  - component: {fileID: 4530653067506016071}
   m_Layer: 0
   m_Name: Visagra
   m_TagString: Untagged
@@ -34,63 +32,6 @@ Transform:
   - {fileID: 728447605713059125}
   m_Father: {fileID: 2005985645289947852}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &508489162935010880
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532648519424524293}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.0966661, y: 1.055296, z: 0.18096767}
-  m_Center: {x: 0.46635294, y: 0.48918438, z: 0.04721658}
---- !u!114 &4530653067506016071
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532648519424524293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06419246f49704e4583e4b127ed30fdc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  prompt: Interactuar
-  lockedMessage: "No puedo hacer eso todav\xEDa"
-  requiredItem: 
-  consumeItem: 0
-  giveItem: 
-  singleUse: 0
-  onInteract:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4067599511033308861}
-        m_TargetAssemblyTypeName: PuertaPesada, Assembly-CSharp
-        m_MethodName: Alternar
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onMissteract:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1229556535660580563
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +42,6 @@ GameObject:
   m_Component:
   - component: {fileID: 805836340141070199}
   - component: {fileID: 5922230268130052109}
-  - component: {fileID: 5285222171228081382}
   m_Layer: 0
   m_Name: Luz_Brasas
   m_TagString: Untagged
@@ -189,35 +129,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!114 &5285222171228081382
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1229556535660580563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
-  m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
-  m_CustomShadowLayers: 0
-  m_LightCookieSize: {x: 1, y: 1}
-  m_LightCookieOffset: {x: 0, y: 0}
-  m_SoftShadowQuality: 0
-  m_RenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_ShadowRenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_Version: 4
-  m_LightLayerMask: 1
-  m_ShadowLayerMask: 1
-  m_RenderingLayers: 1
-  m_ShadowRenderingLayers: 1
 --- !u!1 &5181709290249361401
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,7 +139,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8593222264391947675}
   - component: {fileID: 8025872577409051356}
-  - component: {fileID: 4067599511033308861}
+  - component: {fileID: 8685704656868200391}
   m_Layer: 0
   m_Name: zona_apertura
   m_TagString: Untagged
@@ -272,7 +183,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.4000003, y: 2.2000003, z: 2.2000003}
   m_Center: {x: 0, y: 1.1000001, z: 2.3400004}
---- !u!114 &4067599511033308861
+--- !u!114 &8685704656868200391
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -281,10 +192,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5181709290249361401}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 953190a11328e94499de5314cf86f3fc, type: 3}
+  m_Script: {fileID: 11500000, guid: 6cf2a821f72a2098baf9ad6db2ab5f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuertaPesada
-  modoManual: 1
   visagra: {fileID: 1497534311608886355}
   tagJugador: Player
   anguloAbierto: -90
