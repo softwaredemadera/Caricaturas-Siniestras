@@ -15,7 +15,8 @@ public class TriggerActivator : MonoBehaviour
         Toggle,     // invierte el estado actual
         Dialogue,    // activa el objeto, pausa y reproduce las líneas (dejar al final)
         Move,       // mueve el objeto a la posición indicada
-        PlaySound  // reproduce un sonido
+        PlaySound,  // reproduce un sonido
+        LookAt // Mira hacia el objeto durante un tiempo
     }
 
     [Serializable]
@@ -34,13 +35,13 @@ public class TriggerActivator : MonoBehaviour
         [Tooltip("Solo con Move: activado = los ejes son los del propio objeto. Desactivado = ejes del mundo")]
         public bool useObjectAxes = false;
 
-        [Tooltip("Solo con Move: segundos que tarda en llegar")]
+        [Tooltip("Move y LookAt: segundos que tarda en completar la acción")]
         public float moveDuration = 2f;
 
         [Tooltip("Solo con Move: el jugador mira hacia el objeto mientras se mueve")]
         public bool lookAtWhileMoving = false;
 
-        [Tooltip("Solo con Move: qué tan rápido gira la cámara hacia el objeto")]
+        [Tooltip("Move y LookAt: qué tan rápido gira la cámara hacia el objeto")]
         public float lookTurnSpeed = 4f;
     }
 
@@ -125,6 +126,16 @@ public class TriggerActivator : MonoBehaviour
                     break;
                 case ActionType.PlaySound:
                     item.target.GetComponent<AudioSource>()?.Play();
+                    break;
+                case ActionType.LookAt:
+                    if (player != null && item.target != null)
+                    {
+                        player.LookAtTarget(
+                            item.target.transform,
+                            item.moveDuration,
+                            item.lookTurnSpeed
+                        );
+                    }
                     break;
             }
         }

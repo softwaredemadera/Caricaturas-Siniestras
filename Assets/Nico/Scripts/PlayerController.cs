@@ -16,6 +16,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpHeight = 1.1f;
     [SerializeField] private float gravity = -20f;
 
+    [Header("Stamina")]
+    [SerializeField] private float maxStamina = 100f;
+    [Tooltip("Stamina que se gasta por segundo al correr")]
+    [SerializeField] private float staminaDrain = 20f;
+    [Tooltip("Stamina que se recupera por segundo")]
+    [SerializeField] private float staminaRegen = 15f;
+    [Tooltip("Segundos sin correr antes de empezar a recuperar")]
+    [SerializeField] private float staminaRegenDelay = 1f;
+    [Tooltip("Si se agota, porcentaje que debe recuperar para volver a correr")]
+    [SerializeField, Range(0f, 1f)] private float recoverThreshold = 0.25f;
+
     [SerializeField] private Animator animator;
 
     [Header("Cámara")]
@@ -40,11 +51,17 @@ public class PlayerController : MonoBehaviour
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
     private float pitch;
+
+    private float stamina;
+    private float regenTimer;
+    private bool exhausted;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
         gameManager = FindFirstObjectByType<GameManager>();
         maxHealth = health;
+        stamina = maxStamina;
 
         if (cameraPivot == null)
         {
@@ -53,6 +70,11 @@ public class PlayerController : MonoBehaviour
         }
 
         playerInput = GetComponent<PlayerInput>();
+    }
+
+    private void Start()
+    {
+        gameManager.SetStamina(stamina, maxStamina);
     }
 
     private void OnEnable()
@@ -83,7 +105,11 @@ public class PlayerController : MonoBehaviour
         if (lockCursor && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
             SetCursorLocked(true);
 
-        if (IsForcedLooking) return;
+        if (IsForcedLooking)
+        {
+            UpdateStamina(false);
+            return;
+        }
         HandleLook();
 
         if (MovementLocked)
@@ -91,6 +117,7 @@ public class PlayerController : MonoBehaviour
             horizontalVelocity = Vector3.zero;
             gameManager.Walk(false, 1f);
             animator.SetBool("Walking", false);
+            UpdateStamina(false);
             return;
         }
 
@@ -143,7 +170,7 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("Walking", false);
             return;
         }
-        
+
         if (Cursor.lockState != CursorLockMode.Locked) return;
 
         Vector2 look = playerInput.actions["Look"].ReadValue<Vector2>();
@@ -167,7 +194,10 @@ public class PlayerController : MonoBehaviour
     private void HandleMovement()
     {
         Vector2 input = playerInput.actions["Move"].ReadValue<Vector2>();
-        float targetSpeed = playerInput.actions["Sprint"].IsPressed() ? sprintSpeed : walkSpeed;
+        bool isSprinting = !exhausted && input != Vector2.zero && playerInput.actions["Sprint"].IsPressed();
+        float targetSpeed = isSprinting ? sprintSpeed : walkSpeed;
+
+        UpdateStamina(isSprinting);
 
         Vector3 targetVelocity = (transform.right * input.x + transform.forward * input.y) * targetSpeed;
 
@@ -175,9 +205,9 @@ public class PlayerController : MonoBehaviour
         horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, acceleration * Time.deltaTime * targetSpeed);
 
         bool isMoving = input != Vector2.zero && controller.isGrounded; //logica para activar el sonido de pasos solo cuando el jugador se mueve y está en el suelo
-        float speedSteps = playerInput.actions["Sprint"].IsPressed() ? 2f : 1f;
+        float speedSteps = isSprinting ? 2f : 1f;
         gameManager.Walk(isMoving, speedSteps);
-        animator.SetBool("Walking", isMoving); 
+        animator.SetBool("Walking", isMoving);
 
         // Gravedad y salto
         if (controller.isGrounded && verticalVelocity < 0f)
@@ -191,6 +221,29 @@ public class PlayerController : MonoBehaviour
         Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
 
         controller.Move(velocity * Time.deltaTime);
+    }
+
+    private void UpdateStamina(bool isSprinting)
+    {
+        if (isSprinting)
+        {
+            stamina = Mathf.Max(stamina - staminaDrain * Time.deltaTime, 0f);
+            regenTimer = staminaRegenDelay;
+
+            if (stamina <= 0f) exhausted = true;
+        }
+        else if (regenTimer > 0f)
+        {
+            regenTimer -= Time.deltaTime;
+        }
+        else
+        {
+            stamina = Mathf.Min(stamina + staminaRegen * Time.deltaTime, maxStamina);
+
+            if (stamina >= maxStamina * recoverThreshold) exhausted = false;
+        }
+
+        gameManager.SetStamina(stamina, maxStamina);
     }
 
     private static void SetCursorLocked(bool locked)
