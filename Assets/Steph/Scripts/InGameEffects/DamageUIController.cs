@@ -75,6 +75,10 @@ public class DamageUIController : MonoBehaviour
     {
         Time.timeScale = 0f;
         SetCursorLocked(false);
+
+        Color color = backGround.color;
+        color.a = 1f;
+        backGround.color = color;
         if (panelVictoria != null)
             panelVictoria.SetActive(true);
 
