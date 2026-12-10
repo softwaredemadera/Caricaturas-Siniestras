@@ -5,6 +5,7 @@ public class SoundManager : MonoBehaviour
 {
     [Header("Sonidos")]
     [SerializeField] private AudioSource hitSound;
+    [SerializeField] private AudioSource hit2Sound;
     [SerializeField] private AudioSource mechanismSound;
     [SerializeField] private AudioSource recordingNoiseSound;
     [SerializeField] private AudioSource stepSound;
@@ -147,6 +148,9 @@ public class SoundManager : MonoBehaviour
         {
             case "hit":
                 PlaySound(hitSound);
+                break;
+            case "hit2":
+                PlaySound(hit2Sound);
                 break;
             case "mechanism":
                 PlaySound(mechanismSound, 1f);

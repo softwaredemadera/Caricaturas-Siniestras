@@ -2,6 +2,7 @@ using JetBrains.Annotations;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private float letterDelay = 0.04f;
 
+    [Header("Stamina")]
+    [SerializeField] private Scrollbar staminaBar;
+
     private Coroutine missionCoroutine;
 
     PlayerController playerController;
@@ -25,9 +29,20 @@ public class GameManager : MonoBehaviour
         playerController = FindFirstObjectByType<PlayerController>();
     }
 
+    public void SetStamina(float stamina, float maxStamina)
+    {
+        if (staminaBar == null) return;
+
+        float percentage = Mathf.Clamp01(stamina / maxStamina);
+        staminaBar.size = percentage;
+
+        // Con size en 0 el handle se sigue viendo un poco, por eso se oculta
+        staminaBar.targetGraphic.gameObject.SetActive(percentage > 0.02f);
+    }
+
     public void SetHealth(float health, float maxHealth)
     {
-        if(cameraDamageEffect.SetHealth(health, maxHealth))
+        if (cameraDamageEffect.SetHealth(health, maxHealth))
         {
             chooseDamagedUI(health, maxHealth);
         }
@@ -57,8 +72,8 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator ChangeMission(string newMission)
     {
-        
-        if(newMission == textMission.text)
+
+        if (newMission == textMission.text)
         {
             yield break; // No hacer nada si la misión es la misma
         }
@@ -87,25 +102,37 @@ public class GameManager : MonoBehaviour
     public void chooseDamagedUI(float health, float maxHealth)
     {
         float healthPercentage = health / maxHealth;
-        Debug.Log("Health percentage: " + healthPercentage);
+        StartCoroutine(damage(healthPercentage));
+    }
+
+    IEnumerator damage(float healthPercentage)
+    {
         if (healthPercentage <= 0f)
         {
-            damageUIController.ShowMuerto();
-            //soundManager.PlaySound("death");
             soundManager.PlaySound("hit");
             soundManager.IncreaseNoiseSound();
+            yield return new WaitForSeconds(2f);
+            soundManager.PlaySound("hit2");
+            damageUIController.ShowMuerto();
+
         }
         else if (healthPercentage <= 0.3f)
         {
-            damageUIController.ShowHerido();
             soundManager.PlaySound("hit");
             soundManager.IncreaseNoiseSound();
+            yield return new WaitForSeconds(2f);
+            soundManager.PlaySound("hit2");
+            damageUIController.ShowHerido();
+
         }
         else
         {
-            damageUIController.ShowGolpeado();
             soundManager.PlaySound("hit");
             soundManager.IncreaseNoiseSound();
+            yield return new WaitForSeconds(2f);
+            soundManager.PlaySound("hit2");
+            damageUIController.ShowGolpeado();
+
         }
     }
 
