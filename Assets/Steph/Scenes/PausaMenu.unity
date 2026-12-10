@@ -223,6 +223,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9077992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9077993}
+  m_Layer: 0
+  m_Name: Spawns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9077993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9077992}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.37697, y: -0, z: 9.74491}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1195869536}
+  - {fileID: 1752337235}
+  - {fileID: 254637262}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &65883745
 GameObject:
   m_ObjectHideFlags: 0
@@ -1391,6 +1425,9 @@ MonoBehaviour:
   staticCanvas: {fileID: 1309224905}
   fadeDuration: 2.5
   playerController: {fileID: 1952564217}
+  onStaticCovered:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &244268784
 Transform:
   m_ObjectHideFlags: 0
@@ -1431,12 +1468,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 254637261}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.35, y: 0, z: -8.13}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2.0269704, y: 0, z: -17.87491}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 9077993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &278650835
 GameObject:
@@ -3001,7 +3038,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3636467919076654634, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: near clip plane
-      value: 0.2
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3777797797619438718, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Layer
@@ -3135,6 +3172,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 4795192053585286792, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2128602163}
+    - target: {fileID: 4795192053585286792, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ConfirmRestart
+      objectReference: {fileID: 0}
     - target: {fileID: 4803923984344677805, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -3258,6 +3303,14 @@ PrefabInstance:
     - target: {fileID: 5852678739557297781, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5874792350355288742, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2128602163}
+    - target: {fileID: 5874792350355288742, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReturnToMainMenu
       objectReference: {fileID: 0}
     - target: {fileID: 5896118029052355107, guid: db563fab9ae203e4f870987ce6e5aba2, type: 3}
       propertyPath: m_Layer
@@ -4851,6 +4904,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 881769733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &832345419
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 832345420}
+  m_Layer: 0
+  m_Name: CheckPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &832345420
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832345419}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.37697, y: -0, z: 9.74491}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1541429524}
+  - {fileID: 2027284789}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &853293105
 GameObject:
   m_ObjectHideFlags: 0
@@ -5018,6 +5104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   hitSound: {fileID: 2137728640}
+  hit2Sound: {fileID: 0}
   mechanismSound: {fileID: 819972520}
   recordingNoiseSound: {fileID: 1007344433}
   stepSound: {fileID: 2100107060}
@@ -5817,12 +5904,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1195869535}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.73, y: 0, z: -8.13}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 9.10697, y: 0, z: -17.87491}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 9077993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1198447551
 GameObject:
@@ -6043,7 +6130,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!225 &1309224905
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -6523,12 +6610,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541429521}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.09, y: 0, z: -6.87666}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 15.46697, y: 0, z: -16.62157}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 832345420}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1556049058
 PrefabInstance:
@@ -7048,12 +7135,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1752337234}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.63, y: 0, z: -9.09}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 14.00697, y: 0, z: -18.834911}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 9077993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1766139550
 GameObject:
@@ -7135,6 +7222,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   textMission: {fileID: 0}
   letterDelay: 0.04
+  staminaBar: {fileID: 0}
 --- !u!4 &1793729072
 Transform:
   m_ObjectHideFlags: 0
@@ -8175,11 +8263,11 @@ Transform:
   m_GameObject: {fileID: 2027284786}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7376629, z: -0, w: 0.67516917}
-  m_LocalPosition: {x: -0.85, y: 0.04, z: -1.06}
+  m_LocalPosition: {x: 7.5269704, y: 0.04, z: -10.804911}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 832345420}
   m_LocalEulerAnglesHint: {x: 0, y: -95.065, z: 0}
 --- !u!1 &2062190393
 GameObject:
@@ -8795,9 +8883,6 @@ SceneRoots:
   - {fileID: 1891451015}
   - {fileID: 508201099}
   - {fileID: 244268784}
-  - {fileID: 1195869536}
-  - {fileID: 1752337235}
-  - {fileID: 254637262}
-  - {fileID: 1541429524}
-  - {fileID: 2027284789}
+  - {fileID: 9077993}
+  - {fileID: 832345420}
   - {fileID: 425122188}

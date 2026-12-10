@@ -51,10 +51,20 @@ public class PlayerController : MonoBehaviour
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
     private float pitch;
-
     private float stamina;
     private float regenTimer;
     private bool exhausted;
+
+    // METODO DE PRUEBA PARA RESPAWN
+    public void ResetMovementState()
+    {
+        horizontalVelocity = Vector3.zero;
+        verticalVelocity = 0f;
+        pitch = 0f;
+
+        if (cameraPivot != null)
+            cameraPivot.localRotation = Quaternion.identity;
+    }
 
     private void Awake()
     {
