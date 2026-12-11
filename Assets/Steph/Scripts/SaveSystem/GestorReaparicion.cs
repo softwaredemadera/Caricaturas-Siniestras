@@ -26,8 +26,14 @@ public class GestorReaparicion : MonoBehaviour
     {
         // Descomentar únicamente si se desea borrar el progreso para realizar pruebas
         // ProgresoJuego.BorrarProgreso();
-
+        SetCursorLocked(true);
         Reaparecer();
+    }
+
+    private static void SetCursorLocked(bool locked)
+    {
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !locked;
     }
 
     // Determina dónde debe aparecer el jugador según el progreso guardado

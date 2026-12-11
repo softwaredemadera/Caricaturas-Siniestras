@@ -25,14 +25,19 @@ public class GameplayIntroTransition : MonoBehaviour
 
     private bool transitionRunning;
 
-    private IEnumerator Start()
+    private void Awake()
     {
         SetCursorLocked(true);
+    }
+    private IEnumerator Start()
+    {
+        
         // Mantenemos visible la estática
         staticCanvas.alpha = 1f;
 
         // Bloqueamos los controles del jugador
         playerController.enabled = false;
+        SetCursorLocked(true);
 
         // Configuramos el reproductor.
         videoPlayer.playOnAwake = false;
