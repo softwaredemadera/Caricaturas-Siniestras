@@ -166,21 +166,5 @@ public class DamageUIController : MonoBehaviour
 
     // LINEA DE PRUEBA DE EFECTO
 
-#if UNITY_EDITOR
 
-    private void Update()
-    {
-        if (Keyboard.current == null) return;
-
-        if (Keyboard.current.gKey.wasPressedThisFrame)
-            ShowGolpeado();
-        if (Keyboard.current.hKey.wasPressedThisFrame)
-            ShowHerido();
-        if (Keyboard.current.jKey.wasPressedThisFrame)
-            ShowMuerto();
-        if (Keyboard.current.vKey.wasPressedThisFrame)
-            ShowVictoria();
-    }
-
-#endif
 }

@@ -103,12 +103,6 @@ public class PlayerController : MonoBehaviour
         if (Time.timeScale <= 0f)
             return;
 
-        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame) //daño provisional para probar el efecto
-        {
-            health -= maxHealth * 0.48f;
-            gameManager.SetHealth(health, maxHealth);
-        }
-
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) // Escape libera el cursor, click izquierdo lo vuelve a bloquear
             SetCursorLocked(false);
