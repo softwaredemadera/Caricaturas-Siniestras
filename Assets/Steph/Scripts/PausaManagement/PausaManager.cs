@@ -102,6 +102,20 @@ public class PausaManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    // Reinicia la partida desde cero después de completar el juego.
+    public void RetryFromVictory()
+    {
+        // Restablece el tiempo normal del juego.
+        Time.timeScale = 1f;
+
+        // Elimina el progreso guardado.
+        ProgresoJuego.BorrarProgreso();
+
+        // Vuelve a cargar la introducción de una partida nueva.
+        SceneManager.LoadScene("IntroScene");
+    }
+
+
     // Regresa al menú principal
     public void ReturnToMainMenu()
     {

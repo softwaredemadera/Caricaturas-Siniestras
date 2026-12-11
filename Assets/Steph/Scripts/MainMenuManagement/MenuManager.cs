@@ -49,10 +49,10 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
-        // Oculta el botón de salir en WebGL
-#if UNITY_WEBGL
-        if (botonSalir != null)
-            botonSalir.SetActive(false);
+        // Oculta el botón de salir únicamente en una compilación WebGL.
+#if UNITY_WEBGL && !UNITY_EDITOR
+    if (botonSalir != null)
+        botonSalir.SetActive(false);
 #endif
 
         // Muestra Continuar únicamente si existe progreso guardado
