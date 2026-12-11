@@ -10,6 +10,8 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject controlsPanel;
     [SerializeField] private GameObject creditsPanel;
+    [SerializeField] private GameObject creditsPanel2;
+    [SerializeField] private GameObject creditsPanel3;
 
 
     [Header("Referencia a script PanelTransition")]
@@ -41,7 +43,7 @@ public class MenuManager : MonoBehaviour
         // Inicializa el arreglo con todos los paneles del menú
         panels = new[]
         {
-            mainMenuPanel, settingsPanel, controlsPanel, creditsPanel
+            mainMenuPanel, settingsPanel, controlsPanel, creditsPanel, creditsPanel2, creditsPanel3
         };
     }
 
@@ -112,6 +114,10 @@ public class MenuManager : MonoBehaviour
             ShowPanel(creditsPanel);
         });
     }
+
+    // Segundo panel creditos
+    public void ShowCreditsPanel2() => ShowPanel(creditsPanel2);
+    public void ShowCreditsPanel3() => ShowPanel(creditsPanel3);
 
     // Inicia una partida nueva desde el principio
     public void StartGame()
