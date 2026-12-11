@@ -29,10 +29,13 @@ public class TriggerActivator : MonoBehaviour
         [TextArea(2, 5)]
         public List<string> dialogueLines = new List<string>();
 
-        [Tooltip("Solo con Move: cuánto se mueve en cada eje (X, Y, Z) desde donde está")]
+        [Tooltip("Solo con Move: punto de destino. Si se asigna, se ignoran Move Offset y Use Object Axes")]
+        public Transform movePoint;
+
+        [Tooltip("Solo con Move y sin Move Point: cuánto se mueve en cada eje (X, Y, Z) desde donde está")]
         public Vector3 moveOffset = Vector3.zero;
 
-        [Tooltip("Solo con Move: activado = los ejes son los del propio objeto. Desactivado = ejes del mundo")]
+        [Tooltip("Solo con Move y sin Move Point: activado = los ejes son los del propio objeto. Desactivado = ejes del mundo")]
         public bool useObjectAxes = false;
 
         [Tooltip("Move y LookAt: segundos que tarda en completar la acción")]
@@ -83,7 +86,7 @@ public class TriggerActivator : MonoBehaviour
         // Solo el jugador activa la zona
         if (other.GetComponent<CharacterController>() == null) return;
 
-        
+
         Execute();
     }
 
@@ -115,10 +118,7 @@ public class TriggerActivator : MonoBehaviour
                         Debug.LogWarning("No hay un DialogueController en la escena", this);
                     break;
                 case ActionType.Move:
-                    Vector3 offset = item.useObjectAxes
-                        ? item.target.transform.TransformDirection(item.moveOffset)
-                        : item.moveOffset;
-                    Vector3 destination = item.target.transform.position + offset;
+                    Vector3 destination = GetMoveDestination(item);
 
                     StartCoroutine(MoveRoutine(item, destination));
                     if (item.lookAtWhileMoving && player != null)
@@ -142,6 +142,19 @@ public class TriggerActivator : MonoBehaviour
         onActivate?.Invoke();
     }
 
+    // Con referencia: va a la posición del Move Point.
+    // Sin referencia: se desplaza las unidades de Move Offset (comportamiento original).
+    private Vector3 GetMoveDestination(TargetAction item)
+    {
+        if (item.movePoint != null)
+            return item.movePoint.position;
+
+        Vector3 offset = item.useObjectAxes
+            ? item.target.transform.TransformDirection(item.moveOffset)
+            : item.moveOffset;
+
+        return item.target.transform.position + offset;
+    }
 
     private IEnumerator MoveRoutine(TargetAction item, Vector3 destination)
     {
